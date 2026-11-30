@@ -14,10 +14,12 @@
     "#messages/*": "./messages/*"
   },
   "scripts": {
-    "build": "node scripts/fetch-docs.ts && next build",
+    "build": "next build",
     "check": "ultracite check",
-    "dev": "node scripts/fetch-docs.ts && next dev",
+    "dev": "next dev",
     "fix": "ultracite fix",
+    "prebuild": "node scripts/fetch-docs.ts",
+    "predev": "node scripts/fetch-docs.ts",
     "start": "next start",
     "typecheck": "next typegen && tsc --noEmit --incremental false"
   },
