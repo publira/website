@@ -1,6 +1,5 @@
 import type { Locale } from "next-intl";
 import { getFormatter, getTranslations } from "next-intl/server";
-import { cacheLife } from "next/cache";
 import { notFound, permanentRedirect, redirect } from "next/navigation";
 import type { ReactNode } from "react";
 
@@ -177,19 +176,11 @@ const PageDate = async ({ date, kind }: PageDateProps) => {
 };
 
 /** The first of `versions` whose tree has the page in `locale`. */
-const findTranslatedVersion = async (
+const findTranslatedVersion = (
   versions: readonly string[],
   locale: Locale,
   slug: readonly string[]
-): Promise<string | undefined> => {
-  const [version, ...rest] = versions;
-
-  if (version === undefined || (await hasDocsPage(version, locale, slug))) {
-    return version;
-  }
-
-  return findTranslatedVersion(rest, locale, slug);
-};
+) => versions.find((version) => hasDocsPage(version, locale, slug));
 
 interface DocsPartProps {
   readonly slug: readonly string[];
@@ -202,15 +193,12 @@ interface DocsPartProps {
 
 /** The page a locale serves at the URL, with the version it is read from. */
 const findDocsPage = async ({ slug, version: segment }: DocsPartProps) => {
-  const [locale, latest] = await Promise.all([
-    getRootLocale(),
-    getCurrentVersion(),
-  ]);
-
+  const locale = await getRootLocale();
+  const latest = getCurrentVersion();
   const version = segment === latestVersion ? latest : segment;
 
   return {
-    found: await getDocsPage(version, locale, slug),
+    found: getDocsPage(version, locale, slug),
     latest,
     locale,
     version,
@@ -219,13 +207,7 @@ const findDocsPage = async ({ slug, version: segment }: DocsPartProps) => {
 
 /** Where the page stands: an older version, or not yet translated. */
 export const DocsNotices = async (props: DocsPartProps) => {
-  "use cache: remote";
-  cacheLife("max");
-
-  const [{ found, latest, locale, version }, versions] = await Promise.all([
-    findDocsPage(props),
-    getDocsVersions(),
-  ]);
+  const { found, latest, locale, version } = await findDocsPage(props);
 
   if (!found) {
     return null;
@@ -243,10 +225,10 @@ export const DocsNotices = async (props: DocsPartProps) => {
   // to be translated when `next` has the page at all.
   const [translatedVersion, translationPlanned] = translated
     ? [undefined, false]
-    : await Promise.all([
+    : [
         findTranslatedVersion(
           [
-            ...versions.flatMap(({ name }) =>
+            ...getDocsVersions().flatMap(({ name }) =>
               name === nextVersion ? [] : [name]
             ),
             nextVersion,
@@ -255,7 +237,7 @@ export const DocsNotices = async (props: DocsPartProps) => {
           page.slug
         ),
         hasDocsPage(nextVersion, docsSourceLocale, page.slug),
-      ]);
+      ];
 
   return (
     <div className="mb-8 space-y-3">
@@ -278,9 +260,6 @@ const DocsHeadingView = async ({
   slug,
   version: linkVersion,
 }: DocsPartProps) => {
-  "use cache: remote";
-  cacheLife("max");
-
   const [{ found, locale, version }, t] = await Promise.all([
     findDocsPage({ slug, version: linkVersion }),
     getTranslations(),
@@ -292,7 +271,7 @@ const DocsHeadingView = async ({
 
   const { language, page } = found;
   const translated = language === locale;
-  const pages = await getDocsNavigation(version, locale);
+  const pages = getDocsNavigation(version, locale);
   const url = getAbsoluteUrl(getLocalizedDocsPath(locale, version, page.slug));
 
   // The directories' pages above this one.
@@ -370,15 +349,14 @@ export const DocsHeading = async (props: DocsPartProps) => {
   // keeps leading to it in every version whose tree says so. A URL without a
   // version leads to one without a version, so it never pins a release.
   const target =
-    slug.length > 0 ? await getDocsRedirect(version, locale, slug) : null;
+    slug.length > 0 ? getDocsRedirect(version, locale, slug) : null;
 
   if (target) {
     permanentRedirect(getLocalizedDocsPath(locale, segment, target));
   }
 
   // A version without a root `index.md` opens at its first page.
-  const [first] =
-    slug.length === 0 ? await getDocsNavigation(version, locale) : [];
+  const [first] = slug.length === 0 ? getDocsNavigation(version, locale) : [];
 
   if (first) {
     redirect(getLocalizedDocsPath(locale, segment, first.slug));
@@ -389,9 +367,6 @@ export const DocsHeading = async (props: DocsPartProps) => {
 
 /** The links to the pages before and after this one. */
 export const DocsAdjacentPages = async (props: DocsPartProps) => {
-  "use cache: remote";
-  cacheLife("max");
-
   const [{ found, locale, version }, t] = await Promise.all([
     findDocsPage(props),
     getTranslations(),
@@ -402,7 +377,7 @@ export const DocsAdjacentPages = async (props: DocsPartProps) => {
   }
 
   const linkVersion = props.version;
-  const pages = await getDocsNavigation(version, locale);
+  const pages = getDocsNavigation(version, locale);
   const position = pages.findIndex(({ path }) => path === found.page.path);
   const previous = pages[position - 1];
   const next = pages[position + 1];

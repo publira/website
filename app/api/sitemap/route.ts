@@ -1,5 +1,4 @@
 import type { Locale } from "next-intl";
-import { connection } from "next/server";
 
 import { getAlternates } from "#i18n/metadata";
 import { routing } from "#i18n/routing";
@@ -59,16 +58,14 @@ const getPageEntries = (): SitemapEntry[] =>
 
 // Every release is listed in each locale that has the page, and the newest
 // again at the URLs without a version. `next` is left out of search.
-const getReleaseEntries = async (
+const getReleaseEntries = (
   version: string,
   current: string
-): Promise<SitemapEntry[]> => {
-  const trees = await Promise.all(
-    routing.locales.map(async (locale) => ({
-      locale,
-      tree: await getDocsTree(version, locale),
-    }))
-  );
+): SitemapEntry[] => {
+  const trees = routing.locales.map((locale) => ({
+    locale,
+    tree: getDocsTree(version, locale),
+  }));
 
   const pageLocales = new Map<string, Locale[]>();
 
@@ -100,19 +97,12 @@ const getReleaseEntries = async (
   );
 };
 
-const getDocsEntries = async () => {
-  const [versions, current] = await Promise.all([
-    getDocsVersions(),
-    getCurrentVersion(),
-  ]);
+const getDocsEntries = () => {
+  const current = getCurrentVersion();
 
-  const entries = await Promise.all(
-    versions.flatMap(({ name }) =>
-      name === nextVersion ? [] : [getReleaseEntries(name, current)]
-    )
+  return getDocsVersions().flatMap(({ name }) =>
+    name === nextVersion ? [] : getReleaseEntries(name, current)
   );
-
-  return entries.flat();
 };
 
 const toUrlElement = ({ alternates = {}, lastModified, url }: SitemapEntry) =>
@@ -127,11 +117,8 @@ const toUrlElement = ({ alternates = {}, lastModified, url }: SitemapEntry) =>
     "</url>",
   ].join("\n");
 
-const serveSitemap = async () => {
-  // The docs are read on request, not in a build.
-  await connection();
-
-  const entries = [...getPageEntries(), ...(await getDocsEntries())];
+const serveSitemap = () => {
+  const entries = [...getPageEntries(), ...getDocsEntries()];
 
   const xml = [
     '<?xml version="1.0" encoding="UTF-8"?>',

@@ -9,7 +9,7 @@ import { routing } from "#i18n/routing";
 const handleI18nRouting = createMiddleware(routing);
 
 // The segments below `/docs` that are not a page's.
-const docsSegment = /^(?:next|latest|images|versions|v\d+\.\d+)$/u;
+const docsSegment = /^(?:next|latest|versions|v\d+\.\d+)$/u;
 
 const proxy = (request: NextRequest) => {
   const response = handleI18nRouting(request);
@@ -31,8 +31,7 @@ const proxy = (request: NextRequest) => {
   }
 
   // A docs URL without a version is the newest release's, which `[version]`
-  // serves as `latest` (`latestVersion` in `lib/docs.ts`). The release is not
-  // read here, since proxy cannot use the cache that holds it.
+  // serves as `latest` (`latestVersion` in `lib/docs.ts`).
   const unversioned = !docsSegment.test(segment);
 
   if (!unversioned && segment !== "latest") {
@@ -62,7 +61,7 @@ export const config = {
     // Skip Next.js internals, the Route Handlers under `/api/`, anything with
     // a file extension, and the icons, which live outside `[locale]`.
     "/((?!_next|api/|icon$|apple-icon$|.*\\..*).*)",
-    // A docs version has a dot (`/docs/v1.2/...`), and so does a docs image.
+    // A docs version has a dot (`/docs/v1.2/...`).
     "/docs/:path*",
     "/:locale/docs/:path*",
   ],

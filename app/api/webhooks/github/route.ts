@@ -6,7 +6,7 @@ import {
   appManifestSchemaCacheTag,
   appManifestSchemaRoot,
 } from "#lib/app-manifest-schema";
-import { docsCacheTags, docsRepository } from "#lib/docs";
+import { docsBranch, docsRepository } from "#lib/docs-path";
 import { latestReleaseCacheTag } from "#lib/latest-release";
 
 interface PushEvent {
@@ -55,38 +55,34 @@ const isSigned = (body: string, signature: string | null) => {
   return actual.length === expected.length && timingSafeEqual(actual, expected);
 };
 
-/** The cache tag of what `main` serves from each directory. */
-const mainPathTags = [
-  ["docs/", docsCacheTags.next],
-  [appManifestSchemaRoot, appManifestSchemaCacheTag],
-] as const;
-
-/** The cache tags a push to the documentation's repository makes stale. */
-const getPushStaleTags = (event: PushEvent) => {
+/** What a push to the documentation's repository changes. */
+const getPushChanges = (event: PushEvent) => {
   if (event.repository?.full_name !== docsRepository) {
-    return [];
+    return { docs: false, tags: [] };
   }
 
-  if (event.ref === "refs/heads/main") {
+  if (event.ref === `refs/heads/${docsBranch}`) {
     const paths = (event.commits ?? []).flatMap((commit) => [
       ...(commit.added ?? []),
       ...(commit.modified ?? []),
       ...(commit.removed ?? []),
     ]);
 
-    return mainPathTags.flatMap(([root, tag]) =>
-      paths.some((path) => path.startsWith(root)) ? [tag] : []
-    );
+    return {
+      docs: paths.some((path) => path.startsWith("docs/")),
+      tags: paths.some((path) => path.startsWith(appManifestSchemaRoot))
+        ? [appManifestSchemaCacheTag]
+        : [],
+    };
   }
 
-  if (
-    event.ref?.startsWith("refs/tags/v") &&
-    (event.created || event.deleted)
-  ) {
-    return [docsCacheTags.releases];
-  }
-
-  return [];
+  return {
+    // A release's docs are read from its tag.
+    docs: Boolean(
+      event.ref?.startsWith("refs/tags/v") && (event.created || event.deleted)
+    ),
+    tags: [],
+  };
 };
 
 /** The cache tags a change to a Release of the repository makes stale. */
@@ -96,6 +92,24 @@ const getReleaseStaleTags = (event: ReleaseEvent) =>
   releaseActions.has(event.action)
     ? [latestReleaseCacheTag]
     : [];
+
+/**
+ * Starts a production deployment, which reads the docs again before it builds,
+ * through the Deploy Hook whose URL `VERCEL_DEPLOY_HOOK_URL` holds.
+ */
+const deploy = async () => {
+  const url = process.env.VERCEL_DEPLOY_HOOK_URL;
+
+  if (!url) {
+    throw new Error("VERCEL_DEPLOY_HOOK_URL is not set");
+  }
+
+  const response = await fetch(url, { method: "POST" });
+
+  if (!response.ok) {
+    throw new Error(`The Deploy Hook responded with ${response.status}`);
+  }
+};
 
 /**
  * The `push` and `release` webhooks of publira/publira, which keep `/docs`,
@@ -115,16 +129,23 @@ const receiveEvent = async (request: Request) => {
   }
 
   // SAFETY: the signature shows GitHub sent the body, as a payload of `event`.
-  const tags =
+  const { docs, tags } =
     event === "push"
-      ? getPushStaleTags(JSON.parse(body) as PushEvent)
-      : getReleaseStaleTags(JSON.parse(body) as ReleaseEvent);
+      ? getPushChanges(JSON.parse(body) as PushEvent)
+      : {
+          docs: false,
+          tags: getReleaseStaleTags(JSON.parse(body) as ReleaseEvent),
+        };
 
   for (const tag of tags) {
     revalidateTag(tag, "max");
   }
 
-  return Response.json({ revalidated: tags });
+  if (docs) {
+    await deploy();
+  }
+
+  return Response.json({ deployed: docs, revalidated: tags });
 };
 
 export { receiveEvent as POST };

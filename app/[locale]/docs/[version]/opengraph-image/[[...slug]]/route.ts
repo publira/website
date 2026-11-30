@@ -18,7 +18,7 @@ const renderCard = async (
     return new Response(null, { status: 404 });
   }
 
-  const found = await getDocsPage(version, locale, slug);
+  const found = getDocsPage(version, locale, slug);
 
   if (!found) {
     return new Response(null, { status: 404 });

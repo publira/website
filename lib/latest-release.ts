@@ -1,7 +1,8 @@
 import { cacheLife, cacheTag } from "next/cache";
 import { unstable_rethrow } from "next/navigation";
 
-import { docsRepository, fetchGitHub } from "#lib/docs";
+import { docsRepository } from "#lib/docs-path";
+import { fetchGitHub } from "#lib/github";
 
 /** The cache tag the webhook revalidates when a Release changes. */
 export const latestReleaseCacheTag = "latest-release";

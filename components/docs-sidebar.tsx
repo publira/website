@@ -1,5 +1,4 @@
 import { getTranslations } from "next-intl/server";
-import { cacheLife } from "next/cache";
 
 import { DocsSidebarNavigation } from "#components/docs-sidebar-navigation";
 import { getRootLocale } from "#i18n/locale";
@@ -17,36 +16,22 @@ interface DocsSidebarProps {
   readonly version: string;
 }
 
-/**
- * The version menu and the version's pages, the same on each of its pages, so
- * cached by the version and the locale alone.
- */
+/** The version menu and the version's pages, the same on each of its pages. */
 export const DocsSidebar = async ({ version: segment }: DocsSidebarProps) => {
-  "use cache: remote";
-  cacheLife("max");
-
-  const [locale, t, latest, versions] = await Promise.all([
-    getRootLocale(),
-    getTranslations(),
-    getCurrentVersion(),
-    getDocsVersions(),
-  ]);
-
-  const version = segment === latestVersion ? latest : segment;
+  const [locale, t] = await Promise.all([getRootLocale(), getTranslations()]);
+  const versions = getDocsVersions();
+  const version = segment === latestVersion ? getCurrentVersion() : segment;
 
   if (!versions.some(({ name }) => name === version)) {
     return null;
   }
 
-  const [pages, menu] = await Promise.all([
-    getDocsNavigation(version, locale),
-    Promise.all(
-      getMenuVersions(versions, version).map(async ({ name }) => ({
-        name,
-        slugs: await getServedSlugs(name, locale),
-      }))
-    ),
-  ]);
+  const pages = getDocsNavigation(version, locale);
+
+  const menu = getMenuVersions(versions, version).map(({ name }) => ({
+    name,
+    slugs: getServedSlugs(name, locale),
+  }));
 
   return (
     <DocsSidebarNavigation

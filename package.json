@@ -18,6 +18,8 @@
     "check": "ultracite check",
     "dev": "next dev",
     "fix": "ultracite fix",
+    "prebuild": "node scripts/fetch-docs.ts",
+    "predev": "node scripts/fetch-docs.ts",
     "start": "next start",
     "typecheck": "next typegen && tsc --noEmit --incremental false"
   },

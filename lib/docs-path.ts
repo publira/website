@@ -1,7 +1,13 @@
 import type { Page } from "#lib/site";
 
-// The parts of `lib/docs.ts` a Client Component links with, without the
-// GitHub client that comes with it.
+// The parts of `lib/docs.ts` that a Client Component, the webhook, and
+// `scripts/fetch-docs.ts` use, without the snapshot that comes with it.
+
+/** The repository whose `docs/<locale>/` the documentation is read from. */
+export const docsRepository = "publira/publira";
+
+/** The branch served as the `next` version. */
+export const docsBranch = "main";
 
 export const nextVersion = "next";
 

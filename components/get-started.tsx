@@ -5,7 +5,8 @@ import type { ReactNode } from "react";
 
 import { CodeBlock } from "#components/code-block";
 import { Link } from "#i18n/navigation";
-import { resolveCurrentDocsPath, skipGitHubInBuild } from "#lib/docs";
+import { getCurrentDocsPath } from "#lib/docs";
+import { skipGitHubInBuild } from "#lib/github";
 import { resolveLatestRelease } from "#lib/latest-release";
 
 /**
@@ -79,29 +80,30 @@ const Start = async ({ guideHref, release }: StartProps) => {
   );
 };
 
-const ReleaseStart = async () => {
+const ReleaseStart = async ({ guideHref }: { readonly guideHref: string }) => {
   "use cache: remote";
 
   if (skipGitHubInBuild()) {
     return null;
   }
 
-  const [guide, { release, resolved }] = await Promise.all([
-    resolveCurrentDocsPath(["deployments"]),
-    resolveLatestRelease(),
-  ]);
+  const { release, resolved } = await resolveLatestRelease();
 
-  if (guide.resolved && resolved) {
+  if (resolved) {
     cacheLife("max");
   } else {
     cacheLife("minutes");
   }
 
-  return <Start guideHref={guide.path} release={release} />;
+  return <Start guideHref={guideHref} release={release} />;
 };
 
-export const GetStarted = () => (
-  <Suspense fallback={<Start guideHref="/docs" release={null} />}>
-    <ReleaseStart />
-  </Suspense>
-);
+export const GetStarted = () => {
+  const guideHref = getCurrentDocsPath(["deployments"]);
+
+  return (
+    <Suspense fallback={<Start guideHref={guideHref} release={null} />}>
+      <ReleaseStart guideHref={guideHref} />
+    </Suspense>
+  );
+};

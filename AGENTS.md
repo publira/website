@@ -6,10 +6,10 @@ Repository-specific conventions for coding agents.
 
 `@publira/website` is the public site of Publira, served at the apex domain: the landing page, the pages that introduce the platform and the libraries that grew out of it, and the user documentation under `/docs`. It is a single Next.js (App Router) application, not a workspace.
 
-- `app/`: the global stylesheet, the routes and layouts under `app/[locale]/`, and the Route Handlers for the documentation images and the GitHub webhook.
+- `app/`: the global stylesheet, the routes and layouts under `app/[locale]/`, and the Route Handlers for the sitemap and the GitHub webhook.
 - `components/`, `lib/`, `assets/`: the presentational building blocks, the data they share, and the images the code imports.
 - `i18n/`, `messages/`, `content/`: the locales and navigation helpers, one message catalog per locale, and the long-form Markdown documents, one directory per locale. The site is served in English at `/` and in Japanese, Korean, Simplified Chinese, and Traditional Chinese under a locale prefix; the URL alone decides the locale.
-- `/docs` renders the documentation that `publira/publira` keeps under `docs/<locale>/`, fetched from GitHub and revalidated by that repository's webhook, so a documentation page is changed there, not here.
+- `/docs` renders the documentation that `publira/publira` keeps under `docs/<locale>/`, read with `git` before each build and redeployed by that repository's webhook, so a documentation page is changed there, not here.
 
 `README.md` is the reference: the commands, the project structure, how localization and the documentation routes work, and the environment variables. Do not repeat it here.
 
