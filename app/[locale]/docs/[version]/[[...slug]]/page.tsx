@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { hasLocale } from "next-intl";
 import { getTranslations } from "next-intl/server";
-import { Suspense } from "react";
 
 import { DocsContent } from "#components/docs-content";
 import {
@@ -9,10 +8,6 @@ import {
   DocsHeading,
   DocsNotices,
 } from "#components/docs-page";
-import {
-  DocsBodyPlaceholder,
-  DocsHeadingPlaceholder,
-} from "#components/docs-placeholders";
 import { getRootLocale } from "#i18n/locale";
 import { getAlternates, getOpenGraph } from "#i18n/metadata";
 import { getPathname } from "#i18n/navigation";
@@ -125,42 +120,18 @@ export const generateMetadata = async ({
   };
 };
 
-// Each part reads what it shows behind a boundary of its own, so a URL the
-// build did not list renders on request after the frame. The heading answers
-// a URL without a page.
-const getPart = async (params: Props["params"]) => {
+// The heading answers a URL without a page with its redirect or a 404.
+const Docs = async ({ params }: Props) => {
   const { slug = [], version } = await params;
-
-  return { slug, version };
-};
-
-const Docs = ({ params }: Props) => {
-  const part = getPart(params);
 
   return (
     <>
-      <Suspense>
-        {part.then((props) => (
-          <DocsNotices {...props} />
-        ))}
-      </Suspense>
+      <DocsNotices slug={slug} version={version} />
       <article className="text-muted-foreground">
-        <Suspense fallback={<DocsHeadingPlaceholder />}>
-          {part.then((props) => (
-            <DocsHeading {...props} />
-          ))}
-        </Suspense>
-        <Suspense fallback={<DocsBodyPlaceholder />}>
-          {part.then((props) => (
-            <DocsContent {...props} />
-          ))}
-        </Suspense>
+        <DocsHeading slug={slug} version={version} />
+        <DocsContent slug={slug} version={version} />
       </article>
-      <Suspense>
-        {part.then((props) => (
-          <DocsAdjacentPages {...props} />
-        ))}
-      </Suspense>
+      <DocsAdjacentPages slug={slug} version={version} />
     </>
   );
 };
