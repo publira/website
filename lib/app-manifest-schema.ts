@@ -1,6 +1,6 @@
 import { cacheLife, cacheTag } from "next/cache";
 
-import { fetchGitHub } from "#lib/docs";
+import { fetchGitHub } from "#lib/github";
 
 /** The directory of publira/publira that holds the schemas. */
 export const appManifestSchemaRoot = "mobile/config/";

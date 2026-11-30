@@ -6,7 +6,7 @@ import { Suspense } from "react";
 import heroImage from "#assets/screenshots/host/catalog-plain.png";
 import { BrowserFrame } from "#components/browser-frame";
 import { Link } from "#i18n/navigation";
-import { skipGitHubInBuild } from "#lib/docs";
+import { skipGitHubInBuild } from "#lib/github";
 import { resolveLatestRelease } from "#lib/latest-release";
 
 const facts = [

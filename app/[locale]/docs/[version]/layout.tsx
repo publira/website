@@ -4,6 +4,12 @@ import { DocsSidebarPlaceholder } from "#components/docs-placeholders";
 import { DocsSidebar } from "#components/docs-sidebar";
 import { SiteFooter } from "#components/site-footer";
 import { SiteHeader } from "#components/site-header";
+import { getDocsVersions, latestVersion } from "#lib/docs";
+
+export const generateStaticParams = () => [
+  ...getDocsVersions().map(({ name }) => ({ version: name })),
+  { version: latestVersion },
+];
 
 // The frame and the sidebar of a version's pages, which stay as the reader
 // moves between them, while the article streams in below.

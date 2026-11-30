@@ -14,9 +14,9 @@
     "#messages/*": "./messages/*"
   },
   "scripts": {
-    "build": "next build",
+    "build": "node scripts/fetch-docs.ts && next build",
     "check": "ultracite check",
-    "dev": "next dev",
+    "dev": "node scripts/fetch-docs.ts && next dev",
     "fix": "ultracite fix",
     "start": "next start",
     "typecheck": "next typegen && tsc --noEmit --incremental false"

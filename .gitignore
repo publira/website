@@ -14,6 +14,9 @@
 # testing
 /coverage
 
+# publira/publira's docs, fetched before a build
+/.docs/
+
 # next.js
 /.next/
 /out/

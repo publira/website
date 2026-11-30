@@ -1,0 +1,53 @@
+import path from "node:path";
+
+// What `scripts/fetch-docs.ts` reads from publira/publira's git history before
+// a build, and `lib/docs.ts` serves. Node runs the script, so this module
+// imports nothing from Next.js.
+
+/** The extensions of the image types the contract allows. */
+export const docsImageExtensions = new Set([
+  ".avif",
+  ".gif",
+  ".jpeg",
+  ".jpg",
+  ".png",
+  ".svg",
+  ".webp",
+]);
+
+/** Where the partial clone and the snapshot are kept, outside version control. */
+export const docsDirectory = path.join(process.cwd(), ".docs");
+
+/** Traced into the functions that render docs on request. */
+export const docsSnapshotPath = path.join(docsDirectory, "snapshot.json");
+
+export interface DocsSnapshotEntry {
+  /** The path below `docs/`, such as `en/1-getting-started.md`. */
+  readonly path: string;
+  readonly sha: string;
+}
+
+export interface DocsSnapshotVersion {
+  /** The commit the ref pointed at, which the images are loaded from. */
+  readonly commit: string;
+  /** The files under `docs/`. */
+  readonly entries: readonly DocsSnapshotEntry[];
+  /** `next`, or `vX.Y`: the URL segment. */
+  readonly name: string;
+  /** The branch or tag the version is read from. */
+  readonly ref: string;
+}
+
+export interface DocsImageSize {
+  readonly height: number;
+  readonly width: number;
+}
+
+export interface DocsSnapshot {
+  /** Each image's intrinsic size by blob, or `null` when it cannot be parsed. */
+  readonly imageSizes: Readonly<Record<string, DocsImageSize | null>>;
+  /** Each Markdown file's text by blob. */
+  readonly texts: Readonly<Record<string, string>>;
+  /** `next`, then the releases, newest first. */
+  readonly versions: readonly DocsSnapshotVersion[];
+}

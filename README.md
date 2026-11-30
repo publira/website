@@ -11,12 +11,12 @@ pnpm install
 pnpm dev
 ```
 
-The site is then served on `http://localhost:3000`. A Dev Container definition is included and provisions the toolchain for you.
+The site is then served on `http://localhost:3000`. A Dev Container definition is included and provisions the toolchain for you. `pnpm dev` and `pnpm build` first read the documentation with `git` (see [Documentation](#documentation)), so they need network access to GitHub.
 
 | Command | What it does |
 | --- | --- |
-| `pnpm dev` | Start the development server |
-| `pnpm build` | Produce the production build and type-check the project |
+| `pnpm dev` | Read the documentation, then start the development server |
+| `pnpm build` | Read the documentation, then produce the production build and type-check the project |
 | `pnpm start` | Serve a production build |
 | `pnpm check` | Verify formatting and lint rules with [Ultracite] (oxfmt + oxlint) |
 | `pnpm fix` | Apply the formatting and lint fixes `pnpm check` reports |
@@ -31,13 +31,14 @@ The site is then served on `http://localhost:3000`. A Dev Container definition i
 
 ```
 app/          The global stylesheet, the routes and layouts under app/[locale]/,
-              and the Route Handlers for docs images and the GitHub webhook
+              and the Route Handlers for the sitemap and the GitHub webhook
 components/   Presentational building blocks
 lib/          Data shared across components
 i18n/         The locales, the navigation helpers, and the request configuration
 messages/     Every string the site shows, one catalog per locale
 content/      Long-form documents in Markdown, one directory per locale
 assets/       Images imported by the code
+scripts/      fetch-docs.ts, which reads the documentation before a build
 proxy.ts      Serves a path without a locale prefix in English, docs included
 mdx-components.tsx  The site's styles for the elements Markdown produces
 ```
@@ -52,19 +53,22 @@ Components read their strings with `getTranslations` from `next-intl/server`. Th
 
 ## Documentation
 
-`/docs` serves the user documentation that [publira/publira](https://github.com/publira/publira) keeps under `docs/<locale>/`, laid out as its `docs/README.md` describes: `/docs/next/...` from `main`, and `/docs/vX.Y/...` from the highest `vX.Y.Z` tag of each minor version whose tree has `docs/en/`. A URL without a version (`/docs`, `/docs/<slug>`) serves the newest release, links its pages without a version too, and names the versioned URL as its canonical one. Every locale is served under its prefix (`/ja/docs/...`): a page its tree lacks shows the English one there, marked `lang="en"` under a notice that it is not translated yet, and names the English URL as its canonical one. A URL a version has no page at, but that one of its pages lists in its `redirect_from` frontmatter as a URL it was published at before, redirects to that page in the same version and locale; any other shows the not-found page. The page's parts stream in behind their own `<Suspense>` boundaries, so both answer 200: the redirect is a `<meta http-equiv="refresh">` and a client-side navigation, and the not-found page is marked `noindex`. `lib/docs.ts` reads the tags and the trees through the GitHub REST API, and a tree's Markdown in one GraphQL query, inside `"use cache: remote"` functions. The components that show what it reads are `"use cache: remote"` components of their own, rendered on request behind `<Suspense>`, so a build reads nothing from GitHub, and `components/docs-content.tsx` compiles each page as plain Markdown with the styles in `mdx-components.tsx`. A page's relative link to a `.md` file or an image leads to that page or image in the same version and locale, and its link to a file or directory at `https://github.com/publira/publira/blob/main/...` or `tree/main/...` leads to the same path at the version's tag, such as `v0.5.2` for `v0.5`, so a release's documentation points at the source it describes.
+`/docs` serves the user documentation that [publira/publira](https://github.com/publira/publira) keeps under `docs/<locale>/`, laid out as its `docs/README.md` describes: `/docs/next/...` from `main`, and `/docs/vX.Y/...` from the highest `vX.Y.Z` tag of each minor version whose tree has `docs/en/`. A URL without a version (`/docs`, `/docs/<slug>`) serves the newest release, links its pages without a version too, and names the versioned URL as its canonical one. Every locale is served under its prefix (`/ja/docs/...`): a page its tree lacks shows the English one there, marked `lang="en"` under a notice that it is not translated yet, and names the English URL as its canonical one. A URL a version has no page at, but that one of its pages lists in its `redirect_from` frontmatter as a URL it was published at before, redirects to that page in the same version and locale; any other shows the not-found page. The page's parts render behind their own `<Suspense>` boundaries, so both answer 200: the redirect is a `<meta http-equiv="refresh">` and a client-side navigation, and the not-found page is marked `noindex`.
+
+`pnpm dev` and `pnpm build` first run `scripts/fetch-docs.ts`, which keeps a partial clone of publira/publira (`--filter=blob:none`) in `.docs/`, fetches the Markdown and images of every served version in one request, and writes what `lib/docs.ts` reads to `.docs/snapshot.json`: the versions, their trees, the Markdown, and each image's size. `git` over HTTPS does not count against the GitHub API's rate limit, and the build asks the API nothing. Every version's pages are prerendered in every locale through `generateStaticParams`, together with the former URLs that redirect, so a page is served from the static output; a URL the build did not list renders on request from the snapshot, which is traced into that function. `components/docs-content.tsx` compiles each page as plain Markdown with the styles in `mdx-components.tsx`. A page's relative link to a `.md` file leads to that page in the same version and locale, and its image loads through `next/image` from `raw.githubusercontent.com` at the commit the version was read from, which `images.remotePatterns` allows. Its link to a file or directory at `https://github.com/publira/publira/blob/main/...` or `tree/main/...` leads to the same path at the version's tag, such as `v0.5.2` for `v0.5`, so a release's documentation points at the source it describes.
 
 `/schemas/app-manifest/v<N>.json` serves the JSON Schema of the app manifest's format `N`, its `schemaVersion`, from `mobile/config/app.schema.v<N>.json` on `main`, so a tenant's `app.yaml` names it in its `$schema` line across releases. A format with no such file answers 404. The route sits outside `[locale]` and has no localized path.
 
-The cache holds until publira/publira's webhook reaches `/api/webhooks/github`: a push to `main` that changes a file under `docs/` revalidates `next`, one under `mobile/config/` revalidates the schemas, and a `v*` tag created or deleted revalidates the list of releases. The webhook subscribes to Release events as well as pushes: the home page names, checks out, and links the newest published Release, which a Release published, unpublished, edited, deleted, or moved into or out of prerelease revalidates. A tag alone does not change it, since a release's images are pushed before its Release is published. A deployment reads three environment variables:
+The documentation changes with a deployment, which publira/publira's webhook starts through `/api/webhooks/github`: a push to `main` that changes a file under `docs/`, and a `v*` tag created or deleted, POST to the Deploy Hook in `VERCEL_DEPLOY_HOOK_URL`. A push to `main` that changes a file under `mobile/config/` revalidates the schemas. The webhook subscribes to Release events as well as pushes: the home page names, checks out, and links the newest published Release, which a Release published, unpublished, edited, deleted, or moved into or out of prerelease revalidates. A tag alone does not change it, since a release's images are pushed before its Release is published. A deployment reads four environment variables:
 
 | Variable | What it is for |
 | --- | --- |
 | `GITHUB_APP_ID` | The ID of the GitHub App the site reads publira/publira as, with an installation token |
 | `GITHUB_APP_PRIVATE_KEY` | A private key of that App, in PEM; line breaks may be written as `\n` |
 | `GITHUB_WEBHOOK_SECRET` | The webhook's secret, which signs each delivery. Without it every delivery is rejected |
+| `VERCEL_DEPLOY_HOOK_URL` | The URL of the `docs-webhook` Deploy Hook (branch `main`), which the webhook POSTs to. Production only |
 
-Without the App, the site reads with `GITHUB_TOKEN` instead, or without a token, which GitHub allows 60 requests an hour. Locally, `GITHUB_TOKEN=$(gh auth token) pnpm dev` does the same.
+Without the App, the site reads the latest Release and the schemas with `GITHUB_TOKEN` instead, or without a token, which GitHub allows 60 requests an hour. Locally, `GITHUB_TOKEN=$(gh auth token) pnpm dev` does the same.
 
 ## Subpath imports
 

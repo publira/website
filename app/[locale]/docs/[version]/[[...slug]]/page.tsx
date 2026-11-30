@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { hasLocale } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 
@@ -15,6 +16,7 @@ import {
 import { getRootLocale } from "#i18n/locale";
 import { getAlternates, getOpenGraph } from "#i18n/metadata";
 import { getPathname } from "#i18n/navigation";
+import { routing } from "#i18n/routing";
 import {
   findPage,
   getCurrentVersion,
@@ -22,11 +24,38 @@ import {
   getDocsPageLocales,
   getDocsPath,
   getDocsTree,
+  getRedirectedSlugs,
+  getServedSlugs,
   latestVersion,
   nextVersion,
 } from "#lib/docs";
 
 type Props = PageProps<"/[locale]/docs/[version]/[[...slug]]">;
+
+/**
+ * Every URL a version serves in a locale: its root, its pages, and the former
+ * URLs that redirect to them. Any other renders on request as the not-found
+ * page.
+ */
+export const generateStaticParams = ({
+  params: { locale, version },
+}: {
+  readonly params: { readonly locale: string; readonly version: string };
+}) => {
+  if (!hasLocale(routing.locales, locale)) {
+    return [];
+  }
+
+  const served = version === latestVersion ? getCurrentVersion() : version;
+
+  const slugs = new Set([
+    "",
+    ...getServedSlugs(served, locale),
+    ...getRedirectedSlugs(served, locale),
+  ]);
+
+  return [...slugs].map((slug) => ({ slug: slug ? slug.split("/") : [] }));
+};
 
 const loadPage = async (params: Props["params"]) => {
   const [{ slug = [], version: segment }, locale] = await Promise.all([
@@ -36,11 +65,10 @@ const loadPage = async (params: Props["params"]) => {
 
   // `latest` renders as the newest release's page, so the canonical link and
   // the links inside it name that release.
-  const version =
-    segment === latestVersion ? await getCurrentVersion() : segment;
+  const version = segment === latestVersion ? getCurrentVersion() : segment;
 
   return {
-    found: await getDocsPage(version, locale, slug),
+    found: getDocsPage(version, locale, slug),
     locale,
     segment,
     slug,
@@ -57,10 +85,8 @@ export const generateMetadata = async ({
     return {};
   }
 
-  const [latest, t] = await Promise.all([
-    getCurrentVersion(),
-    getTranslations(),
-  ]);
+  const latest = getCurrentVersion();
+  const t = await getTranslations();
 
   const { language, page } = found;
   const path = getDocsPath(version, slug);
@@ -70,10 +96,8 @@ export const generateMetadata = async ({
   // locale's, which alone is indexed.
   const indexed = version !== nextVersion;
 
-  const [latestTree, locales] = await Promise.all([
-    indexed ? null : getDocsTree(latest, language),
-    getDocsPageLocales(version, slug),
-  ]);
+  const latestTree = indexed ? null : getDocsTree(latest, language);
+  const locales = getDocsPageLocales(version, slug);
 
   const canonical =
     latestTree && findPage(latestTree, slug) ? getDocsPath(latest, slug) : path;
@@ -101,8 +125,9 @@ export const generateMetadata = async ({
   };
 };
 
-// Each part reads what it shows, cached, behind a boundary of its own; the
-// page itself reads nothing. The heading answers a URL without a page.
+// Each part reads what it shows behind a boundary of its own, so a URL the
+// build did not list renders on request after the frame. The heading answers
+// a URL without a page.
 const getPart = async (params: Props["params"]) => {
   const { slug = [], version } = await params;
 

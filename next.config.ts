@@ -27,15 +27,22 @@ const nextConfig: NextConfig = {
     useOffline: true,
     useTypeScriptCli: true,
   },
-  // The docs images of each locale, at the URL that names their blob. Next.js
-  // adds the static imports' path itself.
   images: {
     // AVIF where the browser takes it, about a quarter smaller than WebP.
     formats: ["image/avif", "image/webp"],
-    localPatterns: [
-      { pathname: "/docs/images/**", search: "" },
-      { pathname: "/*/docs/images/**", search: "" },
+    // The docs images, at the commit their version was read from.
+    remotePatterns: [
+      {
+        hostname: "raw.githubusercontent.com",
+        pathname: "/publira/publira/*/docs/**",
+        protocol: "https",
+        search: "",
+      },
     ],
+  },
+  // A docs URL the build did not list renders on request from the snapshot.
+  outputFileTracingIncludes: {
+    "/\\[locale\\]/docs/**": [".docs/snapshot.json"],
   },
   partialPrefetching: true,
   reactCompiler: true,

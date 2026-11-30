@@ -1,7 +1,6 @@
 import { evaluate } from "@mdx-js/mdx";
 import remarkSugarHigh from "@sugar-high/remark";
 import type { Locale } from "next-intl";
-import { cacheLife, cacheTag } from "next/cache";
 import Image from "next/image";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import rehypeSlug from "rehype-slug";
@@ -11,17 +10,14 @@ import { lang } from "sugar-high/lang";
 
 import { getRootLocale } from "#i18n/locale";
 import {
-  docsCacheTags,
   docsSourceLocale,
-  resolveDocsImage,
   findPage,
-  getBlob,
   getCurrentVersion,
+  getDocsMarkdown,
   getDocsTree,
-  getDocsImageSize,
   getDocsVersions,
   latestVersion,
-  nextVersion,
+  resolveDocsImage,
   resolveDocsUrl,
 } from "#lib/docs";
 import type { DocsTrees, DocsVersion } from "#lib/docs";
@@ -64,7 +60,7 @@ const remarkDocsUrls =
  * before it loads. Runs before `remarkDocsUrls` rewrites the URLs.
  */
 const remarkDocsImageSizes =
-  (trees: DocsTrees, from: string) => () => async (root: MarkdownNode) => {
+  (trees: DocsTrees, from: string) => () => (root: MarkdownNode) => {
     const definitions = new Map<string | undefined, string | undefined>();
     const images: MarkdownNode[] = [];
     visit(root, (node) => {
@@ -75,23 +71,19 @@ const remarkDocsImageSizes =
       }
     });
 
-    await Promise.all(
-      images.map(async (node) => {
-        const url = node.url ?? definitions.get(node.identifier);
+    for (const node of images) {
+      const url = node.url ?? definitions.get(node.identifier);
 
-        const image =
-          url === undefined ? null : resolveDocsImage(trees, from, url);
+      const size =
+        url === undefined ? null : resolveDocsImage(trees, from, url)?.size;
 
-        const size = image && (await getDocsImageSize(image));
-
-        if (size) {
-          node.data = {
-            ...node.data,
-            hProperties: { ...node.data?.hProperties, ...size },
-          };
-        }
-      })
-    );
+      if (size) {
+        node.data = {
+          ...node.data,
+          hProperties: { ...node.data?.hProperties, ...size },
+        };
+      }
+    }
   };
 
 /** Sugar High reads a fence in a language it lacks as JavaScript. */
@@ -114,7 +106,7 @@ interface MarkdownImageProps {
 /**
  * An image of the tree at the width the text column (`max-w-3xl`) shows it.
  * Only those get a size from `remarkDocsImageSizes`, and with it a URL that
- * `images.localPatterns` allows.
+ * `images.remotePatterns` allows.
  */
 const DocsImage = (props: MarkdownImageProps) => {
   const { alt = "", src, title } = props;
@@ -126,7 +118,7 @@ const DocsImage = (props: MarkdownImageProps) => {
   }
 
   // `next/image` serves an SVG as it is only when `src` ends in `.svg`, and
-  // `localPatterns` allows no query.
+  // `remotePatterns` allows no query.
   const [file] = src.split(/[?#]/u, 1);
 
   return (
@@ -157,29 +149,22 @@ export const DocsContent = async ({
   slug,
   version: linkVersion,
 }: DocsContentProps) => {
-  "use cache: remote";
-  cacheLife("max");
-  cacheTag(
-    linkVersion === nextVersion ? docsCacheTags.next : docsCacheTags.releases
-  );
+  const locale = await getRootLocale();
 
-  const [locale, version, versions] = await Promise.all([
-    getRootLocale(),
-    linkVersion === latestVersion ? getCurrentVersion() : linkVersion,
-    getDocsVersions(),
-  ]);
+  const version =
+    linkVersion === latestVersion ? getCurrentVersion() : linkVersion;
 
-  const served = versions.find(({ name }) => name === version);
+  const served = getDocsVersions().find(({ name }) => name === version);
 
   // The heading answers a URL without a page with a redirect or a 404.
   if (!served) {
     return null;
   }
 
-  const [tree, source] = await Promise.all([
-    getDocsTree(version, locale),
-    locale === docsSourceLocale ? null : getDocsTree(version, docsSourceLocale),
-  ]);
+  const tree = getDocsTree(version, locale);
+
+  const source =
+    locale === docsSourceLocale ? null : getDocsTree(version, docsSourceLocale);
 
   const translation = tree && findPage(tree, slug);
   const page = translation ?? (source && findPage(source, slug));
@@ -193,29 +178,26 @@ export const DocsContent = async ({
     (candidate) => candidate !== null
   );
 
-  const { default: Content } = await evaluate(
-    new TextDecoder().decode(await getBlob(page.sha)),
-    {
-      Fragment,
-      jsx,
-      jsxs,
-      format: "md",
-      rehypePlugins: [rehypeSlug],
-      remarkPlugins: [
-        remarkFrontmatter,
-        remarkGfm,
-        remarkDocsImageSizes(trees, page.path),
-        remarkDocsUrls(
-          locale,
-          trees,
-          { name: linkVersion, ref: served.ref },
-          page.path
-        ),
-        remarkPlaintextFences,
-        remarkSugarHigh,
-      ],
-    }
-  );
+  const { default: Content } = await evaluate(getDocsMarkdown(page), {
+    Fragment,
+    jsx,
+    jsxs,
+    format: "md",
+    rehypePlugins: [rehypeSlug],
+    remarkPlugins: [
+      remarkFrontmatter,
+      remarkGfm,
+      remarkDocsImageSizes(trees, page.path),
+      remarkDocsUrls(
+        locale,
+        trees,
+        { name: linkVersion, ref: served.ref },
+        page.path
+      ),
+      remarkPlaintextFences,
+      remarkSugarHigh,
+    ],
+  });
 
   // An untranslated article is read in the source locale.
   return (

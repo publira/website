@@ -1,10 +1,8 @@
 import { getTranslations } from "next-intl/server";
-import { cacheLife } from "next/cache";
-import { Suspense } from "react";
 import type { ReactNode } from "react";
 
 import { Link } from "#i18n/navigation";
-import { resolveCurrentDocsPath, skipGitHubInBuild } from "#lib/docs";
+import { getCurrentDocsPath } from "#lib/docs";
 
 // `hash` is the id rehype-slug gives the heading in the docs page.
 const topics = [
@@ -54,16 +52,15 @@ const code = (chunks: ReactNode) => <code>{chunks}</code>;
 
 type Guide = (typeof topics)[number]["guides"][number];
 
-/** A guide's link: `/docs` until the page is known to be in the newest version. */
-const withHash = (guide: Guide, path: string) =>
-  "hash" in guide ? `${path}#${guide.hash}` : path;
+/** A guide's link, in the newest version, or `/docs` when it has no page. */
+const getGuideHref = (guide: Guide) => {
+  const path = getCurrentDocsPath(guide.slug);
 
-interface GuideListProps {
-  /** Each guide's link, by its key. */
-  readonly hrefs?: ReadonlyMap<string, string>;
-}
+  return "hash" in guide ? `${path}#${guide.hash}` : path;
+};
 
-const GuideList = async ({ hrefs }: GuideListProps) => {
+/** The guides, each linking its page in the newest version. */
+export const OperatingGuides = async () => {
   const t = await getTranslations("operating");
 
   return (
@@ -81,7 +78,7 @@ const GuideList = async ({ hrefs }: GuideListProps) => {
               <li key={guide.key}>
                 <Link
                   className="text-primary hover:underline"
-                  href={hrefs?.get(guide.key) ?? withHash(guide, "/docs")}
+                  href={getGuideHref(guide)}
                 >
                   {t(`guides.${guide.key}`)}
                 </Link>
@@ -93,38 +90,3 @@ const GuideList = async ({ hrefs }: GuideListProps) => {
     </ul>
   );
 };
-
-/** The list, each guide linking its page in the newest version. */
-const LinkedGuideList = async () => {
-  "use cache: remote";
-
-  if (skipGitHubInBuild()) {
-    return null;
-  }
-
-  const links = await Promise.all(
-    topics
-      .flatMap((topic): readonly Guide[] => topic.guides)
-      .map(async (guide) => {
-        const { path, resolved } = await resolveCurrentDocsPath(guide.slug);
-
-        return { href: withHash(guide, path), key: guide.key, resolved };
-      })
-  );
-
-  if (links.every(({ resolved }) => resolved)) {
-    cacheLife("max");
-  } else {
-    cacheLife("minutes");
-  }
-
-  return (
-    <GuideList hrefs={new Map(links.map(({ href, key }) => [key, href]))} />
-  );
-};
-
-export const OperatingGuides = () => (
-  <Suspense fallback={<GuideList />}>
-    <LinkedGuideList />
-  </Suspense>
-);
