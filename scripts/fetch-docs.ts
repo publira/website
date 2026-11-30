@@ -33,7 +33,7 @@ const releaseTag = /^v(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)$/u;
 const blobFilter = "--filter=blob:none";
 
 /** Runs `git`, with `input` on its standard input, and returns its output. */
-const git = (args: readonly string[], input = "") => {
+const git = (args: readonly string[], input?: string) => {
   const { promise, reject, resolve } = Promise.withResolvers<Buffer>();
 
   // Whichever `git` the build image has.
@@ -42,14 +42,15 @@ const git = (args: readonly string[], input = "") => {
     // A blob that was not fetched is an error rather than a request apiece,
     // where `git` is 2.44 or later.
     env: { ...process.env, GIT_NO_LAZY_FETCH: "1" },
-    stdio: "pipe",
+    // A command that reads no input gets none, so it can exit before a write.
+    stdio: [input === undefined ? "ignore" : "pipe", "pipe", "pipe"],
   });
 
   const chunks: Buffer[] = [];
   const errors: Buffer[] = [];
-  child.stdout.on("data", (chunk: Buffer) => chunks.push(chunk));
+  child.stdout?.on("data", (chunk: Buffer) => chunks.push(chunk));
   // Shown only on failure: `--batch-all-objects` warns of the partial clone.
-  child.stderr.on("data", (chunk: Buffer) => errors.push(chunk));
+  child.stderr?.on("data", (chunk: Buffer) => errors.push(chunk));
   child.on("error", reject);
 
   child.on("close", (code) => {
@@ -64,7 +65,9 @@ const git = (args: readonly string[], input = "") => {
     }
   });
 
-  child.stdin.end(input);
+  // A git that fails before reading closes the pipe; its exit code says why.
+  child.stdin?.on("error", () => null);
+  child.stdin?.end(input);
 
   return promise;
 };
