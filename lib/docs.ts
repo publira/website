@@ -276,12 +276,10 @@ const toImage = (
 ): DocsImage[] => {
   const { directories } = parsePath(entry);
 
-  if (
-    !(
-      directories &&
-      docsImageExtensions.has(path.posix.extname(entry).toLowerCase())
-    )
-  ) {
+  if (!(
+    directories &&
+    docsImageExtensions.has(path.posix.extname(entry).toLowerCase())
+  )) {
     return [];
   }
 
