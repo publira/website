@@ -31,7 +31,7 @@
     "@sugar-high/react": "2.5.1",
     "@sugar-high/remark": "1.0.4",
     "image-size": "2.3.0",
-    "next": "16.4.6",
+    "next": "16.5.0",
     "next-intl": "4.16.2",
     "react": "19.3.1",
     "react-dom": "19.3.1",
