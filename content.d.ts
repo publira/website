@@ -3,10 +3,7 @@
 declare module "*.md" {
   import type { MDXContent } from "mdx/types";
 
-  export const frontmatter: {
-    readonly description: string;
-    readonly title: string;
-  };
+  export const frontmatter: Readonly<Record<"description" | "title", string>>;
 
   const Content: MDXContent;
   export default Content;
