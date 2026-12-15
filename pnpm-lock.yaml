@@ -198,11 +198,11 @@ importers:
         specifier: 8.3.1
         version: 8.3.1
       '@sugar-high/react':
-        specifier: 2.5.1
-        version: 2.5.1(react@19.3.1)
+        specifier: 2.5.2
+        version: 2.5.2(react@19.3.1)
       '@sugar-high/remark':
-        specifier: 1.0.4
-        version: 1.0.4
+        specifier: 1.0.5
+        version: 1.0.5
       image-size:
         specifier: 2.3.0
         version: 2.3.0
@@ -231,8 +231,8 @@ importers:
         specifier: 6.0.0
         version: 6.0.0
       sugar-high:
-        specifier: 2.7.1
-        version: 2.7.1
+        specifier: 2.8.0
+        version: 2.8.0
       yaml:
         specifier: 2.9.1
         version: 2.9.1
@@ -1292,13 +1292,13 @@ packages:
   '@sonarsource/analyzer-commons-configurations@2.31.0-5284':
     resolution: {integrity: sha512-ruk3blMs9BE9RNSp9LPpWZAIjxJmq4Cp00E3cELIHz7Kym3WxdWGRlKOMYLRQ5tJg/de7jN5AtEElY3bGIfTcw==}
 
-  '@sugar-high/react@2.5.1':
-    resolution: {integrity: sha512-8kp6oN/Cud3Aj+QpvRZFZaA3lIBQwqZVINSkdOuBvK0V6F6ABnzIxqCvK/26uc/zamVb7k1z+h9KTwYL+WXmGg==}
+  '@sugar-high/react@2.5.2':
+    resolution: {integrity: sha512-yggmIau12wggcxxABjHMKucJeojrVD+BGva5vU5eQazPfUX5jUeZbnGzwzJsp/1WGsvEeouM9D266JjRWvX2fA==}
     peerDependencies:
       react: ^18.0.0 || ^19.0.0
 
-  '@sugar-high/remark@1.0.4':
-    resolution: {integrity: sha512-ZjZ8onzOMF8ezuPd3Xll+YYdzCEUpo5BbvcX27o7PUn9NOZZd1g45ErUgR0WMp0MqR4E5cWdpAJqJ5ylHlQ99Q==}
+  '@sugar-high/remark@1.0.5':
+    resolution: {integrity: sha512-+8A0P8V348jRFJlSr5I9lvOhMuxtKcuette/4yipEFURRReaeZ+Wf93hcTxqi1SiiYyTjt9nSyZRrTI7JgPcMQ==}
 
   '@swc/core-darwin-arm64@1.16.30':
     resolution: {integrity: sha512-u9w+L5XQmCgMBVikisnfVM71+zg6+mrAJDTHNwYjJ51PWB6nrEkrluWBC9bRBAagk4FMvd7BKHpQYwyKS52pcQ==}
@@ -3642,8 +3642,8 @@ packages:
       babel-plugin-macros:
         optional: true
 
-  sugar-high@2.7.1:
-    resolution: {integrity: sha512-zAm12wQjl7Zx41MrOdX5qyFg2QH1y2GOk1K5sccVcStH5HKuCFxWoYEogptPEteF94RiHKBPXJ7CfuIc5IKv0w==}
+  sugar-high@2.8.0:
+    resolution: {integrity: sha512-tiuB19ISlqfAO0JiggnCuWhOC+IrB6Mh6bSTXY+BXQ42hGU8ArqSp+vNkC+lH0VrhyoW4c6dSJShbE94LOHoSg==}
 
   supports-color@7.2.0:
     resolution: {integrity: sha512-qpCAvRl9stuOHveKsn7HncJRvv501qIacKzQlO/+Lwxc9+0q2wLyv4Dfvt80/DPn2pqOBsJdDiogXGR9+OvwRw==}
@@ -4617,14 +4617,14 @@ snapshots:
 
   '@sonarsource/analyzer-commons-configurations@2.31.0-5284': {}
 
-  '@sugar-high/react@2.5.1(react@19.3.1)':
+  '@sugar-high/react@2.5.2(react@19.3.1)':
     dependencies:
       react: 19.3.1
-      sugar-high: 2.7.1
+      sugar-high: 2.8.0
 
-  '@sugar-high/remark@1.0.4':
+  '@sugar-high/remark@1.0.5':
     dependencies:
-      sugar-high: 2.7.1
+      sugar-high: 2.8.0
       unist-util-map: 4.0.0
 
   '@swc/core-darwin-arm64@1.16.30':
@@ -7368,7 +7368,7 @@ snapshots:
       client-only: 0.0.1
       react: 19.3.1
 
-  sugar-high@2.7.1: {}
+  sugar-high@2.8.0: {}
 
   supports-color@7.2.0:
     dependencies:
