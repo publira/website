@@ -100,12 +100,16 @@
         "body": "Colors, typefaces, logo, icon, and the image beside the sign-in form are edited against a live preview built from the same parts as the public site, in a light palette and a dark one that each reader chooses between or leaves to their device. The site keeps its current theme until this one is saved."
       },
       "payments": {
-        "title": "Paid episodes, through the provider you choose",
-        "body": "A tenant sells through Stripe or PAY.JP on the web and through the App Store and Google Play in its app: an episode to keep or to rent, a volume, or the rest of a series at a bundle discount, at a campaign price it schedules ahead. A purchase is written only when the provider's signed notification arrives, staff refund all of it or part, and a full refund or a dispute closes the episode again. A period's purchases can be reconciled against the provider's and the stores' own records."
+        "title": "Paid episodes, through the providers you choose",
+        "body": "A tenant sells on the web through Stripe, PAY.JP, PayPay, or Paidy, as many of them as it sets up, with the reader choosing one at checkout, and through the App Store and Google Play in its app: an episode to keep or to rent, a volume, or the rest of a series at a bundle discount, at a campaign price it schedules ahead. A purchase is written only once the provider confirms it, staff refund all of it or part, and a full refund or a dispute closes the episode again. A period's purchases can be reconciled against the provider's and the stores' own records."
       },
       "plansAndCoins": {
         "title": "Subscription plans and coins",
         "body": "A tenant also sells subscription plans, billed every period through Stripe, the App Store, or Google Play, that open the whole catalog, some of its labels, or some of its series, and close them again once a subscription is canceled or left unpaid; what subscribers pay is shared out to the authors on the royalty statements. Where the install allows it, readers can buy a pack of the tenant's own coins, under the name it gives them, on the site or in the app, and spend them on episodes without a payment page for each one, until they expire after the days the tenant sets."
+      },
+      "promotionsAndTips": {
+        "title": "Promotion codes and tips",
+        "body": "Staff issue promotion codes that take a fixed amount or a percentage off at checkout, on one series or the whole catalog, between the dates they set and up to the number of redemptions they allow, and pause or delete them when the campaign is over. Where the tenant takes tips, a reader who finishes an episode can tip its authors one of the amounts the tenant sets, and the tips are shared out to the authors on the royalty statements."
       },
       "freeReading": {
         "title": "Free to read, on the tenant's schedule",
@@ -113,7 +117,7 @@
       },
       "signIn": {
         "title": "Sign in with a passkey, Apple, or Google",
-        "body": "Readers sign in to the site and the app with an email address, a passkey that works on both, or the Apple and Google credentials each tenant registers. Tenant staff and the platform's operators can turn on two-step verification, which staff can answer with a passkey, and the platform can require it of every tenant administrator and every operator."
+        "body": "Readers sign in to the site and the app with an email address, a passkey that works on both, or the Apple and Google credentials each tenant registers. Readers, tenant staff, and the platform's operators can all turn on two-step verification with an authenticator app, which staff can also answer with a passkey, and the platform can require it of every tenant administrator and every operator."
       },
       "surfaces": {
         "title": "The site, the app, or both",
@@ -122,6 +126,10 @@
       "royalties": {
         "title": "Royalties, closed month by month",
         "body": "Each credited author carries a share of an episode's sales, including what it earns in a volume or in the rest of a series, and of the subscription payments shared to it. A month closes into a statement — by hand, or on the day the tenant chooses — and a closed statement downloads as CSV. An author linked to a reader account reads their own episodes without buying them and cannot rate them, and where the tenant turns it on, follows how they are read, what they earn, their closed statements, and the comments on them from My Page, on the site or in the app."
+      },
+      "taxAndReceipts": {
+        "title": "Tax and receipts under the tenant's name",
+        "body": "A tenant sets the tax rate its prices include, which applies from the next purchase on, and the share withheld from each author's payout when a month of royalties closes. Each purchase and each tip is followed by a receipt by mail, issued under the name and the qualified invoice registration number the tenant enters."
       },
       "reports": {
         "title": "Reports on what sells and who reads",
@@ -155,13 +163,17 @@
         "title": "An audit log per tenant",
         "body": "Who did what, when, and how it turned out — filtered by period, action, or actor, with dates read as calendar days in the tenant's own time zone, and downloaded as CSV for any period. The database roles the processes connect as can neither change nor delete an entry once it is written."
       },
+      "integrations": {
+        "title": "API keys and webhooks for the tenant's own systems",
+        "body": "A tenant's own systems read and change it through the admin API, with keys issued in the console, each limited to the scopes it names, such as the catalog or purchases, and revoked once it is no longer needed. Webhooks send its sales, refunds, sign-ups, and subscriptions to the URLs it registers as they happen."
+      },
       "databaseRoles": {
         "title": "Role-separated database access",
         "body": "The reader-facing API, both consoles, and each background job connect to PostgreSQL as roles of their own, and row-level security keeps every tenant's rows apart."
       },
       "storage": {
         "title": "Object storage and image delivery",
-        "body": "Episode pages, eye-catches, and genre artwork upload to the S3-compatible bucket the install is set up with, and the server resizes and converts them to WebP or AVIF on the way out, taking the same path locally as it does in production. A tenant's images can be served from an image host of its own."
+        "body": "Episode pages, eye-catches, and genre artwork upload to the bucket the install is set up with, on an S3-compatible store or on Google Cloud Storage, and the server resizes and converts them to WebP or AVIF on the way out, taking the same path locally as it does in production. A tenant's images can be served from an image host of its own."
       },
       "cache": {
         "title": "A cache built for many instances",
@@ -211,11 +223,11 @@
     },
     "admin": {
       "title": "The tenant console",
-      "description": "Where editors work: the catalog, the publishing queue and its calendar, the payment and sign-in providers, the theme and the pages of the public site, the announcements and who they reach, the messages readers send, the purchases they made and their refunds, what each author is owed, and the record of every change made to any of it."
+      "description": "Where editors work: the catalog, the publishing queue and its calendar, the payment and sign-in providers, promotion codes, the theme and the pages of the public site, the announcements and who they reach, the messages readers send, the purchases they made and their refunds, what each author is owed, the API keys and webhooks the publisher's own systems use, and the record of every change made to any of it."
     },
     "platform": {
       "title": "The platform console",
-      "description": "One level above the tenants, for whoever operates the install: what the install still needs set up, tenant status, cross-tenant events, the readers of every tenant, and the settings every tenant shares, from object storage to security policy."
+      "description": "One level above the tenants, for whoever operates the install: what the install still needs set up, tenant status, cross-tenant events, the readers of every tenant, and the settings every tenant shares, from object storage to rate limits."
     },
     "mobile": {
       "title": "The mobile app",
@@ -267,7 +279,7 @@
       },
       "viewer": {
         "title": "Episode viewer",
-        "caption": "Pages drawn on a canvas and turned as spreads, right to left, from the page the editor set the spreads to start on. The toolbar's slider moves a spread at a time, and past the last page the reader reacts to the episode and is offered the next one. The viewer is the package published on npm, so the paging, the spread, and the direction are the library's behaviour.",
+        "caption": "Pages drawn on a canvas and turned as spreads, right to left, from the page the editor set the spreads to start on. The toolbar's slider moves a spread at a time, and past the last page the reader reacts to the episode, can tip its authors where the tenant takes tips, and is offered the next one. The viewer is the package published on npm, so the paging, the spread, and the direction are the library's behaviour.",
         "views": {
           "spread": "A spread",
           "controls": "The toolbar and progress slider",
@@ -338,11 +350,12 @@
       },
       "payments": {
         "title": "Payments",
-        "caption": "The provider this tenant's web checkout runs through — Stripe or PAY.JP — with its keys, the App Store and Google Play credentials its app sells through, and the subscription plans it sells, each listed with its price, whether it opens the whole catalog, some labels, or some series, the stores it is sold in, and how many readers hold it. Every purchase readers made is found by reader, series, episode, or day, and refunded in full or in part. A secret is write-only: coming back, an editor sees its state and a mask, never the value.",
+        "caption": "The providers this tenant's web checkout runs through — any of Stripe, PAY.JP, PayPay, and Paidy, each with its own keys — the App Store and Google Play credentials its app sells through, the amounts readers can tip, and the subscription plans it sells, each listed with its price, whether it opens the whole catalog, some labels, or some series, the stores it is sold in, and how many readers hold it. Promotion codes take a fixed amount or a percentage off at checkout, on one series or the whole catalog, for as long as they are valid, and each shows how often it has been redeemed. Every purchase readers made is found by reader, series, episode, or day, and refunded in full or in part. A secret is write-only: coming back, an editor sees its state and a mask, never the value.",
         "views": {
           "checkout": "The web checkout",
           "inApp": "In-app purchase",
           "plans": "Subscription plans",
+          "promotionCodes": "Promotion codes",
           "purchases": "Purchases"
         }
       },
@@ -389,6 +402,10 @@
           "statement": "A closed statement"
         }
       },
+      "integrations": {
+        "title": "API keys and webhooks",
+        "caption": "The keys the publisher's own systems call the admin API with, each limited to the scopes it names, such as the catalog or purchases, listed with when it was last used until it is revoked, and the URLs the tenant's sales, refunds, sign-ups, and subscriptions are sent to as they happen."
+      },
       "auditLog": {
         "title": "Audit log",
         "caption": "Who did what, when, and how it turned out, with the actor and the record each action touched. It filters by period, action, or actor, and the dates are read as calendar days in the tenant's own time zone rather than the server's."
@@ -418,11 +435,12 @@
       },
       "settings": {
         "title": "Install settings",
-        "caption": "The one S3-compatible bucket every tenant's uploads go to, the SMTP relay the install sends through, the limits that guard sign-in, mail, and what a visitor who is not signed in may read, and the key pair Web Push signs with. A saved change reaches every running server without a restart.",
+        "caption": "The one bucket every tenant's uploads go to, on an S3-compatible store or on Google Cloud Storage, the SMTP relay the install sends through, the security policy, and the key pair Web Push signs with. Rate limits have a page of their own: how often one reader, client address, email address, or API key may sign in, send mail, buy, read without signing in, or call the API, by the minute, the hour, or the day. A saved change reaches every running server without a restart.",
         "views": {
           "storage": "Object storage",
           "email": "Email delivery",
           "security": "Security policy",
+          "rateLimits": "Rate limits",
           "webPush": "Web Push"
         }
       }
@@ -533,7 +551,7 @@
         "nodes": {
           "postgres": "PostgreSQL",
           "cache": "Redis-compatible cache",
-          "storage": "S3-compatible storage",
+          "storage": "S3-compatible storage or Google Cloud Storage",
           "smtp": "SMTP"
         }
       }
@@ -560,8 +578,8 @@
         "purpose": "The shared Next.js cache, so a deployment can run more than one instance behind a load balancer."
       },
       "storage": {
-        "name": "S3-compatible object storage",
-        "purpose": "Episode pages, eye-catches, and the other uploads. The bucket is saved with the install's settings rather than in each process's environment."
+        "name": "Object storage",
+        "purpose": "Episode pages, eye-catches, and the other uploads, in an S3-compatible bucket or on Google Cloud Storage. The bucket is saved with the install's settings rather than in each process's environment."
       },
       "smtp": {
         "name": "An SMTP relay",
@@ -573,7 +591,7 @@
       },
       "payments": {
         "name": "A payment provider",
-        "purpose": "One account per tenant, for paid episodes only: Stripe or PAY.JP on the web, and the App Store and Google Play in the app. A signed notification from the provider is what confirms a purchase."
+        "purpose": "For paid episodes only: one account or more per tenant with Stripe, PAY.JP, PayPay, or Paidy on the web, and the App Store and Google Play in the app. A purchase counts once the provider confirms it."
       },
       "inboundEmail": {
         "name": "An inbound email provider",
@@ -660,7 +678,7 @@
     "topics": {
       "health": {
         "title": "Health checks",
-        "body": "Every process answers <code>/livez</code> and <code>/readyz</code> over plain HTTP. The readiness check names each database login or service it checked and why one failed, ready for an orchestrator's probes or an uptime monitor, and the Compose file checks every Publira process with it."
+        "body": "Every process answers <code>/livez</code> and <code>/readyz</code> over plain HTTP, ready for an orchestrator's probes or an uptime monitor, and the Compose file checks every Publira process with it. The readiness check of the server and the worker names each database login or service it checked and why one failed; a web app, reachable on every domain it serves, answers with its status alone and writes the check that failed to its log."
       },
       "observability": {
         "title": "Logs, metrics, and alerts",

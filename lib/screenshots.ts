@@ -4,6 +4,7 @@ import type { StaticImageData } from "next/image";
 
 import adminAnnouncementAudience from "#assets/screenshots/admin/announcement-audience.png";
 import adminAnnouncements from "#assets/screenshots/admin/announcements.png";
+import adminApiKeysAndWebhooks from "#assets/screenshots/admin/api-keys-and-webhooks.png";
 import adminAppLinks from "#assets/screenshots/admin/app-links.png";
 import adminAuditLog from "#assets/screenshots/admin/audit-log.png";
 import adminAuthorAccounts from "#assets/screenshots/admin/author-accounts.png";
@@ -18,6 +19,7 @@ import adminEpisodes from "#assets/screenshots/admin/episodes.png";
 import adminPageTranslations from "#assets/screenshots/admin/page-translations.png";
 import adminPaymentCheckout from "#assets/screenshots/admin/payment-checkout.png";
 import adminPaymentInApp from "#assets/screenshots/admin/payment-in-app.png";
+import adminPromotionCodes from "#assets/screenshots/admin/promotion-codes.png";
 import adminPurchases from "#assets/screenshots/admin/purchases.png";
 import adminReadThrough from "#assets/screenshots/admin/read-through.png";
 import adminRevenue from "#assets/screenshots/admin/revenue.png";
@@ -67,6 +69,7 @@ import mobileViewer from "#assets/screenshots/mobile/viewer.png";
 import platformDashboardEvents from "#assets/screenshots/platform/dashboard-events.png";
 import platformDashboard from "#assets/screenshots/platform/dashboard.png";
 import platformEmail from "#assets/screenshots/platform/email.png";
+import platformRateLimits from "#assets/screenshots/platform/rate-limits.png";
 import platformSecurity from "#assets/screenshots/platform/security.png";
 import platformStorage from "#assets/screenshots/platform/storage.png";
 import platformTenantMembers from "#assets/screenshots/platform/tenant-members.png";
@@ -158,6 +161,7 @@ const groups = {
         ["admin.payments.views.checkout", adminPaymentCheckout],
         ["admin.payments.views.inApp", adminPaymentInApp],
         ["admin.payments.views.plans", adminSubscriptionPlans],
+        ["admin.payments.views.promotionCodes", adminPromotionCodes],
         ["admin.payments.views.purchases", adminPurchases],
       ],
     ],
@@ -199,6 +203,7 @@ const groups = {
         ["admin.reports.views.statement", adminRoyaltyStatement],
       ],
     ],
+    ["admin.integrations", adminApiKeysAndWebhooks],
     ["admin.auditLog", adminAuditLog],
   ],
   host: [
@@ -315,6 +320,7 @@ const groups = {
         ["platform.settings.views.storage", platformStorage],
         ["platform.settings.views.email", platformEmail],
         ["platform.settings.views.security", platformSecurity],
+        ["platform.settings.views.rateLimits", platformRateLimits],
         ["platform.settings.views.webPush", platformWebPush],
       ],
     ],
