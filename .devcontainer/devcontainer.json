@@ -4,6 +4,11 @@
   "features": {
     "ghcr.io/anthropics/devcontainer-features/claude-code:1.0.5": {}
   },
+  "securityOpt": [
+    "seccomp=unconfined",
+    "apparmor=unconfined",
+    "systempaths=unconfined"
+  ],
   "mounts": [
     "source=publira-website-claude-${devcontainerId},target=/home/vscode/.claude,type=volume",
     "source=publira-website-codex-${devcontainerId},target=/home/vscode/.codex,type=volume",
