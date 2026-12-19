@@ -48,6 +48,11 @@ const nextConfig: NextConfig = {
   reactCompiler: true,
   // See `app/api/sitemap/route.ts` (vercel/next.js#99055).
   rewrites: () => [{ destination: "/api/sitemap", source: "/sitemap.xml" }],
+  turbopack: {
+    rules: {
+      "*.css": { loaders: ["@tailwindcss/turbopack"] },
+    },
+  },
 };
 
 export default withNextIntl(withMDX(nextConfig));
