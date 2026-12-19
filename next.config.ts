@@ -40,6 +40,10 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  // Only the snapshot is needed at runtime. Keep the build-time clone out of bundles.
+  outputFileTracingExcludes: {
+    "/**": [".docs/publira.git/**"],
+  },
   // A docs URL the build did not list renders on request from the snapshot.
   outputFileTracingIncludes: {
     "/\\[locale\\]/docs/**": [".docs/snapshot.json"],
