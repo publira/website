@@ -22,7 +22,8 @@
     "prebuild": "pnpm check:messages && node scripts/fetch-docs.ts",
     "predev": "node scripts/fetch-docs.ts",
     "start": "next start",
-    "test": "node --test",
+    "test": "vitest run",
+    "test:watch": "vitest --watch",
     "typecheck": "next typegen && tsc --noEmit --incremental false"
   },
   "dependencies": {
@@ -59,7 +60,8 @@
     "oxlint-plugin-react-doctor": "0.9.23",
     "tailwindcss": "4.3.5",
     "typescript": "7.0.2",
-    "ultracite": "8.3.2"
+    "ultracite": "8.3.2",
+    "vitest": "5.1.2"
   },
   "devEngines": {
     "runtime": {

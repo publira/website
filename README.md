@@ -20,7 +20,8 @@ The site is then served on `http://localhost:3000`. A Dev Container definition i
 | `pnpm start` | Serve a production build |
 | `pnpm check` | Verify formatting and lint rules with [Ultracite] (oxfmt + oxlint) |
 | `pnpm fix` | Apply the formatting and lint fixes `pnpm check` reports |
-| `pnpm test` | Run the release selection and webhook tests |
+| `pnpm test` | Run the unit tests once with Vitest |
+| `pnpm test:watch` | Rerun the unit tests when files change |
 | `pnpm typecheck` | Generate the route types and type-check the project without building it |
 
 `pnpm install` also installs the [lefthook] git hooks, so committing formats the staged files with oxfmt and commits the result. It reformats nothing you have left unstaged, and `git commit --no-verify` skips it. Lint rules and the type check are not part of the hook: run `pnpm check`, `pnpm typecheck`, `pnpm test`, and `pnpm build` before opening a pull request. A type error surfaces in `pnpm typecheck` and `pnpm build`, not in `pnpm check`. CI runs `pnpm check`, `pnpm typecheck`, and `pnpm test`; the build runs in Vercel's preview deployment of the pull request.
