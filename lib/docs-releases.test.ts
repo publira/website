@@ -37,6 +37,9 @@ const currentRefs = async () => {
 };
 
 describe("published docs releases", () => {
+  const releasesUrl =
+    "https://api.github.com/repos/publira/publira/releases?per_page=100";
+
   afterEach(() => {
     vi.restoreAllMocks();
   });
@@ -97,7 +100,7 @@ describe("published docs releases", () => {
           [publishedRelease("v1.10.2"), publishedRelease("v1.10.3")],
           {
             headers: {
-              link: '<https://api.github.com/repos/publira/publira/releases?per_page=100&page=2>; rel="next"',
+              link: `<${releasesUrl}&page=2>; rel="next"`,
             },
           }
         )
@@ -123,6 +126,47 @@ describe("published docs releases", () => {
     vi.spyOn(globalThis, "fetch").mockResolvedValue(
       new Response(null, { status: 503 })
     );
+
+    await expect(readPublishedTags()).rejects.toThrow(
+      /Releases list with 503/u
+    );
+  });
+
+  it("deduplicates published tags across pages and stops at the last page", async () => {
+    const release = publishedRelease("v1.10.2");
+
+    const fetch = vi
+      .spyOn(globalThis, "fetch")
+      .mockRejectedValue(new Error("Unexpected Releases API request"))
+      .mockResolvedValueOnce(
+        Response.json([release], {
+          headers: { link: `<${releasesUrl}&page=2>; rel="next"` },
+        })
+      )
+      .mockResolvedValueOnce(
+        Response.json([release, publishedRelease("v1.9.0")], {
+          headers: { link: `<${releasesUrl}&page=1>; rel="prev"` },
+        })
+      );
+
+    await expect(readPublishedTags()).resolves.toStrictEqual(
+      new Set(["v1.10.2", "v1.9.0"])
+    );
+    expect(fetch.mock.calls.map(([url]) => url)).toStrictEqual([
+      `${releasesUrl}&page=1`,
+      `${releasesUrl}&page=2`,
+    ]);
+  });
+
+  it("discards partial results when a later Releases API page fails", async () => {
+    vi.spyOn(globalThis, "fetch")
+      .mockRejectedValue(new Error("Unexpected Releases API request"))
+      .mockResolvedValueOnce(
+        Response.json([publishedRelease("v1.10.2")], {
+          headers: { link: `<${releasesUrl}&page=2>; rel="next"` },
+        })
+      )
+      .mockResolvedValueOnce(new Response(null, { status: 503 }));
 
     await expect(readPublishedTags()).rejects.toThrow(
       /Releases list with 503/u
