@@ -2,19 +2,21 @@ import { Suspense } from "react";
 
 import { LocaleMenu, LocaleMenuFallback } from "#components/locale-menu";
 import { Link } from "#components/localized-link";
+import { getRootLocale } from "#i18n/locale";
 import type { Locale } from "#i18n/routing";
 import { routing } from "#i18n/routing";
 import { getMessages } from "#i18n/server";
+import { getDocsLandingPath } from "#lib/docs";
 
-// A docs page is one of many under its link, which opens the newest version's
-// root, so the link is current without being the page.
-const navigation = [
-  { current: "true", href: "/docs", key: "docs" },
-  { current: "page", href: "/libraries", key: "libraries" },
-  { current: "page", href: "/screenshots", key: "screenshots" },
-] as const;
+// The docs link marks the section as current throughout the docs.
+const getNavigation = (docsHref: string) =>
+  [
+    { current: "true", href: docsHref, key: "docs" },
+    { current: "page", href: "/libraries", key: "libraries" },
+    { current: "page", href: "/screenshots", key: "screenshots" },
+  ] as const;
 
-type NavigationKey = (typeof navigation)[number]["key"];
+type NavigationKey = ReturnType<typeof getNavigation>[number]["key"];
 
 /** A locale's name in its own language. */
 const autonym = (locale: string) =>
@@ -31,7 +33,12 @@ export const SiteHeader = async ({
   locales,
   section,
 }: SiteHeaderProps = {}) => {
-  const t = await getMessages();
+  const [currentLocale, t] = await Promise.all([
+    getRootLocale(),
+    getMessages(),
+  ]);
+
+  const navigation = getNavigation(await getDocsLandingPath(currentLocale));
 
   const menu = {
     label: t("header.localeLabel"),

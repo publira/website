@@ -3,8 +3,9 @@ import Image from "next/image";
 import heroImage from "#assets/screenshots/host/catalog-plain.png";
 import { BrowserFrame } from "#components/browser-frame";
 import { Link } from "#components/localized-link";
+import { getRootLocale } from "#i18n/locale";
 import { getMessages } from "#i18n/server";
-import { getLatestRelease } from "#lib/docs";
+import { getDocsLandingPath, getLatestRelease } from "#lib/docs";
 
 const facts = [
   "nextApps",
@@ -26,7 +27,8 @@ const Status = async ({ release }: { readonly release: string | null }) => {
 };
 
 export const Hero = async () => {
-  const t = await getMessages();
+  const [locale, t] = await Promise.all([getRootLocale(), getMessages()]);
+  const docsHref = await getDocsLandingPath(locale);
 
   return (
     <section>
@@ -49,7 +51,7 @@ export const Hero = async () => {
           </a>
           <Link
             className="border-primary text-primary hover:bg-accent rounded-sm border px-5 py-2.5 text-sm font-medium"
-            href="/docs"
+            href={docsHref}
           >
             {t("hero.docs")}
           </Link>

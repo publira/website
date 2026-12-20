@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { readFile } from "node:fs/promises";
 import path from "node:path";
 
 import { parse } from "yaml";
@@ -84,15 +85,34 @@ export interface DocsTree {
 }
 
 let snapshot: DocsSnapshot | undefined;
+let loadingSnapshot: Promise<DocsSnapshot> | null = null;
+
+// SAFETY: the fetch script writes this shape.
+const parseSnapshot = (source: string) => JSON.parse(source) as DocsSnapshot;
+
+const loadSnapshot = () => {
+  if (snapshot) {
+    return Promise.resolve(snapshot);
+  }
+
+  loadingSnapshot ??= readFile(docsSnapshotPath, "utf-8")
+    .then((source) => {
+      snapshot ??= parseSnapshot(source);
+
+      return snapshot;
+    })
+    .finally(() => {
+      loadingSnapshot = null;
+    });
+
+  return loadingSnapshot;
+};
 
 /** What `scripts/fetch-docs.ts` read before the build, which never changes. */
 const readSnapshot = () => {
   if (!snapshot) {
     try {
-      // SAFETY: the script writes this shape.
-      snapshot = JSON.parse(
-        readFileSync(docsSnapshotPath, "utf-8")
-      ) as DocsSnapshot;
+      snapshot = parseSnapshot(readFileSync(docsSnapshotPath, "utf-8"));
     } catch (error) {
       throw new Error(
         "The docs have not been fetched: run `node scripts/fetch-docs.ts`",
@@ -418,6 +438,20 @@ export const getDocsNavigation = (
         language: source.locale,
       }
   );
+};
+
+/** The newest version's index page, or its first page when it has no index. */
+export const getDocsLandingPath = async (locale: Locale) => {
+  await loadSnapshot();
+
+  const version = getCurrentVersion();
+  const segment = version === nextVersion ? nextVersion : latestVersion;
+
+  const page =
+    getDocsPage(version, locale, [])?.page ??
+    getDocsNavigation(version, locale)[0];
+
+  return getDocsPath(segment, page?.slug);
 };
 
 /** The URL of a page in a locale. */
