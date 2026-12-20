@@ -37,3 +37,6 @@ jobs:
 
       - name: Validate / Types
         run: pnpm typecheck
+
+      - name: Validate / Tests
+        run: pnpm test

@@ -6,6 +6,7 @@ import path from "node:path";
 import { imageSize } from "image-size";
 
 import { docsBranch, docsRepository, nextVersion } from "#lib/docs-path";
+import { readPublishedTags, selectDocsReleases } from "#lib/docs-releases";
 import {
   docsDirectory,
   docsImageExtensions,
@@ -15,19 +16,12 @@ import type {
   DocsImageSize,
   DocsSnapshot,
   DocsSnapshotEntry,
-  DocsSnapshotVersion,
 } from "#lib/docs-snapshot";
 
-// Reads publira/publira's documentation from a partial clone into the
-// snapshot that `lib/docs.ts` serves, so a build asks GitHub's API nothing.
-// `git` over HTTPS does not count against the API's rate limit.
-
-/** The locale a release is documented in when its tree has it. */
-const sourceLocale = "en";
+// Reads publication metadata from GitHub Releases and documentation trees
+// and blobs from a partial clone into the snapshot that `lib/docs.ts` serves.
 
 const repository = path.join(docsDirectory, "publira.git");
-
-const releaseTag = /^v(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)$/u;
 
 /** Fetches no blob until it is asked for by name. */
 const blobFilter = "--filter=blob:none";
@@ -115,73 +109,23 @@ const listEntries = async (commit: string): Promise<DocsSnapshotEntry[]> => {
   });
 };
 
-const hasSourceLocale = (entries: readonly DocsSnapshotEntry[]) =>
-  entries.some((entry) => entry.path.startsWith(`${sourceLocale}/`));
-
-/** Orders version numbers highest first. */
-const compareDescending = (a: readonly number[], b: readonly number[]) => {
-  for (const [index, number] of a.entries()) {
-    const other = b[index] ?? 0;
-
-    if (number !== other) {
-      return other - number;
-    }
-  }
-
-  return 0;
-};
-
-/**
- * The releases, newest first: the highest `vX.Y.Z` tag of each `X.Y` whose
- * tree has the source locale's docs. A pre-release tag is not a release.
- */
-const listReleases = async () => {
+/** The published release tags, resolved through the refreshed Git refs. */
+const listReleaseRefs = async () => {
   const output = await gitText([
     "for-each-ref",
     // A lightweight tag has no peeled commit, and names it itself.
-    "--format=%(refname:short) %(objectname) %(*objectname)",
+    "--format=%(refname:lstrip=2) %(objectname) %(*objectname)",
     "refs/tags/v*",
   ]);
 
-  const tags = output
+  return output
+    .trim()
     .split("\n")
-    .flatMap((line) => {
+    .map((line) => {
       const [tag = "", object = "", peeled] = line.split(" ");
 
-      return releaseTag.test(tag)
-        ? [
-            {
-              commit: peeled || object,
-              numbers: tag.slice(1).split(".").map(Number),
-              tag,
-            },
-          ]
-        : [];
-    })
-    .toSorted((a, b) => compareDescending(a.numbers, b.numbers));
-
-  const minors = Map.groupBy(
-    tags,
-    ({ numbers }) => `v${numbers.slice(0, 2).join(".")}`
-  );
-
-  const releases: DocsSnapshotVersion[] = [];
-
-  // A minor version is documented by its highest tag that has the docs.
-  for (const [name, candidates] of minors) {
-    for (const { commit, tag } of candidates) {
-      // Sequential, since each finds the release by the first documented tag.
-      // oxlint-disable-next-line no-await-in-loop
-      const entries = await listEntries(commit);
-
-      if (hasSourceLocale(entries)) {
-        releases.push({ commit, entries, name, ref: tag });
-        break;
-      }
-    }
-  }
-
-  return releases;
+      return { commit: peeled || object, tag };
+    });
 };
 
 /** Each object's content, read in one `git cat-file --batch`. */
@@ -263,6 +207,9 @@ const getImageSize = (blob: Buffer): DocsImageSize | null => {
 };
 
 const main = async () => {
+  // Read publication first so a concurrently published tag is not looked up
+  // against refs fetched before that release existed.
+  const published = await readPublishedTags();
   await mkdir(docsDirectory, { recursive: true });
   await updateRepository();
 
@@ -276,7 +223,11 @@ const main = async () => {
       name: nextVersion,
       ref: docsBranch,
     },
-    ...(await listReleases()),
+    ...(await selectDocsReleases(
+      await listReleaseRefs(),
+      published,
+      listEntries
+    )),
   ];
 
   const entries = versions.flatMap((version) => version.entries);
