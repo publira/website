@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "以自有品牌发行漫画的开源平台。",
-    "title": "{name} — 专为漫画打造的开源发行平台"
+    "title": "{$name} — 专为漫画打造的开源发行平台"
   },
   "header": {
     "tagline": "Open source, still in development",
@@ -48,7 +48,7 @@
     },
     "status": {
       "title": "仍在开发中",
-      "body": "Publira 仍在积极开发中，最新版本{version, select, none {} other { v{version} }}也尚不适合用于生产环境。本页介绍的功能目前都能运行，也可以用每个版本发布的镜像和一个 Compose 文件完成部署；但要真正供出版社使用，仍需阅读代码、根据自己的环境进行调整，并跟进每个 0.x 次版本可能带来的变更。请把它视为可供评估、二次开发和参与贡献的项目，而不是成品。"
+      "body": ".input {$version :string}\n.match $version\nnone {{Publira 仍在积极开发中，最新版本也尚不适合用于生产环境。本页介绍的功能目前都能运行，也可以用每个版本发布的镜像和一个 Compose 文件完成部署；但要真正供出版社使用，仍需阅读代码、根据自己的环境进行调整，并跟进每个 0.x 次版本可能带来的变更。请把它视为可供评估、二次开发和参与贡献的项目，而不是成品。}}\n* {{Publira 仍在积极开发中，最新版本 v{$version} 也尚不适合用于生产环境。本页介绍的功能目前都能运行，也可以用每个版本发布的镜像和一个 Compose 文件完成部署；但要真正供出版社使用，仍需阅读代码、根据自己的环境进行调整，并跟进每个 0.x 次版本可能带来的变更。请把它视为可供评估、二次开发和参与贡献的项目，而不是成品。}}"
     },
     "screenshot": {
       "alt": "Publira 面向读者的作品目录，最上方是租户的活动横幅",
@@ -240,11 +240,11 @@
       "address": "邮件客户端"
     },
     "dialog": {
-      "open": "放大查看{address}的“{title}”截图",
-      "openView": "放大查看{address}上“{title}”中的“{view}”截图",
+      "open": "放大查看{$address}的“{$title}”截图",
+      "openView": "放大查看{$address}上“{$title}”中的“{$view}”截图",
       "close": "关闭",
-      "position": "第 {current} 张，共 {total} 张",
-      "thumbnails": "“{title}”的截图"
+      "position": "第 {$current} 张，共 {$total} 张",
+      "thumbnails": "“{$title}”的截图"
     }
   },
   "screenshots": {
@@ -556,8 +556,8 @@
         }
       }
     },
-    "processes": "一个 <code>publira server</code> 进程承载公开、管理和平台三个命名空间，并为读者端和控制台两个源分发图片。以 <code>--role</code> 启动可以拆分角色：<code>--role storefront</code> 的进程只承接租户的域名，只持有面向读者的数据库登录凭据，还可以从 PostgreSQL 热备库读取已发布的作品目录；<code>--role admin,platform</code> 的进程则负责两个控制台。同一个二进制文件提供的 <code>publira worker</code> 负责投递邮件和推送通知，并运行所有定时任务：发布到期的章节、处理免费期的开始和结束、为每个租户切换日历日、重建排行榜、结算版税月份，以及清除超过保留期限的数据。部署所需的调度只靠它就够了；多个 worker 可以用 <code>--queue</code> 分担队列，在单台主机上也可以用 <code>publira server --with-worker</code> 将两者合并为一个进程运行。可选的 <code>email-renderer</code> 负责生成每封邮件的 HTML 部分，<code>publiractl</code> 负责数据库迁移、创建数据库角色和部署的初始设置，也可以手动运行 worker 的任意任务。",
-    "tracing": "每一层都接入了 <strong>OpenTelemetry</strong>，一次浏览器请求就是一条完整的链路：Next.js 的根 span、SSR 期间发出的 Connect RPC、Go 端同名的 span，以及其下的 <code>db.query</code> 子 span。可以接入你现有的任何 collector，也可以不启用追踪 (默认关闭)。两个 Go 进程还会导出 OpenTelemetry 指标，同样需要启用后才会导出。"
+    "processes": "一个 {#code}publira server{/code} 进程承载公开、管理和平台三个命名空间，并为读者端和控制台两个源分发图片。以 {#code}--role{/code} 启动可以拆分角色：{#code}--role storefront{/code} 的进程只承接租户的域名，只持有面向读者的数据库登录凭据，还可以从 PostgreSQL 热备库读取已发布的作品目录；{#code}--role admin,platform{/code} 的进程则负责两个控制台。同一个二进制文件提供的 {#code}publira worker{/code} 负责投递邮件和推送通知，并运行所有定时任务：发布到期的章节、处理免费期的开始和结束、为每个租户切换日历日、重建排行榜、结算版税月份，以及清除超过保留期限的数据。部署所需的调度只靠它就够了；多个 worker 可以用 {#code}--queue{/code} 分担队列，在单台主机上也可以用 {#code}publira server --with-worker{/code} 将两者合并为一个进程运行。可选的 {#code}email-renderer{/code} 负责生成每封邮件的 HTML 部分，{#code}publiractl{/code} 负责数据库迁移、创建数据库角色和部署的初始设置，也可以手动运行 worker 的任意任务。",
+    "tracing": "每一层都接入了 {#strong}OpenTelemetry{/strong}，一次浏览器请求就是一条完整的链路：Next.js 的根 span、SSR 期间发出的 Connect RPC、Go 端同名的 span，以及其下的 {#code}db.query{/code} 子 span。可以接入你现有的任何 collector，也可以不启用追踪 (默认关闭)。两个 Go 进程还会导出 OpenTelemetry 指标，同样需要启用后才会导出。"
   },
   "requirements": {
     "title": "运行环境要求",
@@ -678,11 +678,11 @@
     "topics": {
       "health": {
         "title": "健康检查",
-        "body": "每个进程都通过普通 HTTP 响应 <code>/livez</code> 和 <code>/readyz</code>，可直接用于编排器的探针或可用性监控，Compose 文件也用它检查每个 Publira 进程。服务器和 worker 的就绪检查会列出检查过的每个数据库登录或服务以及失败的原因；网页应用在其服务的每个域名上都可访问，因此只返回状态，哪项检查失败则写入日志。"
+        "body": "每个进程都通过普通 HTTP 响应 {#code}/livez{/code} 和 {#code}/readyz{/code}，可直接用于编排器的探针或可用性监控，Compose 文件也用它检查每个 Publira 进程。服务器和 worker 的就绪检查会列出检查过的每个数据库登录或服务以及失败的原因；网页应用在其服务的每个域名上都可访问，因此只返回状态，哪项检查失败则写入日志。"
       },
       "observability": {
         "title": "日志、指标与告警",
-        "body": "<code>publira server</code> 和 <code>publira worker</code> 以每行一条记录的形式输出结构化日志，格式可选 <code>key=value</code> 或 JSON，并从指定的级别开始记录，启用后还会导出 OpenTelemetry 指标。指南列出了值得告警的日志和指标，例如最终放弃发送的邮件。"
+        "body": "{#code}publira server{/code} 和 {#code}publira worker{/code} 以每行一条记录的形式输出结构化日志，格式可选 {#code}key=value{/code} 或 JSON，并从指定的级别开始记录，启用后还会导出 OpenTelemetry 指标。指南列出了值得告警的日志和指标，例如最终放弃发送的邮件。"
       },
       "backup": {
         "title": "备份与恢复",
@@ -690,11 +690,11 @@
       },
       "upgrading": {
         "title": "升级",
-        "body": "新版本的 <code>publiractl</code> 会在进程启动前更新数据库结构和数据库角色。每个版本都能与上一个版本同时运行，因此升级到下一个版本时可以在持续提供服务的同时逐个替换进程。"
+        "body": "新版本的 {#code}publiractl{/code} 会在进程启动前更新数据库结构和数据库角色。每个版本都能与上一个版本同时运行，因此升级到下一个版本时可以在持续提供服务的同时逐个替换进程。"
       },
       "scaling": {
         "title": "横向扩展",
-        "body": "只要共用一个 Redis 兼容缓存，每个进程都可以运行多个副本。<code>publira server</code> 可按处理的流量拆分，<code>publira worker</code> 可按队列拆分，读者端的目录读取可以交给 PostgreSQL 副本。"
+        "body": "只要共用一个 Redis 兼容缓存，每个进程都可以运行多个副本。{#code}publira server{/code} 可按处理的流量拆分，{#code}publira worker{/code} 可按队列拆分，读者端的目录读取可以交给 PostgreSQL 副本。"
       },
       "deployments": {
         "title": "可运行的环境",
@@ -716,13 +716,13 @@
     "title": "自行部署",
     "lead": "部署由容器镜像和一个 Compose 文件运行，publiractl 负责完成数据库和第一个租户的初始化。主机只需安装 Docker。",
     "releaseLabel": "下载发布版本",
-    "release": "<p>归档中包含该版本的 Compose 文件、代理用的 <code>Caddyfile</code> 和 <code>.env.example</code>。<code>publiractl env generate</code> 会据此生成 <code>.env</code>，并自动生成所有密钥。</p><p>每个版本都会以版本号为标签，将 linux/amd64 和 linux/arm64 镜像发布到 GitHub Container Registry，例如 <code>ghcr.io/publira/publiractl:{version}</code>。拉取镜像无需登录，因此主机上无需构建任何内容。</p><p><code>.env</code> 中的 <code>PUBLIRA_IMAGE_TAG</code> 已设为该版本号，请勿修改。镜像必须与 <code>.env</code> 所在目录中的文件来自同一版本：<code>publiractl</code> 包含该版本的数据库迁移，各进程依赖该版本的数据库结构，代理则按归档中 <code>Caddyfile</code> 的路由运行。</p><p>如果修改了代码或在其他平台上运行，请从仓库检出代码自行构建镜像，并改为指定这些镜像。</p>",
+    "release": "{#p}归档中包含该版本的 Compose 文件、代理用的 {#code}Caddyfile{/code} 和 {#code}.env.example{/code}。{#code}publiractl env generate{/code} 会据此生成 {#code}.env{/code}，并自动生成所有密钥。{/p}{#p}每个版本都会以版本号为标签，将 linux/amd64 和 linux/arm64 镜像发布到 GitHub Container Registry，例如 {#code}ghcr.io/publira/publiractl:{$version}{/code}。拉取镜像无需登录，因此主机上无需构建任何内容。{/p}{#p}{#code}.env{/code} 中的 {#code}PUBLIRA_IMAGE_TAG{/code} 已设为该版本号，请勿修改。镜像必须与 {#code}.env{/code} 所在目录中的文件来自同一版本：{#code}publiractl{/code} 包含该版本的数据库迁移，各进程依赖该版本的数据库结构，代理则按归档中 {#code}Caddyfile{/code} 的路由运行。{/p}{#p}如果修改了代码或在其他平台上运行，请从仓库检出代码自行构建镜像，并改为指定这些镜像。{/p}",
     "guide": "阅读部署指南",
-    "releaseNotes": "{version, select, none {发布说明} other {v{version} 发布说明}}",
+    "releaseNotes": ".input {$version :string}\n.match $version\nnone {{发布说明}}\n* {{v{$version} 发布说明}}",
     "contributing": "Contributing"
   },
   "documents": {
-    "referenceTranslation": "本文为参考译文。原文为<link>日文版</link>，两者内容不一致时以日文版为准。"
+    "referenceTranslation": "本文为参考译文。原文为{#link}日文版{/link}，两者内容不一致时以日文版为准。"
   },
   "docs": {
     "navigationLabel": "文档",
@@ -731,24 +731,24 @@
     "nextPage": "下一页",
     "versionLabel": "版本",
     "allVersions": "所有版本",
-    "published": "发布于 <time>{date}</time>",
-    "updated": "更新于 <time>{date}</time>",
-    "nextNotice": "本页介绍的是 <code>main</code> 上的开发版本，可能包含尚未发布的更改。最新发布版本请参阅<link>{latest} 的文档</link>。",
-    "olderNotice": "本页介绍的是 {version}，并非最新发布版本。最新发布版本请参阅<link>{latest} 的文档</link>。",
+    "published": "发布于 {#time}{$date}{/time}",
+    "updated": "更新于 {#time}{$date}{/time}",
+    "nextNotice": "本页介绍的是 {#code}main{/code} 上的开发版本，可能包含尚未发布的更改。最新发布版本请参阅{#link}{$latest} 的文档{/link}。",
+    "olderNotice": "本页介绍的是 {$version}，并非最新发布版本。最新发布版本请参阅{#link}{$latest} 的文档{/link}。",
     "untranslatedNotice": "本页尚未翻译成中文，因此以英文显示。",
-    "translatedInVersionNotice": "此版本的本页尚未翻译成中文，因此以英文显示。中文译文请参阅<link>{version, select, next {开发版本} other {{version}}} 的文档</link>。",
-    "translationPlannedNotice": "本页尚未翻译成中文，因此以英文显示。翻译计划可在 <link>GitHub 议题</link>中查看。",
+    "translatedInVersionNotice": ".input {$version :string}\n.match $version\nnext {{此版本的本页尚未翻译成中文，因此以英文显示。中文译文请参阅{#link}开发版本 的文档{/link}。}}\n* {{此版本的本页尚未翻译成中文，因此以英文显示。中文译文请参阅{#link}{$version} 的文档{/link}。}}",
+    "translationPlannedNotice": "本页尚未翻译成中文，因此以英文显示。翻译计划可在 {#link}GitHub 议题{/link}中查看。",
     "versions": {
       "metadata": {
         "title": "文档版本",
         "description": "Publira 文档的所有版本：main 上的开发版本和各个发布版本。"
       },
       "lead": "文档的所有版本。每个发布版本的页面说明该版本的行为。",
-      "next": "<code>main</code> 上的开发版本，可能包含尚未发布的更改。",
+      "next": "{#code}main{/code} 上的开发版本，可能包含尚未发布的更改。",
       "latest": "最新发布版本，也是唯一获得修复的版本。",
       "olderTitle": "更早的版本",
-      "previous": "{latest} 的上一个发布版本，{latest} 发布后不再获得修复。",
-      "lastOfMajor": "{major}.x 的最后一个发布版本，不再获得修复。",
+      "previous": "{$latest} 的上一个发布版本，{$latest} 发布后不再获得修复。",
+      "lastOfMajor": "{$major}.x 的最后一个发布版本，不再获得修复。",
       "olderNote": "这些发布版本不再获得修复。"
     }
   },

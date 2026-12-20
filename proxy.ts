@@ -1,57 +1,89 @@
-import createMiddleware from "next-intl/middleware";
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
-import { routing } from "#i18n/routing";
-
-// A path without a locale is rewritten to the default one, so `/` renders
-// `[locale]` as English while its URL stays `/`.
-const handleI18nRouting = createMiddleware(routing);
+import { getPathname } from "#i18n/navigation";
+import { routing, stripLocalePrefix } from "#i18n/routing";
 
 // The segments below `/docs` that are not a page's.
 const docsSegment = /^(?:next|latest|versions|v\d+\.\d+)$/u;
 
-const proxy = (request: NextRequest) => {
-  const response = handleI18nRouting(request);
+const getAlternateLinks = (request: NextRequest, pathname: string) => {
+  const url = request.nextUrl.clone();
 
-  if (response.headers.has("location")) {
-    return response;
+  const host =
+    request.headers.get("x-forwarded-host") ?? request.headers.get("host");
+
+  if (host) {
+    url.port = "";
+    url.host = host;
   }
 
-  const url = new URL(
-    response.headers.get("x-middleware-rewrite") ?? request.url
+  url.protocol = request.headers.get("x-forwarded-proto") ?? url.protocol;
+  url.search = "";
+
+  return [...routing.locales, "x-default" as const]
+    .map((language) => {
+      const locale =
+        language === "x-default" ? routing.defaultLocale : language;
+
+      url.pathname = getPathname({ href: pathname, locale });
+
+      return `<${url.href}>; rel="alternate"; hreflang="${language}"`;
+    })
+    .join(", ");
+};
+
+const proxy = (request: NextRequest) => {
+  const url = request.nextUrl.clone();
+  let pathname: string;
+
+  try {
+    pathname = decodeURI(url.pathname)
+      .replaceAll("\\", "%5C")
+      .replaceAll(/[\t\n\r]/gu, "");
+  } catch {
+    return NextResponse.next();
+  }
+
+  const [, prefix] = pathname.split("/");
+
+  const matched = routing.locales.find(
+    (locale) => locale.toLowerCase() === prefix?.toLowerCase()
   );
 
-  // `/<locale>/docs/...` once the locale is resolved.
-  const [, locale, root, ...rest] = url.pathname.split("/");
-  const [segment = ""] = rest;
+  if (matched && prefix !== matched) {
+    url.pathname = `/${matched}${pathname.slice(matched.length + 1)}`;
 
-  if (root !== "docs") {
-    return response;
+    return NextResponse.redirect(url);
   }
 
-  // A docs URL without a version is the newest release's, which `[version]`
-  // serves as `latest` (`latestVersion` in `lib/docs.ts`).
-  const unversioned = !docsSegment.test(segment);
+  const localPath = matched ? stripLocalePrefix(pathname, matched) : pathname;
 
-  if (!unversioned && segment !== "latest") {
-    return response;
+  if (matched === routing.defaultLocale) {
+    url.pathname = localPath;
+
+    return NextResponse.redirect(url);
   }
 
-  // next-intl's `Link` alternates name the URL as requested, while a `latest`
-  // page names the versioned ones.
-  response.headers.delete("link");
+  const locale = matched ?? routing.defaultLocale;
+  const [, root, segment = ""] = localPath.split("/");
+  const unversionedDocs = root === "docs" && !docsSegment.test(segment);
 
-  if (!unversioned) {
-    return response;
+  const internalPath = unversionedDocs
+    ? `/${locale}/docs/latest${localPath.slice("/docs".length)}`
+    : `/${locale}${localPath === "/" ? "" : localPath}`;
+
+  const rewrite = internalPath !== url.pathname;
+  url.pathname = internalPath;
+
+  const response = rewrite ? NextResponse.rewrite(url) : NextResponse.next();
+
+  // Latest docs provide their versioned alternates in the page metadata.
+  if (root !== "docs" || (!unversionedDocs && segment !== "latest")) {
+    response.headers.set("link", getAlternateLinks(request, localPath));
   }
 
-  url.pathname = ["", locale, root, "latest", ...rest].join("/");
-  // next-intl passes a path that names its locale through rather than
-  // rewriting it. Its other headers, such as the locale, are kept.
-  response.headers.delete("x-middleware-next");
-
-  return NextResponse.rewrite(url, { headers: response.headers });
+  return response;
 };
 
 export default proxy;

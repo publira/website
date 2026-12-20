@@ -1,10 +1,10 @@
 import { createHash } from "node:crypto";
 
 import type { Metadata } from "next";
-import type { Locale } from "next-intl";
 
 import { openGraphImage } from "#components/open-graph-image";
 import { getPathname } from "#i18n/navigation";
+import type { Locale } from "#i18n/routing";
 import { routing } from "#i18n/routing";
 
 /**

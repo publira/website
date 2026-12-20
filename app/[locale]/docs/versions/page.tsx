@@ -1,13 +1,14 @@
+import { formatRichMessage } from "@publira/intl/react";
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 
 import { JsonLd } from "#components/json-ld";
+import { Link } from "#components/localized-link";
 import { SiteFooter } from "#components/site-footer";
 import { SiteHeader } from "#components/site-header";
 import { getRootLocale } from "#i18n/locale";
 import { getAlternates, getOpenGraph } from "#i18n/metadata";
-import { Link } from "#i18n/navigation";
+import { getMessages } from "#i18n/server";
 import {
   docsVersionsPath,
   getCurrentVersion,
@@ -20,7 +21,7 @@ import {
 import { getPageUrl } from "#lib/structured-data";
 
 export const generateMetadata = async (): Promise<Metadata> => {
-  const [locale, t] = await Promise.all([getRootLocale(), getTranslations()]);
+  const [locale, t] = await Promise.all([getRootLocale(), getMessages()]);
   const title = t("docs.versions.metadata.title");
 
   return {
@@ -37,7 +38,7 @@ export const generateMetadata = async (): Promise<Metadata> => {
 const code = (chunks: ReactNode) => <code>{chunks}</code>;
 
 const VersionList = async () => {
-  const t = await getTranslations();
+  const t = await getMessages();
   const versions = getDocsVersions();
   const latest = getCurrentVersion();
 
@@ -47,7 +48,7 @@ const VersionList = async () => {
 
   const describe = (name: string) => {
     if (name === nextVersion) {
-      return t.rich("docs.versions.next", { code });
+      return formatRichMessage(t, "docs.versions.next", { code });
     }
 
     if (name === latest) {
@@ -105,7 +106,7 @@ const VersionList = async () => {
 };
 
 const DocsVersions = async () => {
-  const [locale, t] = await Promise.all([getRootLocale(), getTranslations()]);
+  const [locale, t] = await Promise.all([getRootLocale(), getMessages()]);
   const title = t("docs.versions.metadata.title");
 
   return (

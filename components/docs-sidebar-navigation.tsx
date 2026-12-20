@@ -1,10 +1,9 @@
 "use client";
 
-import type { Locale } from "next-intl";
-
 import { DocsNavigation } from "#components/docs-navigation";
+import { Link, usePathname } from "#components/localized-link";
 import { Menu } from "#components/menu";
-import { Link, usePathname } from "#i18n/navigation";
+import type { Locale } from "#i18n/routing";
 import { docsVersionsPath, getDocsPath } from "#lib/docs-path";
 
 export interface SidebarPage {

@@ -1,7 +1,6 @@
-import { getTranslations } from "next-intl/server";
-
 import { CodeBlock } from "#components/code-block";
 import type { CodeBlockProps } from "#components/code-block";
+import { getMessages } from "#i18n/server";
 
 interface LibraryLink {
   readonly href: string;
@@ -36,7 +35,7 @@ export const LibraryDetail = async ({
   points,
   tagline,
 }: LibraryDetailProps) => {
-  const t = await getTranslations("libraries");
+  const t = await getMessages();
 
   return (
     <article
@@ -60,11 +59,11 @@ export const LibraryDetail = async ({
           rel="noreferrer"
           target="_blank"
         >
-          {t("documentation")}
+          {t("libraries.documentation")}
         </a>
       </div>
       <div className="min-w-0 space-y-4">
-        <CodeBlock code={install} label={t("install")} lang="shell" />
+        <CodeBlock code={install} label={t("libraries.install")} lang="shell" />
         <ul className="flex flex-wrap gap-x-5 gap-y-1">
           {links.map((link) => (
             <li key={link.href}>

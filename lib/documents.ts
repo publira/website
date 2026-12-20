@@ -1,5 +1,6 @@
 import type { MDXContent } from "mdx/types";
-import type { Locale } from "next-intl";
+
+import type { Locale } from "#i18n/routing";
 
 /** A Markdown document under `content/<locale>/`, with its frontmatter. */
 interface MarkdownDocument {

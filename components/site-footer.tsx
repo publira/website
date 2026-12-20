@@ -1,6 +1,5 @@
-import { getTranslations } from "next-intl/server";
-
-import { Link } from "#i18n/navigation";
+import { Link } from "#components/localized-link";
+import { getMessages } from "#i18n/server";
 
 const repositories = [
   { href: "https://github.com/publira/publira", name: "publira/publira" },
@@ -30,7 +29,7 @@ interface SiteFooterProps {
 }
 
 export const SiteFooter = async ({ note }: SiteFooterProps) => {
-  const t = await getTranslations();
+  const t = await getMessages();
 
   return (
     <footer className="border-border bg-surface border-t">

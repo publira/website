@@ -1,17 +1,13 @@
-import type { Locale } from "next-intl";
-
-import {
-  getTranslator,
-  renderOpenGraphImage,
-  toLocale,
-} from "#components/open-graph-image";
+import { renderOpenGraphImage, toLocale } from "#components/open-graph-image";
+import type { Locale } from "#i18n/routing";
 import { routing } from "#i18n/routing";
+import { getMessages } from "#i18n/server";
 
 export const generateStaticParams = () =>
   routing.locales.map((locale) => ({ locale }));
 
 const getTitle = async (locale: Locale) => {
-  const t = await getTranslator(locale);
+  const t = await getMessages(locale);
 
   return t("metadata.title", { name: t("site.name") });
 };

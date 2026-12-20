@@ -1,7 +1,8 @@
-import { getTranslations } from "next-intl/server";
+import { formatRichMessage } from "@publira/intl/react";
 import type { ReactNode } from "react";
 
-import { Link } from "#i18n/navigation";
+import { Link } from "#components/localized-link";
+import { getMessages } from "#i18n/server";
 import { getCurrentDocsPath } from "#lib/docs";
 
 // `hash` is the id rehype-slug gives the heading in the docs page.
@@ -61,17 +62,19 @@ const getGuideHref = (guide: Guide) => {
 
 /** The guides, each linking its page in the newest version. */
 export const OperatingGuides = async () => {
-  const t = await getTranslations("operating");
+  const t = await getMessages();
 
   return (
     <ul className="border-border bg-border grid gap-px border-y sm:grid-cols-2 lg:grid-cols-3">
       {topics.map((topic) => (
         <li className="bg-background px-5 py-6 sm:px-6" key={topic.key}>
           <h3 className="font-display text-foreground break-phrase text-lg">
-            {t(`topics.${topic.key}.title`)}
+            {t(`operating.topics.${topic.key}.title`)}
           </h3>
           <p className="text-muted-foreground mt-2 text-sm leading-relaxed">
-            {t.rich(`topics.${topic.key}.body`, { code })}
+            {formatRichMessage(t, `operating.topics.${topic.key}.body`, {
+              code,
+            })}
           </p>
           <ul className="mt-4 space-y-1 text-sm">
             {topic.guides.map((guide: Guide) => (
@@ -80,7 +83,7 @@ export const OperatingGuides = async () => {
                   className="text-primary hover:underline"
                   href={getGuideHref(guide)}
                 >
-                  {t(`guides.${guide.key}`)}
+                  {t(`operating.guides.${guide.key}`)}
                 </Link>
               </li>
             ))}

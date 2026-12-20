@@ -1,11 +1,10 @@
 import colors from "@publira/design-tokens/tokens/color.tokens.json";
-import { createTranslator, hasLocale } from "next-intl";
-import type { Locale } from "next-intl";
 import { notFound } from "next/navigation";
 import { ImageResponse } from "next/og";
 
-import { loadMessages } from "#i18n/messages";
-import { routing } from "#i18n/routing";
+import type { Locale } from "#i18n/routing";
+import { isLocale } from "#i18n/routing";
+import { getMessages } from "#i18n/server";
 import { loadGoogleFont, loadOrganizationAvatar } from "#lib/image-assets";
 
 const {
@@ -53,18 +52,15 @@ export const openGraphImage = {
 
 /** The locale an image route was asked for, or a 404. */
 export const toLocale = (locale: string) => {
-  if (!hasLocale(routing.locales, locale)) {
+  if (!isLocale(locale)) {
     notFound();
   }
 
   return locale;
 };
 
-export const getTranslator = async (locale: Locale) =>
-  createTranslator({ locale, messages: await loadMessages(locale) });
-
 export const renderOpenGraphImage = async (locale: Locale, title: string) => {
-  const t = await getTranslator(locale);
+  const t = await getMessages(locale);
   const siteName = t("site.name");
   const family = families[locale];
 

@@ -1,10 +1,10 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 
-import type { Locale } from "next-intl";
 import { parse } from "yaml";
 
 import { getPathname } from "#i18n/navigation";
+import type { Locale } from "#i18n/routing";
 import { routing } from "#i18n/routing";
 import {
   docsBranch,

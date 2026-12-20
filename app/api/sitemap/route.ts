@@ -1,6 +1,5 @@
-import type { Locale } from "next-intl";
-
 import { getAlternates } from "#i18n/metadata";
+import type { Locale } from "#i18n/routing";
 import { routing } from "#i18n/routing";
 import {
   getCurrentVersion,

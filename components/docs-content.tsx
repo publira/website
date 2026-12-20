@@ -1,6 +1,5 @@
 import { evaluate } from "@mdx-js/mdx";
 import remarkSugarHigh from "@sugar-high/remark";
-import type { Locale } from "next-intl";
 import Image from "next/image";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import rehypeSlug from "rehype-slug";
@@ -9,6 +8,7 @@ import remarkGfm from "remark-gfm";
 import { lang } from "sugar-high/lang";
 
 import { getRootLocale } from "#i18n/locale";
+import type { Locale } from "#i18n/routing";
 import {
   docsSourceLocale,
   findPage,

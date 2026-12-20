@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
 
 import { JsonLd } from "#components/json-ld";
 import { ScreenGroups } from "#components/screen-groups";
@@ -7,13 +6,14 @@ import { SiteFooter } from "#components/site-footer";
 import { SiteHeader } from "#components/site-header";
 import { getRootLocale } from "#i18n/locale";
 import { getAlternates, getOpenGraph } from "#i18n/metadata";
+import { getMessages } from "#i18n/server";
 import type { Page } from "#lib/site";
 import { getPageUrl } from "#lib/structured-data";
 
 const page: Page = "/screenshots";
 
 export const generateMetadata = async (): Promise<Metadata> => {
-  const [locale, t] = await Promise.all([getRootLocale(), getTranslations()]);
+  const [locale, t] = await Promise.all([getRootLocale(), getMessages()]);
   const title = t("screens.metadata.title");
 
   return {
@@ -28,7 +28,7 @@ export const generateMetadata = async (): Promise<Metadata> => {
 };
 
 const Screenshots = async () => {
-  const [locale, t] = await Promise.all([getRootLocale(), getTranslations()]);
+  const [locale, t] = await Promise.all([getRootLocale(), getMessages()]);
 
   return (
     <>

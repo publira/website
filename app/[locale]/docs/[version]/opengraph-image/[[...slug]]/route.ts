@@ -1,7 +1,5 @@
-import { hasLocale } from "next-intl";
-
 import { renderOpenGraphImage } from "#components/open-graph-image";
-import { routing } from "#i18n/routing";
+import { isLocale } from "#i18n/routing";
 import { getDocsPage } from "#lib/docs";
 
 // The card of a docs page. A metadata image cannot sit below the pages'
@@ -14,7 +12,7 @@ const renderCard = async (
 ) => {
   const { locale, slug = [], version } = await params;
 
-  if (!hasLocale(routing.locales, locale)) {
+  if (!isLocale(locale)) {
     return new Response(null, { status: 404 });
   }
 

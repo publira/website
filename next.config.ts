@@ -1,8 +1,5 @@
 import createMDX from "@next/mdx";
 import type { NextConfig } from "next";
-import createNextIntlPlugin from "next-intl/plugin";
-
-const withNextIntl = createNextIntlPlugin();
 
 const withMDX = createMDX({
   extension: /\.mdx?$/u,
@@ -59,4 +56,4 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default withNextIntl(withMDX(nextConfig));
+export default withMDX(nextConfig);

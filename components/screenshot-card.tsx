@@ -1,8 +1,8 @@
-import { getTranslations } from "next-intl/server";
 import Image from "next/image";
 
 import { BrowserFrame } from "#components/browser-frame";
 import { ScreenshotDialog } from "#components/screenshot-dialog";
+import { getMessages } from "#i18n/server";
 import type { Screenshot } from "#lib/screenshots";
 import { getDialogViews } from "#lib/screenshots";
 
@@ -19,8 +19,8 @@ export const ScreenshotCard = async ({
   screenshot,
   sizes,
 }: ScreenshotCardProps) => {
-  const t = await getTranslations("screens.dialog");
-  const views = await getDialogViews(screenshot, address);
+  const t = await getMessages();
+  const views = getDialogViews(t, screenshot, address);
   const [first] = screenshot.views;
 
   return (
@@ -28,9 +28,11 @@ export const ScreenshotCard = async ({
       <div className={reversed ? "lg:order-2 lg:col-span-7" : "lg:col-span-7"}>
         <ScreenshotDialog
           caption={screenshot.caption}
-          closeLabel={t("close")}
+          closeLabel={t("screens.dialog.close")}
           orientation="landscape"
-          thumbnailsLabel={t("thumbnails", { title: screenshot.title })}
+          thumbnailsLabel={t("screens.dialog.thumbnails", {
+            title: screenshot.title,
+          })}
           title={screenshot.title}
           views={views}
         >

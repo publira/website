@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "マンガを自社ブランドで配信できる、オープンソースのプラットフォーム。",
-    "title": "{name} — マンガのためのオープンソース配信プラットフォーム"
+    "title": "{$name} — マンガのためのオープンソース配信プラットフォーム"
   },
   "header": {
     "tagline": "Open source, still in development",
@@ -48,7 +48,7 @@
     },
     "status": {
       "title": "開発中",
-      "body": "Publiraは開発中で、最新のリリース{version, select, none {} other {であるv{version}}}もまだ本番環境で使える段階ではありません。このページで紹介している機能はすべて現時点で動作しており、リリースごとに公開されるイメージとひとつのComposeファイルで環境を立ち上げることもできます。ただし実際の出版社で運用するには、コードを読んで自分の環境に合わせ、0.xのマイナーリリースごとに入りうる変更にも追従する必要があります。完成した製品ではなく、動作を検証し、手を加え、開発に参加していただくためのプロジェクトとして公開しています。"
+      "body": ".input {$version :string}\n.match $version\nnone {{Publiraは開発中で、最新のリリースもまだ本番環境で使える段階ではありません。このページで紹介している機能はすべて現時点で動作しており、リリースごとに公開されるイメージとひとつのComposeファイルで環境を立ち上げることもできます。ただし実際の出版社で運用するには、コードを読んで自分の環境に合わせ、0.xのマイナーリリースごとに入りうる変更にも追従する必要があります。完成した製品ではなく、動作を検証し、手を加え、開発に参加していただくためのプロジェクトとして公開しています。}}\n* {{Publiraは開発中で、最新のリリースであるv{$version}もまだ本番環境で使える段階ではありません。このページで紹介している機能はすべて現時点で動作しており、リリースごとに公開されるイメージとひとつのComposeファイルで環境を立ち上げることもできます。ただし実際の出版社で運用するには、コードを読んで自分の環境に合わせ、0.xのマイナーリリースごとに入りうる変更にも追従する必要があります。完成した製品ではなく、動作を検証し、手を加え、開発に参加していただくためのプロジェクトとして公開しています。}}"
     },
     "screenshot": {
       "alt": "出版社のキャンペーンバナーを先頭に表示したPubliraの読者向けカタログ",
@@ -240,11 +240,11 @@
       "address": "メールクライアント"
     },
     "dialog": {
-      "open": "{address}の「{title}」のスクリーンショットを拡大表示",
-      "openView": "{address}の「{title}」から「{view}」のスクリーンショットを拡大表示",
+      "open": "{$address}の「{$title}」のスクリーンショットを拡大表示",
+      "openView": "{$address}の「{$title}」から「{$view}」のスクリーンショットを拡大表示",
       "close": "閉じる",
-      "position": "{current} / {total}",
-      "thumbnails": "「{title}」のスクリーンショット"
+      "position": "{$current} / {$total}",
+      "thumbnails": "「{$title}」のスクリーンショット"
     }
   },
   "screenshots": {
@@ -556,8 +556,8 @@
         }
       }
     },
-    "processes": "<code>publira server</code>のプロセスひとつが公開API、管理API、プラットフォームAPIの名前空間を受け持ち、読者向けとコンソール向けの両方のオリジンに画像を配信します。<code>--role</code>を付けて起動すれば役割を分けられ、<code>--role storefront</code>のプロセスにはテナントのドメインだけを担当させて読者向けのデータベースログインだけを持たせ、公開済みのカタログをPostgreSQLのホットスタンバイから読ませることもできます。<code>--role admin,platform</code>のプロセスは2つのコンソールを受け持ちます。同じバイナリの<code>publira worker</code>はメールとプッシュ通知を配信し、公開予定のエピソードの公開、無料期間の開始と終了の反映、テナントごとの日付の切り替え、ランキングの再集計、印税の月締め、保持期間を過ぎたデータの削除といった定期ジョブをすべて実行します。デプロイに必要なスケジューリングはこれを動かすだけで済み、複数のワーカーで<code>--queue</code>によりキューを分担することも、1台のホストなら<code>publira server --with-worker</code>として両方をひとつのプロセスで動かすこともできます。任意の<code>email-renderer</code>はメールのHTMLパートを生成し、<code>publiractl</code>はデータベースのマイグレーションとロールの作成、環境の初期設定を行うほか、ワーカーのジョブを手動で実行することもできます。",
-    "tracing": "すべての層が<strong>OpenTelemetry</strong>で計装されており、ブラウザからのひとつのリクエストをひとつのトレースとして追えます。Next.jsのルートスパンから、SSR中のConnect RPC、Go側の同名のスパン、その下の<code>db.query</code>までがつながります。すでに運用しているコレクターに送るだけで使え、使わなければ無効のままにできます (既定では無効です)。Goの2つのプロセスはOpenTelemetryのメトリクスも出力でき、こちらも同じように有効にするまではオフです。"
+    "processes": "{#code}publira server{/code}のプロセスひとつが公開API、管理API、プラットフォームAPIの名前空間を受け持ち、読者向けとコンソール向けの両方のオリジンに画像を配信します。{#code}--role{/code}を付けて起動すれば役割を分けられ、{#code}--role storefront{/code}のプロセスにはテナントのドメインだけを担当させて読者向けのデータベースログインだけを持たせ、公開済みのカタログをPostgreSQLのホットスタンバイから読ませることもできます。{#code}--role admin,platform{/code}のプロセスは2つのコンソールを受け持ちます。同じバイナリの{#code}publira worker{/code}はメールとプッシュ通知を配信し、公開予定のエピソードの公開、無料期間の開始と終了の反映、テナントごとの日付の切り替え、ランキングの再集計、印税の月締め、保持期間を過ぎたデータの削除といった定期ジョブをすべて実行します。デプロイに必要なスケジューリングはこれを動かすだけで済み、複数のワーカーで{#code}--queue{/code}によりキューを分担することも、1台のホストなら{#code}publira server --with-worker{/code}として両方をひとつのプロセスで動かすこともできます。任意の{#code}email-renderer{/code}はメールのHTMLパートを生成し、{#code}publiractl{/code}はデータベースのマイグレーションとロールの作成、環境の初期設定を行うほか、ワーカーのジョブを手動で実行することもできます。",
+    "tracing": "すべての層が{#strong}OpenTelemetry{/strong}で計装されており、ブラウザからのひとつのリクエストをひとつのトレースとして追えます。Next.jsのルートスパンから、SSR中のConnect RPC、Go側の同名のスパン、その下の{#code}db.query{/code}までがつながります。すでに運用しているコレクターに送るだけで使え、使わなければ無効のままにできます (既定では無効です)。Goの2つのプロセスはOpenTelemetryのメトリクスも出力でき、こちらも同じように有効にするまではオフです。"
   },
   "requirements": {
     "title": "動作に必要なもの",
@@ -678,11 +678,11 @@
     "topics": {
       "health": {
         "title": "ヘルスチェック",
-        "body": "すべてのプロセスがプレーンなHTTPで<code>/livez</code>と<code>/readyz</code>に応答するので、オーケストレーターのプローブや死活監視にそのまま使えます。Composeファイルもこれを使ってPubliraのすべてのプロセスを監視します。サーバーとワーカーのreadinessチェックは確認したデータベース接続やサービスと失敗の理由を返します。Webアプリは配信するすべてのドメインから到達できるため、応答には状態だけを返し、どの確認が失敗したかはログに書き出します。"
+        "body": "すべてのプロセスがプレーンなHTTPで{#code}/livez{/code}と{#code}/readyz{/code}に応答するので、オーケストレーターのプローブや死活監視にそのまま使えます。Composeファイルもこれを使ってPubliraのすべてのプロセスを監視します。サーバーとワーカーのreadinessチェックは確認したデータベース接続やサービスと失敗の理由を返します。Webアプリは配信するすべてのドメインから到達できるため、応答には状態だけを返し、どの確認が失敗したかはログに書き出します。"
       },
       "observability": {
         "title": "ログ・メトリクス・アラート",
-        "body": "<code>publira server</code>と<code>publira worker</code>は1行1レコードの構造化ログを<code>key=value</code>形式かJSONで、指定したレベル以上について出力し、有効にするとOpenTelemetryのメトリクスも送ります。送信をあきらめたメールなどアラートを出すべきログとメトリクスはガイドにまとめています。"
+        "body": "{#code}publira server{/code}と{#code}publira worker{/code}は1行1レコードの構造化ログを{#code}key=value{/code}形式かJSONで、指定したレベル以上について出力し、有効にするとOpenTelemetryのメトリクスも送ります。送信をあきらめたメールなどアラートを出すべきログとメトリクスはガイドにまとめています。"
       },
       "backup": {
         "title": "バックアップと復元",
@@ -690,11 +690,11 @@
       },
       "upgrading": {
         "title": "アップグレード",
-        "body": "新しいリリースの<code>publiractl</code>がプロセスの起動前にスキーマとデータベースロールを更新します。各リリースは直前のリリースと並んで動くので、次のリリースへはサービスを続けたままプロセスを1つずつ入れ替えられます。"
+        "body": "新しいリリースの{#code}publiractl{/code}がプロセスの起動前にスキーマとデータベースロールを更新します。各リリースは直前のリリースと並んで動くので、次のリリースへはサービスを続けたままプロセスを1つずつ入れ替えられます。"
       },
       "scaling": {
         "title": "スケールアウト",
-        "body": "Redis互換のキャッシュを共有すれば、どのプロセスも複数動かせます。<code>publira server</code>は受け持つトラフィックごとに、<code>publira worker</code>はキューごとに分けられ、読者向けカタログの読み取りはPostgreSQLのレプリカに任せられます。"
+        "body": "Redis互換のキャッシュを共有すれば、どのプロセスも複数動かせます。{#code}publira server{/code}は受け持つトラフィックごとに、{#code}publira worker{/code}はキューごとに分けられ、読者向けカタログの読み取りはPostgreSQLのレプリカに任せられます。"
       },
       "deployments": {
         "title": "動かせる場所",
@@ -716,13 +716,13 @@
     "title": "環境を立ち上げる",
     "lead": "環境はコンテナイメージとひとつのComposeファイルで動き、publiractlでデータベースと最初のテナントを使える状態にします。ホストに必要なのはDockerだけです。",
     "releaseLabel": "リリースをダウンロードする",
-    "release": "<p>アーカイブには、そのリリースのComposeファイル、プロキシの<code>Caddyfile</code>、<code>.env.example</code>が入っています。<code>publiractl env generate</code>はこの<code>.env.example</code>から<code>.env</code>を書き出し、シークレットをすべて生成して埋めます。</p><p>リリースごとに、<code>ghcr.io/publira/publiractl:{version}</code>のようにそのバージョンでイメージがGitHub Container Registryに公開されます。linux/amd64とlinux/arm64に対応し、サインインせずに取得できるので、ホストでは何もビルドしません。</p><p><code>.env</code>の<code>PUBLIRA_IMAGE_TAG</code>にはすでにそのリリースのバージョンが入っているので、書き換えないでください。イメージは<code>.env</code>と同じディレクトリにあるファイルと同じリリースでなければなりません。<code>publiractl</code>はそのリリースのマイグレーションを持ち、各プロセスはそのリリースのスキーマを前提にし、プロキシはアーカイブの<code>Caddyfile</code>のルーティングで動くためです。</p><p>コードを変更する環境やほかのプラットフォームで動かす環境は、リポジトリのチェックアウトから自分でイメージをビルドしてそれを指定します。</p>",
+    "release": "{#p}アーカイブには、そのリリースのComposeファイル、プロキシの{#code}Caddyfile{/code}、{#code}.env.example{/code}が入っています。{#code}publiractl env generate{/code}はこの{#code}.env.example{/code}から{#code}.env{/code}を書き出し、シークレットをすべて生成して埋めます。{/p}{#p}リリースごとに、{#code}ghcr.io/publira/publiractl:{$version}{/code}のようにそのバージョンでイメージがGitHub Container Registryに公開されます。linux/amd64とlinux/arm64に対応し、サインインせずに取得できるので、ホストでは何もビルドしません。{/p}{#p}{#code}.env{/code}の{#code}PUBLIRA_IMAGE_TAG{/code}にはすでにそのリリースのバージョンが入っているので、書き換えないでください。イメージは{#code}.env{/code}と同じディレクトリにあるファイルと同じリリースでなければなりません。{#code}publiractl{/code}はそのリリースのマイグレーションを持ち、各プロセスはそのリリースのスキーマを前提にし、プロキシはアーカイブの{#code}Caddyfile{/code}のルーティングで動くためです。{/p}{#p}コードを変更する環境やほかのプラットフォームで動かす環境は、リポジトリのチェックアウトから自分でイメージをビルドしてそれを指定します。{/p}",
     "guide": "デプロイガイドを読む",
-    "releaseNotes": "{version, select, none {リリースノート} other {v{version}のリリースノート}}",
+    "releaseNotes": ".input {$version :string}\n.match $version\nnone {{リリースノート}}\n* {{v{$version}のリリースノート}}",
     "contributing": "Contributing"
   },
   "documents": {
-    "referenceTranslation": "これは参考訳です。原文は<link>日本語版</link>で、内容に相違がある場合は日本語版が優先します。"
+    "referenceTranslation": "これは参考訳です。原文は{#link}日本語版{/link}で、内容に相違がある場合は日本語版が優先します。"
   },
   "docs": {
     "navigationLabel": "ドキュメント",
@@ -731,24 +731,24 @@
     "nextPage": "次へ",
     "versionLabel": "バージョン",
     "allVersions": "すべてのバージョン",
-    "published": "<time>{date}</time>公開",
-    "updated": "<time>{date}</time>更新",
-    "nextNotice": "このページは<code>main</code>の開発版について説明しています。まだリリースされていない変更を含むことがあります。最新のリリースについては<link>{latest}のドキュメント</link>を参照してください。",
-    "olderNotice": "このページは最新ではないリリース{version}について説明しています。最新のリリースについては<link>{latest}のドキュメント</link>を参照してください。",
+    "published": "{#time}{$date}{/time}公開",
+    "updated": "{#time}{$date}{/time}更新",
+    "nextNotice": "このページは{#code}main{/code}の開発版について説明しています。まだリリースされていない変更を含むことがあります。最新のリリースについては{#link}{$latest}のドキュメント{/link}を参照してください。",
+    "olderNotice": "このページは最新ではないリリース{$version}について説明しています。最新のリリースについては{#link}{$latest}のドキュメント{/link}を参照してください。",
     "untranslatedNotice": "このページはまだ日本語に翻訳されていないため英語で表示しています。",
-    "translatedInVersionNotice": "このバージョンのページは日本語に翻訳されていないため英語で表示しています。日本語訳は<link>{version, select, next {開発版} other {{version}}}のドキュメント</link>で読めます。",
-    "translationPlannedNotice": "このページはまだ日本語に翻訳されていないため英語で表示しています。翻訳の予定は<link>GitHubのIssue</link>で確認できます。",
+    "translatedInVersionNotice": ".input {$version :string}\n.match $version\nnext {{このバージョンのページは日本語に翻訳されていないため英語で表示しています。日本語訳は{#link}開発版のドキュメント{/link}で読めます。}}\n* {{このバージョンのページは日本語に翻訳されていないため英語で表示しています。日本語訳は{#link}{$version}のドキュメント{/link}で読めます。}}",
+    "translationPlannedNotice": "このページはまだ日本語に翻訳されていないため英語で表示しています。翻訳の予定は{#link}GitHubのIssue{/link}で確認できます。",
     "versions": {
       "metadata": {
         "title": "ドキュメントのバージョン",
         "description": "Publiraのドキュメントのすべてのバージョンです。mainの開発版と各リリースを一覧にしています。"
       },
       "lead": "ドキュメントのすべてのバージョンです。各リリースのページはそのリリースの動作を説明しています。",
-      "next": "<code>main</code>の開発版です。まだリリースされていない変更を含むことがあります。",
+      "next": "{#code}main{/code}の開発版です。まだリリースされていない変更を含むことがあります。",
       "latest": "最新のリリースです。修正が提供されるのはこのリリースだけです。",
       "olderTitle": "以前のバージョン",
-      "previous": "{latest}の一つ前のリリースです。{latest}のリリースで修正の提供が終わりました。",
-      "lastOfMajor": "{major}.xの最後のリリースです。修正は提供されていません。",
+      "previous": "{$latest}の一つ前のリリースです。{$latest}のリリースで修正の提供が終わりました。",
+      "lastOfMajor": "{$major}.xの最後のリリースです。修正は提供されていません。",
       "olderNote": "これらのリリースには修正が提供されません。"
     }
   },

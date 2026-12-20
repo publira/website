@@ -1,5 +1,4 @@
 import { Highlight } from "@sugar-high/react/core";
-import { getTranslations } from "next-intl/server";
 import {
   keywords as goKeywords,
   onCommentEnd as goOnCommentEnd,
@@ -14,6 +13,7 @@ import {
 import { tokenize as typescriptTokenize } from "sugar-high/lang/typescript";
 
 import { CopyButton } from "#components/copy-button";
+import { getMessages } from "#i18n/server";
 
 // Sugar High has no Dart. Its comments are C-style, as Go's are.
 const dartKeywords = new Set(
@@ -86,7 +86,7 @@ export interface CodeBlockProps {
 }
 
 export const CodeBlock = async ({ code, label, lang }: CodeBlockProps) => {
-  const t = await getTranslations("codeBlock");
+  const t = await getMessages();
 
   return (
     <div className="border-border bg-muted overflow-hidden rounded-lg border">
@@ -94,8 +94,8 @@ export const CodeBlock = async ({ code, label, lang }: CodeBlockProps) => {
         {label}
         <CopyButton
           code={code}
-          copiedNotice={t("copiedNotice")}
-          label={t("copyLabel")}
+          copiedNotice={t("codeBlock.copiedNotice")}
+          label={t("codeBlock.copyLabel")}
         />
       </div>
       <pre className="text-foreground overflow-x-auto px-4 py-4 font-mono text-[0.8rem] leading-relaxed">

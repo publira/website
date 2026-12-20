@@ -1,9 +1,9 @@
 import type { MDXComponents } from "mdx/types";
-import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 import { isValidElement } from "react";
 
 import { CopyButton } from "#components/copy-button";
+import { getMessages } from "#i18n/server";
 
 export const imageClassName = "border-border mt-6 rounded-md border";
 
@@ -68,7 +68,7 @@ export const mdxComponents = {
   ),
   p: (props) => <p className="mt-4 leading-relaxed" {...props} />,
   pre: async ({ children, className = "", ...props }) => {
-    const t = await getTranslations("codeBlock");
+    const t = await getMessages();
 
     return (
       <div className="relative mt-6">
@@ -85,8 +85,8 @@ export const mdxComponents = {
           // Sugar High ends the last line with a newline too, on which a shell
           // would run the last command as soon as it is pasted.
           code={getText(children).replace(/\n$/u, "")}
-          copiedNotice={t("copiedNotice")}
-          label={t("copyLabel")}
+          copiedNotice={t("codeBlock.copiedNotice")}
+          label={t("codeBlock.copyLabel")}
         />
       </div>
     );

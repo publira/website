@@ -1,11 +1,13 @@
-import type { Locale } from "next-intl";
-import { getLocale, getTranslations } from "next-intl/server";
+import { formatRichMessage } from "@publira/intl/react";
 import type { ReactNode } from "react";
 
 import { JsonLd } from "#components/json-ld";
+import { Link } from "#components/localized-link";
 import { SiteFooter } from "#components/site-footer";
 import { SiteHeader } from "#components/site-header";
-import { Link } from "#i18n/navigation";
+import { getRootLocale } from "#i18n/locale";
+import type { Locale } from "#i18n/routing";
+import { getMessages } from "#i18n/server";
 import { loadDocument } from "#lib/documents";
 import type { DocumentName } from "#lib/documents";
 import { getPageUrl } from "#lib/structured-data";
@@ -18,11 +20,11 @@ interface DocumentPageProps {
 }
 
 export const DocumentPage = async ({ name }: DocumentPageProps) => {
-  const locale = await getLocale();
+  const locale = await getRootLocale();
 
   const [{ default: Content, frontmatter }, t] = await Promise.all([
     loadDocument(name, locale),
-    getTranslations(),
+    getMessages(),
   ]);
 
   const link = (chunks: ReactNode) => (
@@ -61,7 +63,7 @@ export const DocumentPage = async ({ name }: DocumentPageProps) => {
           </h1>
           {locale === originalLocale ? null : (
             <p className="border-border mt-6 rounded-md border px-4 py-3 text-sm leading-relaxed">
-              {t.rich("documents.referenceTranslation", { link })}
+              {formatRichMessage(t, "documents.referenceTranslation", { link })}
             </p>
           )}
           <Content />

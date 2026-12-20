@@ -1,11 +1,13 @@
-import type { Locale } from "next-intl";
-import { getFormatter, getTranslations } from "next-intl/server";
+import { formatRichMessage } from "@publira/intl/react";
 import { notFound, permanentRedirect, redirect } from "next/navigation";
 import type { ReactNode } from "react";
 
 import { JsonLd } from "#components/json-ld";
+import { Link } from "#components/localized-link";
 import { getRootLocale } from "#i18n/locale";
-import { Link } from "#i18n/navigation";
+import { routing } from "#i18n/routing";
+import type { Locale } from "#i18n/routing";
+import { getMessages } from "#i18n/server";
 import {
   docsSourceLocale,
   findPage,
@@ -33,7 +35,7 @@ const code = (chunks: ReactNode) => <code>{chunks}</code>;
 
 /** Where a page outside the newest release stands, and a way to the newest. */
 const VersionNotice = async ({ latest, version }: VersionNoticeProps) => {
-  const t = await getTranslations("docs");
+  const t = await getMessages();
 
   const link = (chunks: ReactNode) => (
     <Link className="text-primary underline" href={getDocsPath(latest)}>
@@ -43,12 +45,12 @@ const VersionNotice = async ({ latest, version }: VersionNoticeProps) => {
 
   return (
     <p className="border-border rounded-md border px-4 py-3 text-sm leading-relaxed">
-      {t.rich(version === nextVersion ? "nextNotice" : "olderNotice", {
-        code,
-        latest,
-        link,
-        version,
-      })}
+      {formatRichMessage(
+        t,
+        version === nextVersion ? "docs.nextNotice" : "docs.olderNotice",
+        { code, link },
+        { latest, version }
+      )}
     </p>
   );
 };
@@ -64,7 +66,7 @@ const TranslatedInVersionNotice = async ({
   slug,
   version,
 }: TranslatedInVersionNoticeProps) => {
-  const t = await getTranslations("docs");
+  const t = await getMessages();
 
   const link = (chunks: ReactNode) => (
     <Link className="text-primary underline" href={getDocsPath(version, slug)}>
@@ -74,7 +76,12 @@ const TranslatedInVersionNotice = async ({
 
   return (
     <p className="border-border rounded-md border px-4 py-3 text-sm leading-relaxed">
-      {t.rich("translatedInVersionNotice", { link, version })}
+      {formatRichMessage(
+        t,
+        "docs.translatedInVersionNotice",
+        { link },
+        { version }
+      )}
     </p>
   );
 };
@@ -109,13 +116,15 @@ const TranslationNotice = async ({
     );
   }
 
-  const t = await getTranslations("docs");
+  const t = await getMessages();
 
   return (
     <p className="border-border rounded-md border px-4 py-3 text-sm leading-relaxed">
       {planned
-        ? t.rich("translationPlannedNotice", { link: translationIssueLink })
-        : t("untranslatedNotice")}
+        ? formatRichMessage(t, "docs.translationPlannedNotice", {
+            link: translationIssueLink,
+          })
+        : t("docs.untranslatedNotice")}
     </p>
   );
 };
@@ -149,28 +158,35 @@ const AdjacentPageLink = ({
   </Link>
 );
 
+const dateFormatters = Object.fromEntries(
+  routing.locales.map((locale) => [
+    locale,
+    // Constructed once per locale at module initialization.
+    // oxlint-disable-next-line react-doctor/js-hoist-intl
+    new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone: "UTC" }),
+  ])
+);
+
 interface PageDateProps {
   readonly date: string;
   readonly kind: "published" | "updated";
 }
 
 const PageDate = async ({ date, kind }: PageDateProps) => {
-  const [t, format] = await Promise.all([
-    getTranslations("docs"),
-    getFormatter(),
-  ]);
+  const t = await getMessages();
 
   const time = (chunks: ReactNode) => <time dateTime={date}>{chunks}</time>;
 
   return (
     <span>
-      {t.rich(kind, {
-        date: format.dateTime(new Date(date), {
-          dateStyle: "long",
-          timeZone: "UTC",
-        }),
-        time,
-      })}
+      {formatRichMessage(
+        t,
+        `docs.${kind}`,
+        { time },
+        {
+          date: dateFormatters[t.locale].format(new Date(date)),
+        }
+      )}
     </span>
   );
 };
@@ -262,7 +278,7 @@ const DocsHeadingView = async ({
 }: DocsPartProps) => {
   const [{ found, locale, version }, t] = await Promise.all([
     findDocsPage({ slug, version: linkVersion }),
-    getTranslations(),
+    getMessages(),
   ]);
 
   if (!found) {
@@ -369,7 +385,7 @@ export const DocsHeading = async (props: DocsPartProps) => {
 export const DocsAdjacentPages = async (props: DocsPartProps) => {
   const [{ found, locale, version }, t] = await Promise.all([
     findDocsPage(props),
-    getTranslations(),
+    getMessages(),
   ]);
 
   if (!found) {

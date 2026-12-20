@@ -1,8 +1,9 @@
-import { getTranslations } from "next-intl/server";
+import { formatRichMessage } from "@publira/intl/react";
 import type { ReactNode } from "react";
 
 import { CodeBlock } from "#components/code-block";
-import { Link } from "#i18n/navigation";
+import { Link } from "#components/localized-link";
+import { getMessages } from "#i18n/server";
 import { getCurrentDocsPath, getLatestRelease } from "#lib/docs";
 
 /**
@@ -29,7 +30,7 @@ interface StartProps {
 
 /** The newest documented release's download and links. */
 const Start = async ({ guideHref, release }: StartProps) => {
-  const t = await getTranslations();
+  const t = await getMessages();
   const version = release ?? "<version>";
 
   return (
@@ -41,7 +42,12 @@ const Start = async ({ guideHref, release }: StartProps) => {
           lang="shell"
         />
         <div className="text-muted-foreground space-y-3 text-sm leading-relaxed">
-          {t.rich("start.release", { p: paragraph, code, version })}
+          {formatRichMessage(
+            t,
+            "start.release",
+            { p: paragraph, code },
+            { version }
+          )}
         </div>
       </div>
       <div className="mt-8 flex flex-wrap gap-3">

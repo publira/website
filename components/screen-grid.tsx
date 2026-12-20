@@ -1,4 +1,3 @@
-import { getTranslations } from "next-intl/server";
 import Image from "next/image";
 import type { ReactNode } from "react";
 
@@ -6,6 +5,7 @@ import { BrowserFrame } from "#components/browser-frame";
 import { MailFrame } from "#components/mail-frame";
 import { PhoneFrame } from "#components/phone-frame";
 import { ScreenshotDialog } from "#components/screenshot-dialog";
+import { getMessages } from "#i18n/server";
 import type { Screenshot } from "#lib/screenshots";
 import { getDialogViews } from "#lib/screenshots";
 
@@ -68,14 +68,12 @@ export const ScreenGrid = async ({
   strip = false,
   title,
 }: ScreenGridProps) => {
-  const t = await getTranslations("screens.dialog");
+  const t = await getMessages();
 
-  const items = await Promise.all(
-    screenshots.map(async (screenshot) => ({
-      screenshot,
-      views: await getDialogViews(screenshot, address),
-    }))
-  );
+  const items = screenshots.map((screenshot) => ({
+    screenshot,
+    views: getDialogViews(t, screenshot, address),
+  }));
 
   return (
     <article id={id}>
@@ -111,9 +109,11 @@ export const ScreenGrid = async ({
             >
               <ScreenshotDialog
                 caption={screenshot.caption}
-                closeLabel={t("close")}
+                closeLabel={t("screens.dialog.close")}
                 orientation={frame === "phone" ? "portrait" : "landscape"}
-                thumbnailsLabel={t("thumbnails", { title: screenshot.title })}
+                thumbnailsLabel={t("screens.dialog.thumbnails", {
+                  title: screenshot.title,
+                })}
                 title={screenshot.title}
                 views={views}
               >

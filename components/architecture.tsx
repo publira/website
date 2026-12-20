@@ -1,5 +1,7 @@
-import { getTranslations } from "next-intl/server";
+import { formatRichMessage } from "@publira/intl/react";
 import type { ReactNode } from "react";
+
+import { getMessages } from "#i18n/server";
 
 // Each node carries its whole key, so the key of every node is checked
 // against the catalog rather than combined with each layer's key.
@@ -33,7 +35,7 @@ const strong = (chunks: ReactNode) => (
 );
 
 export const Architecture = async () => {
-  const t = await getTranslations("architecture");
+  const t = await getMessages();
 
   return (
     <div className="border-border border-l pl-5">
@@ -44,7 +46,7 @@ export const Architecture = async () => {
             key={layer.key}
           >
             <span className="text-muted-foreground text-sm">
-              {t(`layers.${layer.key}.label`)}
+              {t(`architecture.layers.${layer.key}.label`)}
             </span>
             <span className="flex flex-wrap gap-y-1">
               {layer.nodes.map((node) => (
@@ -52,7 +54,7 @@ export const Architecture = async () => {
                   className="border-border text-foreground border-l px-3 text-sm tabular-nums first:border-l-0 first:pl-0"
                   key={node}
                 >
-                  {t(`layers.${node}`)}
+                  {t(`architecture.layers.${node}`)}
                 </span>
               ))}
             </span>
@@ -60,10 +62,10 @@ export const Architecture = async () => {
         ))}
       </ol>
       <p className="text-muted-foreground mt-6 text-sm leading-relaxed">
-        {t.rich("processes", { code })}
+        {formatRichMessage(t, "architecture.processes", { code })}
       </p>
       <p className="text-muted-foreground mt-4 text-sm leading-relaxed">
-        {t.rich("tracing", { code, strong })}
+        {formatRichMessage(t, "architecture.tracing", { code, strong })}
       </p>
     </div>
   );

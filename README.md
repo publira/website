@@ -46,11 +46,13 @@ mdx-components.tsx  The site's styles for the elements Markdown produces
 
 ## Localization
 
-The site is served in English at `/`, and in Japanese, Korean, Simplified Chinese, and Traditional Chinese at `/ja`, `/ko`, `/zh-Hans`, and `/zh-Hant` through [next-intl]. The URL alone decides the locale: nothing is read from a cookie or `Accept-Language`, and nobody is redirected away from the page they asked for. The language menu in the header lists every locale, so adding one needs no change to the header. The locale reaches layouts, pages, and components as the `[locale]` root param (`next/root-params`), so every locale prerenders as static pages.
+The site is served in English at `/`, and in Japanese, Korean, Simplified Chinese, and Traditional Chinese at `/ja`, `/ko`, `/zh-Hans`, and `/zh-Hant`. `proxy.ts` resolves the language from the URL alone, redirects explicit `/en` URLs to their unprefixed form, and rewrites unprefixed paths to the English routes. Server Components read the `[locale]` root param from `next/root-params`, so each locale can prerender.
 
-Components read their strings with `getTranslations` from `next-intl/server`. The root layout's `NextIntlClientProvider` passes Client Components the locale, which next-intl's `Link` and `useLocale` read, but not the catalog (`messages={null}`), so the messages never reach the browser. A Client Component takes the text it shows as props from the Server Component that renders it. Links within the site use `Link` from `#i18n/navigation`, so a change of locale is a client-side navigation.
+The catalogs in `messages/*.json` use Unicode MessageFormat 2. Server Components read typed message keys with `getMessages` from `#i18n/server`, which loads the selected catalog through [@publira/intl]. For rich messages, write tags such as `{#link}guide{/link}` and supply the React renderer at the call site. Keep keys and variable names aligned with the English reference. `pnpm check:messages` validates all five catalogs and runs as part of `pnpm check` and `pnpm build`.
 
-[next-intl]: https://next-intl.dev/
+The root layout passes only the locale to the client provider. Client Components receive translated text from their Server Components as props. Use `Link` from `#components/localized-link` for internal links, including language switches, and `getPathname` from `#i18n/navigation` when building a localized URL outside a component.
+
+[@publira/intl]: https://github.com/publira/intl
 
 ## Documentation
 
