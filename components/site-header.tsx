@@ -1,10 +1,10 @@
-import type { Locale } from "next-intl";
-import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 
 import { LocaleMenu, LocaleMenuFallback } from "#components/locale-menu";
-import { Link } from "#i18n/navigation";
+import { Link } from "#components/localized-link";
+import type { Locale } from "#i18n/routing";
 import { routing } from "#i18n/routing";
+import { getMessages } from "#i18n/server";
 
 // A docs page is one of many under its link, which opens the newest version's
 // root, so the link is current without being the page.
@@ -31,7 +31,7 @@ export const SiteHeader = async ({
   locales,
   section,
 }: SiteHeaderProps = {}) => {
-  const t = await getTranslations();
+  const t = await getMessages();
 
   const menu = {
     label: t("header.localeLabel"),

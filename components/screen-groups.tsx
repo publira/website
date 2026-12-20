@@ -1,8 +1,7 @@
-import { getTranslations } from "next-intl/server";
-
+import { Link } from "#components/localized-link";
 import { ScreenGrid } from "#components/screen-grid";
 import { ScreenGroup } from "#components/screen-group";
-import { Link } from "#i18n/navigation";
+import { getMessages } from "#i18n/server";
 import { getScreenshots } from "#lib/screenshots";
 
 // `id` is the group's fragment on `/screenshots`, named after the app.
@@ -42,10 +41,7 @@ interface ScreenGroupsProps {
 
 /** Every app's screens, as the home page and `/screenshots` show them. */
 export const ScreenGroups = async ({ featured = false }: ScreenGroupsProps) => {
-  const [t, screenshots] = await Promise.all([
-    getTranslations("screens"),
-    getScreenshots(),
-  ]);
+  const [t, screenshots] = await Promise.all([getMessages(), getScreenshots()]);
 
   return (
     <div className={featured ? "space-y-20" : "space-y-28"}>
@@ -58,9 +54,11 @@ export const ScreenGroups = async ({ featured = false }: ScreenGroupsProps) => {
 
         const props = {
           address:
-            "address" in group ? group.address : t(`${group.key}.address`),
+            "address" in group
+              ? group.address
+              : t(`screens.${group.key}.address`),
           app: group.app,
-          description: t(`${group.key}.description`),
+          description: t(`screens.${group.key}.description`),
           // The home page holds the groups in a section of its own.
           heading: featured ? ("h3" as const) : ("h2" as const),
           // The home page has its own `#platform`, the platform's features.
@@ -71,11 +69,11 @@ export const ScreenGroups = async ({ featured = false }: ScreenGroupsProps) => {
                 className="border-primary text-primary hover:bg-accent inline-block rounded-sm border px-5 py-2.5 text-sm font-medium"
                 href={`/screenshots#${group.id}`}
               >
-                {t("seeAll")}
+                {t("screens.seeAll")}
               </Link>
             ) : undefined,
           screenshots: shown,
-          title: t(`${group.key}.title`),
+          title: t(`screens.${group.key}.title`),
         };
 
         // `/screenshots` gives a page's screens the width, sides alternating;

@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "An open-source platform for distributing manga under your own brand.",
-    "title": "{name} — Open-Source Distribution Platform for Manga"
+    "title": "{$name} — Open-Source Distribution Platform for Manga"
   },
   "header": {
     "tagline": "Open source, still in development",
@@ -48,7 +48,7 @@
     },
     "status": {
       "title": "Still being built",
-      "body": "Publira is under active development, and its newest release{version, select, none {} other {, v{version},}} is not ready for production use yet. Everything shown on this page runs today, and an install can be brought up from the images each release publishes with one Compose file, but running it for a real publisher still means reading the code, adapting it to your own environment, and taking the changes each 0.x minor release may bring. Take it as something to evaluate, build on, and contribute to — not as a finished product."
+      "body": ".input {$version :string}\n.match $version\nnone {{Publira is under active development, and its newest release is not ready for production use yet. Everything shown on this page runs today, and an install can be brought up from the images each release publishes with one Compose file, but running it for a real publisher still means reading the code, adapting it to your own environment, and taking the changes each 0.x minor release may bring. Take it as something to evaluate, build on, and contribute to — not as a finished product.}}\n* {{Publira is under active development, and its newest release, v{$version}, is not ready for production use yet. Everything shown on this page runs today, and an install can be brought up from the images each release publishes with one Compose file, but running it for a real publisher still means reading the code, adapting it to your own environment, and taking the changes each 0.x minor release may bring. Take it as something to evaluate, build on, and contribute to — not as a finished product.}}"
     },
     "screenshot": {
       "alt": "The Publira reader-facing catalog, led by the tenant's campaign banners",
@@ -240,11 +240,11 @@
       "address": "a mail client"
     },
     "dialog": {
-      "open": "Open the {title} screenshot of {address} at full size",
-      "openView": "Open {view}, a screenshot of {title} on {address}, at full size",
+      "open": "Open the {$title} screenshot of {$address} at full size",
+      "openView": "Open {$view}, a screenshot of {$title} on {$address}, at full size",
       "close": "Close",
-      "position": "{current} of {total}",
-      "thumbnails": "Screenshots of {title}"
+      "position": "{$current} of {$total}",
+      "thumbnails": "Screenshots of {$title}"
     }
   },
   "screenshots": {
@@ -556,8 +556,8 @@
         }
       }
     },
-    "processes": "One <code>publira server</code> process carries the public, admin, and platform namespaces and delivers the images for both the reader’s origin and the console’s. Started with <code>--role</code>, copies split them: one with <code>--role storefront</code> takes the tenants’ domains alone, holding only the reader-facing database login and reading the published catalog from a PostgreSQL hot standby when given one, while another with <code>--role admin,platform</code> serves the consoles. <code>publira worker</code>, from the same binary, delivers the mail and the push notifications and runs every scheduled job: promoting due episodes, applying the free-window boundaries, turning over each tenant’s calendar day, rebuilding the charts, closing royalty months, and purging what has outlived its retention. Running it is all the scheduling a deployment needs, copies of it can divide its queues with <code>--queue</code>, and on a single host the two can run as one process, <code>publira server --with-worker</code>. An optional <code>email-renderer</code> draws the HTML part of each mail, and <code>publiractl</code> migrates the database, creates its roles, sets an install up, and runs any of the worker’s jobs by hand.",
-    "tracing": "Every layer is instrumented with <strong>OpenTelemetry</strong>, so one browser request reads as a single trace: the Next.js root span, the Connect RPC it makes during SSR, the identically named span on the Go side, and the <code>db.query</code> children below it. Point it at whatever collector you already run, or leave tracing off — it is disabled by default. The two Go processes export OpenTelemetry metrics as well, which stay off until enabled in the same way."
+    "processes": "One {#code}publira server{/code} process carries the public, admin, and platform namespaces and delivers the images for both the reader’s origin and the console’s. Started with {#code}--role{/code}, copies split them: one with {#code}--role storefront{/code} takes the tenants’ domains alone, holding only the reader-facing database login and reading the published catalog from a PostgreSQL hot standby when given one, while another with {#code}--role admin,platform{/code} serves the consoles. {#code}publira worker{/code}, from the same binary, delivers the mail and the push notifications and runs every scheduled job: promoting due episodes, applying the free-window boundaries, turning over each tenant’s calendar day, rebuilding the charts, closing royalty months, and purging what has outlived its retention. Running it is all the scheduling a deployment needs, copies of it can divide its queues with {#code}--queue{/code}, and on a single host the two can run as one process, {#code}publira server --with-worker{/code}. An optional {#code}email-renderer{/code} draws the HTML part of each mail, and {#code}publiractl{/code} migrates the database, creates its roles, sets an install up, and runs any of the worker’s jobs by hand.",
+    "tracing": "Every layer is instrumented with {#strong}OpenTelemetry{/strong}, so one browser request reads as a single trace: the Next.js root span, the Connect RPC it makes during SSR, the identically named span on the Go side, and the {#code}db.query{/code} children below it. Point it at whatever collector you already run, or leave tracing off — it is disabled by default. The two Go processes export OpenTelemetry metrics as well, which stay off until enabled in the same way."
   },
   "requirements": {
     "title": "What it needs to run",
@@ -678,11 +678,11 @@
     "topics": {
       "health": {
         "title": "Health checks",
-        "body": "Every process answers <code>/livez</code> and <code>/readyz</code> over plain HTTP, ready for an orchestrator's probes or an uptime monitor, and the Compose file checks every Publira process with it. The readiness check of the server and the worker names each database login or service it checked and why one failed; a web app, reachable on every domain it serves, answers with its status alone and writes the check that failed to its log."
+        "body": "Every process answers {#code}/livez{/code} and {#code}/readyz{/code} over plain HTTP, ready for an orchestrator's probes or an uptime monitor, and the Compose file checks every Publira process with it. The readiness check of the server and the worker names each database login or service it checked and why one failed; a web app, reachable on every domain it serves, answers with its status alone and writes the check that failed to its log."
       },
       "observability": {
         "title": "Logs, metrics, and alerts",
-        "body": "<code>publira server</code> and <code>publira worker</code> write a structured log, one record per line as <code>key=value</code> pairs or as JSON, from the level you choose, and export OpenTelemetry metrics once turned on. The guide names the records and metrics worth an alert, such as a mail given up for good."
+        "body": "{#code}publira server{/code} and {#code}publira worker{/code} write a structured log, one record per line as {#code}key=value{/code} pairs or as JSON, from the level you choose, and export OpenTelemetry metrics once turned on. The guide names the records and metrics worth an alert, such as a mail given up for good."
       },
       "backup": {
         "title": "Backup and restore",
@@ -690,11 +690,11 @@
       },
       "upgrading": {
         "title": "Upgrading",
-        "body": "The new release's <code>publiractl</code> brings the schema and the database roles forward before its processes start. A release works beside the one before it, so an upgrade to the next release can replace the processes one copy at a time while the install keeps serving."
+        "body": "The new release's {#code}publiractl{/code} brings the schema and the database roles forward before its processes start. A release works beside the one before it, so an upgrade to the next release can replace the processes one copy at a time while the install keeps serving."
       },
       "scaling": {
         "title": "Scaling out",
-        "body": "Every process can run more than one copy once they share one Redis-compatible cache. <code>publira server</code> splits by the traffic it answers, <code>publira worker</code> by its queues, and a PostgreSQL replica can take the readers' catalog reads."
+        "body": "Every process can run more than one copy once they share one Redis-compatible cache. {#code}publira server{/code} splits by the traffic it answers, {#code}publira worker{/code} by its queues, and a PostgreSQL replica can take the readers' catalog reads."
       },
       "deployments": {
         "title": "Where it runs",
@@ -716,13 +716,13 @@
     "title": "Running an install",
     "lead": "An install runs from container images and one Compose file, and publiractl brings its database and its first tenant into service. The host needs Docker and nothing else.",
     "releaseLabel": "Download the release",
-    "release": "<p>The archive holds the release's Compose file, the proxy's <code>Caddyfile</code>, and an <code>.env.example</code>. <code>publiractl env generate</code> writes <code>.env</code> from it, with every secret generated.</p><p>Every release publishes its images to the GitHub Container Registry under its version, such as <code>ghcr.io/publira/publiractl:{version}</code>, for linux/amd64 and linux/arm64. A host pulls them without signing in, so nothing is built on it.</p><p><code>PUBLIRA_IMAGE_TAG</code> in <code>.env</code> already names the release's version, so do not change it. The images have to come from the same release as the files beside <code>.env</code>: <code>publiractl</code> carries the migrations of its release, the processes expect the schema of theirs, and the proxy runs the routing of the <code>Caddyfile</code> in the archive.</p><p>An install that changes the code, or runs on another platform, builds its own images from a checkout of the repository and names them instead.</p>",
+    "release": "{#p}The archive holds the release's Compose file, the proxy's {#code}Caddyfile{/code}, and an {#code}.env.example{/code}. {#code}publiractl env generate{/code} writes {#code}.env{/code} from it, with every secret generated.{/p}{#p}Every release publishes its images to the GitHub Container Registry under its version, such as {#code}ghcr.io/publira/publiractl:{$version}{/code}, for linux/amd64 and linux/arm64. A host pulls them without signing in, so nothing is built on it.{/p}{#p}{#code}PUBLIRA_IMAGE_TAG{/code} in {#code}.env{/code} already names the release's version, so do not change it. The images have to come from the same release as the files beside {#code}.env{/code}: {#code}publiractl{/code} carries the migrations of its release, the processes expect the schema of theirs, and the proxy runs the routing of the {#code}Caddyfile{/code} in the archive.{/p}{#p}An install that changes the code, or runs on another platform, builds its own images from a checkout of the repository and names them instead.{/p}",
     "guide": "Read the deployment guide",
-    "releaseNotes": "{version, select, none {Release notes} other {Release notes for v{version}}}",
+    "releaseNotes": ".input {$version :string}\n.match $version\nnone {{Release notes}}\n* {{Release notes for v{$version}}}",
     "contributing": "Contributing"
   },
   "documents": {
-    "referenceTranslation": "This is a reference translation. The <link>Japanese version</link> is the original, and it prevails where the two differ."
+    "referenceTranslation": "This is a reference translation. The {#link}Japanese version{/link} is the original, and it prevails where the two differ."
   },
   "docs": {
     "navigationLabel": "Documentation",
@@ -731,24 +731,24 @@
     "nextPage": "Next",
     "versionLabel": "Version",
     "allVersions": "All versions",
-    "published": "Published <time>{date}</time>",
-    "updated": "Updated <time>{date}</time>",
-    "nextNotice": "This page describes the development version on <code>main</code>, which may include changes that are not released yet. For the newest release, see <link>the documentation for {latest}</link>.",
-    "olderNotice": "This page describes {version}, which is not the newest release. See <link>the documentation for {latest}</link>.",
+    "published": "Published {#time}{$date}{/time}",
+    "updated": "Updated {#time}{$date}{/time}",
+    "nextNotice": "This page describes the development version on {#code}main{/code}, which may include changes that are not released yet. For the newest release, see {#link}the documentation for {$latest}{/link}.",
+    "olderNotice": "This page describes {$version}, which is not the newest release. See {#link}the documentation for {$latest}{/link}.",
     "untranslatedNotice": "This page is not translated into your language yet, so it is shown in English.",
-    "translatedInVersionNotice": "This page is not translated into your language in this version, so it is shown in English. <link>{version, select, next {The development version} other {The documentation for {version}}}</link> has it in your language.",
-    "translationPlannedNotice": "This page is not translated into your language yet, so it is shown in English. The plan to translate it is in <link>an issue on GitHub</link>.",
+    "translatedInVersionNotice": ".input {$version :string}\n.match $version\nnext {{This page is not translated into your language in this version, so it is shown in English. {#link}The development version{/link} has it in your language.}}\n* {{This page is not translated into your language in this version, so it is shown in English. {#link}The documentation for {$version}{/link} has it in your language.}}",
+    "translationPlannedNotice": "This page is not translated into your language yet, so it is shown in English. The plan to translate it is in {#link}an issue on GitHub{/link}.",
     "versions": {
       "metadata": {
         "title": "Documentation versions",
         "description": "Every version of the Publira documentation: the development version on main and each release."
       },
       "lead": "Every version of the documentation. Each release's pages describe how that release behaves.",
-      "next": "The development version on <code>main</code>, which may include changes that are not released yet.",
+      "next": "The development version on {#code}main{/code}, which may include changes that are not released yet.",
       "latest": "The newest release, and the only one that receives fixes.",
       "olderTitle": "Older versions",
-      "previous": "The release before {latest}. It stopped receiving fixes when {latest} was released.",
-      "lastOfMajor": "The last {major}.x release. It no longer receives fixes.",
+      "previous": "The release before {$latest}. It stopped receiving fixes when {$latest} was released.",
+      "lastOfMajor": "The last {$major}.x release. It no longer receives fixes.",
       "olderNote": "These releases no longer receive fixes."
     }
   },

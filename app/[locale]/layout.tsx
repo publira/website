@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import { NextIntlClientProvider } from "next-intl";
-import { getLocale, getTranslations } from "next-intl/server";
 
 import { JsonLd } from "#components/json-ld";
+import { ClientMessagesProvider } from "#i18n/client";
+import { getRootLocale } from "#i18n/locale";
 import { routing } from "#i18n/routing";
+import { getMessages } from "#i18n/server";
 import { getAbsoluteUrl, productionUrl } from "#lib/site";
 import {
   getPageUrl,
@@ -18,7 +19,7 @@ export const generateStaticParams = () =>
   routing.locales.map((locale) => ({ locale }));
 
 export const generateMetadata = async (): Promise<Metadata> => {
-  const t = await getTranslations();
+  const t = await getMessages();
 
   return {
     description: t("metadata.description"),
@@ -36,7 +37,7 @@ export const generateMetadata = async (): Promise<Metadata> => {
 };
 
 const RootLayout = async ({ children }: LayoutProps<"/[locale]">) => {
-  const [locale, t] = await Promise.all([getLocale(), getTranslations()]);
+  const [locale, t] = await Promise.all([getRootLocale(), getMessages()]);
   const homeUrl = getPageUrl("/", locale);
 
   return (
@@ -71,11 +72,9 @@ const RootLayout = async ({ children }: LayoutProps<"/[locale]">) => {
             },
           ]}
         />
-        {/* Client Components get the locale, for `Link` and `useLocale`, but
-            not the catalog: `null` keeps the messages out of the page. */}
-        <NextIntlClientProvider messages={null}>
+        <ClientMessagesProvider locale={locale}>
           {children}
-        </NextIntlClientProvider>
+        </ClientMessagesProvider>
       </body>
     </html>
   );

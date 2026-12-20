@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
 
 import { JsonLd } from "#components/json-ld";
 import { LibraryDetail } from "#components/library-detail";
@@ -7,6 +6,7 @@ import { SiteFooter } from "#components/site-footer";
 import { SiteHeader } from "#components/site-header";
 import { getRootLocale } from "#i18n/locale";
 import { getAlternates, getOpenGraph } from "#i18n/metadata";
+import { getMessages } from "#i18n/server";
 import type { Page } from "#lib/site";
 import { getPageUrl } from "#lib/structured-data";
 
@@ -97,7 +97,7 @@ mf.format({'count': 1}); // '1 episode'
 mf.format({'count': 1000}); // '1,000 episodes'`;
 
 export const generateMetadata = async (): Promise<Metadata> => {
-  const [locale, t] = await Promise.all([getRootLocale(), getTranslations()]);
+  const [locale, t] = await Promise.all([getRootLocale(), getMessages()]);
   const title = t("libraries.metadata.title");
 
   return {
@@ -112,7 +112,7 @@ export const generateMetadata = async (): Promise<Metadata> => {
 };
 
 const Libraries = async () => {
-  const [locale, t] = await Promise.all([getRootLocale(), getTranslations()]);
+  const [locale, t] = await Promise.all([getRootLocale(), getMessages()]);
 
   return (
     <>

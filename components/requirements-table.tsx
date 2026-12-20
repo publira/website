@@ -1,4 +1,4 @@
-import { getTranslations } from "next-intl/server";
+import { getMessages } from "#i18n/server";
 
 const requirements = [
   { key: "proxy", required: true },
@@ -15,26 +15,26 @@ const requirements = [
 ] as const;
 
 export const RequirementsTable = async () => {
-  const t = await getTranslations("requirements");
+  const t = await getMessages();
 
   return (
     <div className="border-border overflow-x-auto border-t pt-6">
       <table className="w-full border-collapse text-left text-sm">
         <caption className="pb-6 text-left">
           <span className="font-display text-foreground block text-lg">
-            {t("title")}
+            {t("requirements.title")}
           </span>
           <span className="text-muted-foreground mt-1 block text-sm">
-            {t("lead")}
+            {t("requirements.lead")}
           </span>
         </caption>
         <thead>
           <tr className="border-border text-muted-foreground border-b text-xs">
             <th className="py-3 pr-6 font-medium" scope="col">
-              {t("dependency")}
+              {t("requirements.dependency")}
             </th>
             <th className="py-3 font-medium" scope="col">
-              {t("purpose")}
+              {t("requirements.purpose")}
             </th>
           </tr>
         </thead>
@@ -46,7 +46,7 @@ export const RequirementsTable = async () => {
             >
               <td className="text-foreground py-3 pr-6 align-top">
                 <span className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-                  {t(`items.${requirement.key}.name`)}
+                  {t(`requirements.items.${requirement.key}.name`)}
                   <span
                     className={
                       requirement.required
@@ -54,12 +54,14 @@ export const RequirementsTable = async () => {
                         : "border-border text-muted-foreground rounded-sm border px-1.5 text-xs whitespace-nowrap"
                     }
                   >
-                    {requirement.required ? t("required") : t("optional")}
+                    {requirement.required
+                      ? t("requirements.required")
+                      : t("requirements.optional")}
                   </span>
                 </span>
               </td>
               <td className="text-muted-foreground py-3 align-top">
-                {t(`items.${requirement.key}.purpose`)}
+                {t(`requirements.items.${requirement.key}.purpose`)}
               </td>
             </tr>
           ))}

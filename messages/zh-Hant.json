@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "以自有品牌發行漫畫的開源平台。",
-    "title": "{name} — 專為漫畫打造的開源發行平台"
+    "title": "{$name} — 專為漫畫打造的開源發行平台"
   },
   "header": {
     "tagline": "Open source, still in development",
@@ -48,7 +48,7 @@
     },
     "status": {
       "title": "仍在開發中",
-      "body": "Publira 仍在積極開發中，最新版本{version, select, none {} other { v{version} }}也尚不適合用於正式環境。本頁介紹的功能目前都能運作，也可以用每個版本發布的映像檔和一個 Compose 檔案完成部署；但若要實際提供給出版社使用，仍需閱讀程式碼、依自己的環境調整，並跟進每個 0.x 次要版本可能帶來的變更。請把它視為可供評估、二次開發和參與貢獻的專案，而不是成品。"
+      "body": ".input {$version :string}\n.match $version\nnone {{Publira 仍在積極開發中，最新版本也尚不適合用於正式環境。本頁介紹的功能目前都能運作，也可以用每個版本發布的映像檔和一個 Compose 檔案完成部署；但若要實際提供給出版社使用，仍需閱讀程式碼、依自己的環境調整，並跟進每個 0.x 次要版本可能帶來的變更。請把它視為可供評估、二次開發和參與貢獻的專案，而不是成品。}}\n* {{Publira 仍在積極開發中，最新版本 v{$version} 也尚不適合用於正式環境。本頁介紹的功能目前都能運作，也可以用每個版本發布的映像檔和一個 Compose 檔案完成部署；但若要實際提供給出版社使用，仍需閱讀程式碼、依自己的環境調整，並跟進每個 0.x 次要版本可能帶來的變更。請把它視為可供評估、二次開發和參與貢獻的專案，而不是成品。}}"
     },
     "screenshot": {
       "alt": "Publira 面向讀者的作品目錄，最上方是租戶的活動橫幅",
@@ -240,11 +240,11 @@
       "address": "郵件用戶端"
     },
     "dialog": {
-      "open": "放大檢視{address}的「{title}」截圖",
-      "openView": "放大檢視{address}上「{title}」中的「{view}」截圖",
+      "open": "放大檢視{$address}的「{$title}」截圖",
+      "openView": "放大檢視{$address}上「{$title}」中的「{$view}」截圖",
       "close": "關閉",
-      "position": "第 {current} 張，共 {total} 張",
-      "thumbnails": "「{title}」的截圖"
+      "position": "第 {$current} 張，共 {$total} 張",
+      "thumbnails": "「{$title}」的截圖"
     }
   },
   "screenshots": {
@@ -556,8 +556,8 @@
         }
       }
     },
-    "processes": "一個 <code>publira server</code> 處理程序承載公開、管理和平台三個命名空間，並為讀者端和主控台兩個來源傳送圖片。以 <code>--role</code> 啟動可以拆分角色：<code>--role storefront</code> 的處理程序只承接租戶的網域，只持有面向讀者的資料庫登入憑證，還可以從 PostgreSQL 熱備援讀取已發布的作品目錄；<code>--role admin,platform</code> 的處理程序則負責兩個主控台。同一個執行檔提供的 <code>publira worker</code> 負責寄送郵件和推播通知，並執行所有排程作業：發布到期的章節、處理免費期間的開始和結束、為每個租戶切換日曆日、重建排行榜、結算版稅月份，以及清除超過保留期限的資料。部署所需的排程只靠它就夠了；多個 worker 可以用 <code>--queue</code> 分擔佇列，在單台主機上也可以用 <code>publira server --with-worker</code> 將兩者合併為一個處理程序執行。選用的 <code>email-renderer</code> 負責產生每封郵件的 HTML 部分，<code>publiractl</code> 負責資料庫遷移、建立資料庫角色和部署的初始設定，也可以手動執行 worker 的任何作業。",
-    "tracing": "每一層都整合了 <strong>OpenTelemetry</strong>，一次瀏覽器請求就是一條完整的追蹤：Next.js 的根 span、SSR 期間發出的 Connect RPC、Go 端同名的 span，以及其下的 <code>db.query</code> 子 span。可以接到你現有的任何 collector，也可以不啟用追蹤 (預設為關閉)。兩個 Go 處理程序還會匯出 OpenTelemetry 指標，同樣需要啟用後才會匯出。"
+    "processes": "一個 {#code}publira server{/code} 處理程序承載公開、管理和平台三個命名空間，並為讀者端和主控台兩個來源傳送圖片。以 {#code}--role{/code} 啟動可以拆分角色：{#code}--role storefront{/code} 的處理程序只承接租戶的網域，只持有面向讀者的資料庫登入憑證，還可以從 PostgreSQL 熱備援讀取已發布的作品目錄；{#code}--role admin,platform{/code} 的處理程序則負責兩個主控台。同一個執行檔提供的 {#code}publira worker{/code} 負責寄送郵件和推播通知，並執行所有排程作業：發布到期的章節、處理免費期間的開始和結束、為每個租戶切換日曆日、重建排行榜、結算版稅月份，以及清除超過保留期限的資料。部署所需的排程只靠它就夠了；多個 worker 可以用 {#code}--queue{/code} 分擔佇列，在單台主機上也可以用 {#code}publira server --with-worker{/code} 將兩者合併為一個處理程序執行。選用的 {#code}email-renderer{/code} 負責產生每封郵件的 HTML 部分，{#code}publiractl{/code} 負責資料庫遷移、建立資料庫角色和部署的初始設定，也可以手動執行 worker 的任何作業。",
+    "tracing": "每一層都整合了 {#strong}OpenTelemetry{/strong}，一次瀏覽器請求就是一條完整的追蹤：Next.js 的根 span、SSR 期間發出的 Connect RPC、Go 端同名的 span，以及其下的 {#code}db.query{/code} 子 span。可以接到你現有的任何 collector，也可以不啟用追蹤 (預設為關閉)。兩個 Go 處理程序還會匯出 OpenTelemetry 指標，同樣需要啟用後才會匯出。"
   },
   "requirements": {
     "title": "執行環境需求",
@@ -678,11 +678,11 @@
     "topics": {
       "health": {
         "title": "健康檢查",
-        "body": "每個程序都透過一般 HTTP 回應 <code>/livez</code> 和 <code>/readyz</code>，可直接用於協調器的探針或可用性監控，Compose 檔案也用它檢查每個 Publira 程序。伺服器和 worker 的就緒檢查會列出檢查過的每個資料庫登入或服務以及失敗的原因；網頁應用程式在其服務的每個網域上都能存取，因此只回應狀態，哪項檢查失敗則寫入日誌。"
+        "body": "每個程序都透過一般 HTTP 回應 {#code}/livez{/code} 和 {#code}/readyz{/code}，可直接用於協調器的探針或可用性監控，Compose 檔案也用它檢查每個 Publira 程序。伺服器和 worker 的就緒檢查會列出檢查過的每個資料庫登入或服務以及失敗的原因；網頁應用程式在其服務的每個網域上都能存取，因此只回應狀態，哪項檢查失敗則寫入日誌。"
       },
       "observability": {
         "title": "日誌、指標與告警",
-        "body": "<code>publira server</code> 和 <code>publira worker</code> 以每行一筆紀錄的形式輸出結構化日誌，格式可選 <code>key=value</code> 或 JSON，並從指定的層級開始記錄，啟用後還會匯出 OpenTelemetry 指標。指南列出了值得告警的日誌和指標，例如最終放棄寄送的郵件。"
+        "body": "{#code}publira server{/code} 和 {#code}publira worker{/code} 以每行一筆紀錄的形式輸出結構化日誌，格式可選 {#code}key=value{/code} 或 JSON，並從指定的層級開始記錄，啟用後還會匯出 OpenTelemetry 指標。指南列出了值得告警的日誌和指標，例如最終放棄寄送的郵件。"
       },
       "backup": {
         "title": "備份與還原",
@@ -690,11 +690,11 @@
       },
       "upgrading": {
         "title": "升級",
-        "body": "新版本的 <code>publiractl</code> 會在程序啟動前更新資料庫結構描述和資料庫角色。每個版本都能與上一個版本同時運作，因此升級到下一個版本時可以在持續提供服務的同時逐一替換程序。"
+        "body": "新版本的 {#code}publiractl{/code} 會在程序啟動前更新資料庫結構描述和資料庫角色。每個版本都能與上一個版本同時運作，因此升級到下一個版本時可以在持續提供服務的同時逐一替換程序。"
       },
       "scaling": {
         "title": "水平擴展",
-        "body": "只要共用一個 Redis 相容快取，每個程序都可以執行多個副本。<code>publira server</code> 可依處理的流量拆分，<code>publira worker</code> 可依佇列拆分，讀者端的目錄讀取可以交給 PostgreSQL 複本。"
+        "body": "只要共用一個 Redis 相容快取，每個程序都可以執行多個副本。{#code}publira server{/code} 可依處理的流量拆分，{#code}publira worker{/code} 可依佇列拆分，讀者端的目錄讀取可以交給 PostgreSQL 複本。"
       },
       "deployments": {
         "title": "可執行的環境",
@@ -716,13 +716,13 @@
     "title": "自行部署",
     "lead": "部署以容器映像檔和一個 Compose 檔案執行，publiractl 負責完成資料庫和第一個租戶的初始化。主機只需安裝 Docker。",
     "releaseLabel": "下載發行版本",
-    "release": "<p>封存檔中包含該版本的 Compose 檔案、代理使用的 <code>Caddyfile</code> 和 <code>.env.example</code>。<code>publiractl env generate</code> 會據此產生 <code>.env</code>，並自動產生所有密鑰。</p><p>每個版本都會以版本號為標籤，將 linux/amd64 和 linux/arm64 映像檔發布到 GitHub Container Registry，例如 <code>ghcr.io/publira/publiractl:{version}</code>。下載映像檔不需登入，因此主機上不必建置任何東西。</p><p><code>.env</code> 中的 <code>PUBLIRA_IMAGE_TAG</code> 已設為該版本號，請勿修改。映像檔必須與 <code>.env</code> 所在目錄中的檔案來自同一版本：<code>publiractl</code> 包含該版本的資料庫遷移，各處理程序依賴該版本的資料庫結構，代理則依封存檔中 <code>Caddyfile</code> 的路由運作。</p><p>如果修改了程式碼或在其他平台上執行，請從儲存庫取得原始碼自行建置映像檔，並改為指定這些映像檔。</p>",
+    "release": "{#p}封存檔中包含該版本的 Compose 檔案、代理使用的 {#code}Caddyfile{/code} 和 {#code}.env.example{/code}。{#code}publiractl env generate{/code} 會據此產生 {#code}.env{/code}，並自動產生所有密鑰。{/p}{#p}每個版本都會以版本號為標籤，將 linux/amd64 和 linux/arm64 映像檔發布到 GitHub Container Registry，例如 {#code}ghcr.io/publira/publiractl:{$version}{/code}。下載映像檔不需登入，因此主機上不必建置任何東西。{/p}{#p}{#code}.env{/code} 中的 {#code}PUBLIRA_IMAGE_TAG{/code} 已設為該版本號，請勿修改。映像檔必須與 {#code}.env{/code} 所在目錄中的檔案來自同一版本：{#code}publiractl{/code} 包含該版本的資料庫遷移，各處理程序依賴該版本的資料庫結構，代理則依封存檔中 {#code}Caddyfile{/code} 的路由運作。{/p}{#p}如果修改了程式碼或在其他平台上執行，請從儲存庫取得原始碼自行建置映像檔，並改為指定這些映像檔。{/p}",
     "guide": "閱讀部署指南",
-    "releaseNotes": "{version, select, none {版本資訊} other {v{version} 版本資訊}}",
+    "releaseNotes": ".input {$version :string}\n.match $version\nnone {{版本資訊}}\n* {{v{$version} 版本資訊}}",
     "contributing": "Contributing"
   },
   "documents": {
-    "referenceTranslation": "本文為參考譯文。原文為<link>日文版</link>，兩者內容不一致時以日文版為準。"
+    "referenceTranslation": "本文為參考譯文。原文為{#link}日文版{/link}，兩者內容不一致時以日文版為準。"
   },
   "docs": {
     "navigationLabel": "文件",
@@ -731,24 +731,24 @@
     "nextPage": "下一頁",
     "versionLabel": "版本",
     "allVersions": "所有版本",
-    "published": "發布於 <time>{date}</time>",
-    "updated": "更新於 <time>{date}</time>",
-    "nextNotice": "本頁說明的是 <code>main</code> 上的開發版本，可能包含尚未發布的變更。最新發布版本請參閱<link>{latest} 的文件</link>。",
-    "olderNotice": "本頁說明的是 {version}，並非最新發布版本。最新發布版本請參閱<link>{latest} 的文件</link>。",
+    "published": "發布於 {#time}{$date}{/time}",
+    "updated": "更新於 {#time}{$date}{/time}",
+    "nextNotice": "本頁說明的是 {#code}main{/code} 上的開發版本，可能包含尚未發布的變更。最新發布版本請參閱{#link}{$latest} 的文件{/link}。",
+    "olderNotice": "本頁說明的是 {$version}，並非最新發布版本。最新發布版本請參閱{#link}{$latest} 的文件{/link}。",
     "untranslatedNotice": "本頁尚未翻譯成中文，因此以英文顯示。",
-    "translatedInVersionNotice": "此版本的本頁尚未翻譯成中文，因此以英文顯示。中文譯文請參閱<link>{version, select, next {開發版本} other {{version}}} 的文件</link>。",
-    "translationPlannedNotice": "本頁尚未翻譯成中文，因此以英文顯示。翻譯計畫可在 <link>GitHub 議題</link>中查看。",
+    "translatedInVersionNotice": ".input {$version :string}\n.match $version\nnext {{此版本的本頁尚未翻譯成中文，因此以英文顯示。中文譯文請參閱{#link}開發版本 的文件{/link}。}}\n* {{此版本的本頁尚未翻譯成中文，因此以英文顯示。中文譯文請參閱{#link}{$version} 的文件{/link}。}}",
+    "translationPlannedNotice": "本頁尚未翻譯成中文，因此以英文顯示。翻譯計畫可在 {#link}GitHub 議題{/link}中查看。",
     "versions": {
       "metadata": {
         "title": "文件版本",
         "description": "Publira 文件的所有版本：main 上的開發版本和各個發布版本。"
       },
       "lead": "文件的所有版本。每個發布版本的頁面說明該版本的行為。",
-      "next": "<code>main</code> 上的開發版本，可能包含尚未發布的變更。",
+      "next": "{#code}main{/code} 上的開發版本，可能包含尚未發布的變更。",
       "latest": "最新發布版本，也是唯一獲得修正的版本。",
       "olderTitle": "更早的版本",
-      "previous": "{latest} 的上一個發布版本，{latest} 發布後不再獲得修正。",
-      "lastOfMajor": "{major}.x 的最後一個發布版本，不再獲得修正。",
+      "previous": "{$latest} 的上一個發布版本，{$latest} 發布後不再獲得修正。",
+      "lastOfMajor": "{$major}.x 的最後一個發布版本，不再獲得修正。",
       "olderNote": "這些發布版本不再獲得修正。"
     }
   },

@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
-import { getLocale, getTranslations } from "next-intl/server";
 
 import { DocumentPage } from "#components/document-page";
+import { getRootLocale } from "#i18n/locale";
 import { getAlternates, getOpenGraph } from "#i18n/metadata";
+import { getMessages } from "#i18n/server";
 import { loadDocument } from "#lib/documents";
 
 export const generateMetadata = async (): Promise<Metadata> => {
-  const locale = await getLocale();
+  const locale = await getRootLocale();
 
   const [{ frontmatter }, t] = await Promise.all([
     loadDocument("terms", locale),
-    getTranslations(),
+    getMessages(),
   ]);
 
   return {

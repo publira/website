@@ -1,9 +1,9 @@
-import { getTranslations } from "next-intl/server";
 import Image from "next/image";
 
 import heroImage from "#assets/screenshots/host/catalog-plain.png";
 import { BrowserFrame } from "#components/browser-frame";
-import { Link } from "#i18n/navigation";
+import { Link } from "#components/localized-link";
+import { getMessages } from "#i18n/server";
 import { getLatestRelease } from "#lib/docs";
 
 const facts = [
@@ -16,26 +16,26 @@ const facts = [
 
 /** Where development stands, naming the newest documented release. */
 const Status = async ({ release }: { readonly release: string | null }) => {
-  const t = await getTranslations("hero");
+  const t = await getMessages();
 
   return (
     <p className="text-muted-foreground mt-2 text-sm leading-relaxed">
-      {t("status.body", { version: release ?? "none" })}
+      {t("hero.status.body", { version: release ?? "none" })}
     </p>
   );
 };
 
 export const Hero = async () => {
-  const t = await getTranslations("hero");
+  const t = await getMessages();
 
   return (
     <section>
       <div className="mx-auto max-w-6xl px-5 pt-16 pb-20 sm:px-8 sm:pt-24">
         <h1 className="font-display text-foreground break-phrase max-w-4xl text-4xl leading-[1.15] text-balance sm:text-5xl">
-          {t("title")}
+          {t("hero.title")}
         </h1>
         <p className="text-muted-foreground mt-6 max-w-2xl text-lg leading-relaxed">
-          {t("lead")}
+          {t("hero.lead")}
         </p>
 
         <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -45,19 +45,19 @@ export const Hero = async () => {
             rel="noreferrer"
             target="_blank"
           >
-            {t("github")}
+            {t("hero.github")}
           </a>
           <Link
             className="border-primary text-primary hover:bg-accent rounded-sm border px-5 py-2.5 text-sm font-medium"
             href="/docs"
           >
-            {t("docs")}
+            {t("hero.docs")}
           </Link>
           <Link
             className="border-primary text-primary hover:bg-accent rounded-sm border px-5 py-2.5 text-sm font-medium"
             href="/screenshots"
           >
-            {t("screens")}
+            {t("hero.screens")}
           </Link>
         </div>
 
@@ -68,10 +68,10 @@ export const Hero = async () => {
               key={fact}
             >
               <dt className="text-muted-foreground">
-                {t(`facts.${fact}.label`)}
+                {t(`hero.facts.${fact}.label`)}
               </dt>
               <dd className="text-foreground tabular-nums">
-                {t(`facts.${fact}.value`)}
+                {t(`hero.facts.${fact}.value`)}
               </dd>
             </div>
           ))}
@@ -79,7 +79,7 @@ export const Hero = async () => {
 
         <div className="border-border mt-10 max-w-2xl border-t pt-6">
           <p className="text-foreground text-sm font-medium">
-            {t("status.title")}
+            {t("hero.status.title")}
           </p>
           <Status release={getLatestRelease()} />
         </div>
@@ -87,7 +87,7 @@ export const Hero = async () => {
         <figure className="mt-14">
           <BrowserFrame address="publisher.example / catalog">
             <Image
-              alt={t("screenshot.alt")}
+              alt={t("hero.screenshot.alt")}
               className="w-full"
               placeholder="blur"
               priority
@@ -96,7 +96,7 @@ export const Hero = async () => {
             />
           </BrowserFrame>
           <figcaption className="text-muted-foreground mt-3 text-sm">
-            {t("screenshot.caption")}
+            {t("hero.screenshot.caption")}
           </figcaption>
         </figure>
       </div>

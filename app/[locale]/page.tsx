@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { getLocale, getTranslations } from "next-intl/server";
 
 import { Architecture } from "#components/architecture";
 import { FeatureGrid } from "#components/feature-grid";
 import { GetStarted } from "#components/get-started";
 import { Hero } from "#components/hero";
 import { JsonLd } from "#components/json-ld";
+import { Link } from "#components/localized-link";
 import { OperatingGuides } from "#components/operating-guides";
 import { RepoCard } from "#components/repo-card";
 import { RequirementsTable } from "#components/requirements-table";
@@ -13,8 +13,9 @@ import { ScreenGroups } from "#components/screen-groups";
 import { Section } from "#components/section";
 import { SiteFooter } from "#components/site-footer";
 import { SiteHeader } from "#components/site-header";
+import { getRootLocale } from "#i18n/locale";
 import { getAlternates, getOpenGraph } from "#i18n/metadata";
-import { Link } from "#i18n/navigation";
+import { getMessages } from "#i18n/server";
 import {
   getPageUrl,
   getSoftwareApplicationId,
@@ -89,7 +90,7 @@ const platformFeatures = [
 ] as const;
 
 export const generateMetadata = async (): Promise<Metadata> => {
-  const [locale, t] = await Promise.all([getLocale(), getTranslations()]);
+  const [locale, t] = await Promise.all([getRootLocale(), getMessages()]);
 
   return {
     alternates: getAlternates("/", locale),
@@ -101,7 +102,7 @@ export const generateMetadata = async (): Promise<Metadata> => {
 };
 
 export const Home = async () => {
-  const [locale, t] = await Promise.all([getLocale(), getTranslations()]);
+  const [locale, t] = await Promise.all([getRootLocale(), getMessages()]);
   const softwareApplicationId = getSoftwareApplicationId(locale);
 
   return (

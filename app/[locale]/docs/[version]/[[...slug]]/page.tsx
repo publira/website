@@ -1,6 +1,4 @@
 import type { Metadata } from "next";
-import { hasLocale } from "next-intl";
-import { getTranslations } from "next-intl/server";
 import { redirect } from "next/navigation";
 
 import { DocsContent } from "#components/docs-content";
@@ -12,7 +10,8 @@ import {
 import { getRootLocale } from "#i18n/locale";
 import { getAlternates, getOpenGraph } from "#i18n/metadata";
 import { getPathname } from "#i18n/navigation";
-import { routing } from "#i18n/routing";
+import { isLocale } from "#i18n/routing";
+import { getMessages } from "#i18n/server";
 import {
   findPage,
   getCurrentVersion,
@@ -38,7 +37,7 @@ export const generateStaticParams = ({
 }: {
   readonly params: { readonly locale: string; readonly version: string };
 }) => {
-  if (!hasLocale(routing.locales, locale)) {
+  if (!isLocale(locale)) {
     return [];
   }
 
@@ -82,7 +81,7 @@ export const generateMetadata = async ({
   }
 
   const latest = getCurrentVersion();
-  const t = await getTranslations();
+  const t = await getMessages();
 
   const { language, page } = found;
   const path = getDocsPath(version, slug);

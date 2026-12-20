@@ -1,5 +1,3 @@
-import type { Messages } from "next-intl";
-import { getTranslations } from "next-intl/server";
 import type { StaticImageData } from "next/image";
 
 import adminAnnouncementAudience from "#assets/screenshots/admin/announcement-audience.png";
@@ -77,6 +75,8 @@ import platformTenant from "#assets/screenshots/platform/tenant.png";
 import platformTenants from "#assets/screenshots/platform/tenants.png";
 import platformUsers from "#assets/screenshots/platform/users.png";
 import platformWebPush from "#assets/screenshots/platform/web-push.png";
+import type { Messages } from "#i18n/messages";
+import { getMessages } from "#i18n/server";
 
 /** One picture of a screen, and what it shows. */
 export interface ScreenshotView {
@@ -350,12 +350,12 @@ const featured = new Set<ScreenshotKey>([
 export const getScreenshots = async (): Promise<
   Record<Group, readonly Screenshot[]>
 > => {
-  const t = await getTranslations("screenshots");
+  const t = await getMessages();
 
   const localize = (entries: readonly Entry[]): readonly Screenshot[] =>
     entries.map(([key, source]) => {
-      const title = t(`${key}.title`);
-      const caption = t(`${key}.caption`);
+      const title = t(`screenshots.${key}.title`);
+      const caption = t(`screenshots.${key}.caption`);
       const isFeatured = featured.has(key);
 
       if ("src" in source) {
@@ -372,7 +372,7 @@ export const getScreenshots = async (): Promise<
       const toView = ([viewKey, image]: readonly [
         ViewKey,
         StaticImageData,
-      ]) => ({ image, label: t(viewKey) });
+      ]) => ({ image, label: t(`screenshots.${viewKey}`) });
 
       return {
         caption,
@@ -395,20 +395,24 @@ export const getScreenshots = async (): Promise<
  * The views of one screenshot with the copy its dialog needs: what opens each
  * view, and where the view sits among the others.
  */
-export const getDialogViews = async (
+export const getDialogViews = (
+  t: Awaited<ReturnType<typeof getMessages>>,
   screenshot: Screenshot,
   address: string
-): Promise<DialogView[]> => {
-  const t = await getTranslations("screens.dialog");
+): DialogView[] => {
   const total = screenshot.views.length;
 
   return screenshot.views.map((view, index) => ({
     ...view,
     openLabel:
       total === 1
-        ? t("open", { address, title: screenshot.title })
-        : t("openView", { address, title: screenshot.title, view: view.label }),
-    position: t("position", { current: index + 1, total }),
+        ? t("screens.dialog.open", { address, title: screenshot.title })
+        : t("screens.dialog.openView", {
+            address,
+            title: screenshot.title,
+            view: view.label,
+          }),
+    position: t("screens.dialog.position", { current: index + 1, total }),
   }));
 };
 

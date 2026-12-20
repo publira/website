@@ -1,10 +1,9 @@
 "use client";
 
-import type { Locale } from "next-intl";
-import { useLocale } from "next-intl";
-
+import { Link, usePathname } from "#components/localized-link";
 import { Menu } from "#components/menu";
-import { Link, usePathname } from "#i18n/navigation";
+import { useClientLocale } from "#i18n/client";
+import type { Locale } from "#i18n/routing";
 
 interface LocaleOption {
   readonly locale: Locale;
@@ -25,7 +24,7 @@ const LocaleMenuList = ({
   options,
   pathname,
 }: LocaleMenuProps & { readonly pathname: string }) => {
-  const current = useLocale();
+  const current = useClientLocale();
   const currentName = options.find(({ locale }) => locale === current)?.name;
   const hasPage = (locale: Locale) => !locales || locales.includes(locale);
   const currentLink = hasPage(current) ? "page" : "true";

@@ -1,7 +1,6 @@
-import { getTranslations } from "next-intl/server";
-
 import { DocsSidebarNavigation } from "#components/docs-sidebar-navigation";
 import { getRootLocale } from "#i18n/locale";
+import { getMessages } from "#i18n/server";
 import {
   getCurrentVersion,
   getDocsNavigation,
@@ -18,7 +17,7 @@ interface DocsSidebarProps {
 
 /** The version menu and the version's pages, the same on each of its pages. */
 export const DocsSidebar = async ({ version: segment }: DocsSidebarProps) => {
-  const [locale, t] = await Promise.all([getRootLocale(), getTranslations()]);
+  const [locale, t] = await Promise.all([getRootLocale(), getMessages()]);
   const versions = getDocsVersions();
   const version = segment === latestVersion ? getCurrentVersion() : segment;
 

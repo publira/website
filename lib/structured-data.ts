@@ -1,6 +1,5 @@
-import type { Locale } from "next-intl";
-
 import { getPathname } from "#i18n/navigation";
+import type { Locale } from "#i18n/routing";
 import { routing } from "#i18n/routing";
 import { getAbsoluteUrl } from "#lib/site";
 import type { Page } from "#lib/site";
