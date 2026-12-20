@@ -21,6 +21,7 @@
     "prebuild": "node scripts/fetch-docs.ts",
     "predev": "node scripts/fetch-docs.ts",
     "start": "next start",
+    "test": "node --test",
     "typecheck": "next typegen && tsc --noEmit --incremental false"
   },
   "dependencies": {

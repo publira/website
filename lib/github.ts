@@ -1,33 +1,7 @@
 import { setTimeout } from "node:timers/promises";
 
-import { cacheLife } from "next/cache";
-import { PHASE_PRODUCTION_BUILD } from "next/constants";
-
 import { docsRepository } from "#lib/docs-path";
 import { getGitHubToken } from "#lib/github-app";
-
-// The GitHub REST API, which the home page's release and the app manifest's
-// schema are read through on request. The docs are read with `git` before a
-// build instead (`scripts/fetch-docs.ts`).
-
-// A build reads nothing from the API, whose limit it would spend at every
-// deployment, since a remote cache entry does not outlive its deployment.
-const isBuilding = process.env.NEXT_PHASE === PHASE_PRODUCTION_BUILD;
-
-/**
- * For a cached component that reads GitHub: in a build, makes it dynamic so
- * Next.js leaves it out of the static shell, and says to read nothing. On
- * request it renders from the remote cache; call `cacheLife` after reading.
- */
-export const skipGitHubInBuild = () => {
-  if (!isBuilding) {
-    return false;
-  }
-
-  cacheLife({ expire: 0, revalidate: 0, stale: 0 });
-
-  return true;
-};
 
 // GitHub allows 100 concurrent requests, which the instances share.
 const maxRequests = 10;

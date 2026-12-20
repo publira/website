@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { hasLocale } from "next-intl";
 import { getTranslations } from "next-intl/server";
+import { redirect } from "next/navigation";
 
 import { DocsContent } from "#components/docs-content";
 import {
@@ -123,6 +124,15 @@ export const generateMetadata = async ({
 // The heading answers a URL without a page with its redirect or a 404.
 const Docs = async ({ params }: Props) => {
   const { slug = [], version } = await params;
+
+  if (version === latestVersion && getCurrentVersion() === nextVersion) {
+    redirect(
+      getPathname({
+        href: getDocsPath(nextVersion, slug),
+        locale: await getRootLocale(),
+      })
+    );
+  }
 
   return (
     <>

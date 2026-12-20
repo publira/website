@@ -1,17 +1,13 @@
 import { getTranslations } from "next-intl/server";
-import { cacheLife } from "next/cache";
-import { Suspense } from "react";
 import type { ReactNode } from "react";
 
 import { CodeBlock } from "#components/code-block";
 import { Link } from "#i18n/navigation";
-import { getCurrentDocsPath } from "#lib/docs";
-import { skipGitHubInBuild } from "#lib/github";
-import { resolveLatestRelease } from "#lib/latest-release";
+import { getCurrentDocsPath, getLatestRelease } from "#lib/docs";
 
 /**
- * The download of `version`'s Compose archive, or of a placeholder while it
- * cannot be named.
+ * The download of `version`'s Compose archive, or of a placeholder when there
+ * is no documented release.
  */
 const getReleaseCode = (version: string) => `PUBLIRA_VERSION=${version}
 curl -fsSLO \\
@@ -31,7 +27,7 @@ interface StartProps {
   readonly release: string | null;
 }
 
-/** The newest release's download and links, with a placeholder until read. */
+/** The newest documented release's download and links. */
 const Start = async ({ guideHref, release }: StartProps) => {
   const t = await getTranslations();
   const version = release ?? "<version>";
@@ -80,30 +76,9 @@ const Start = async ({ guideHref, release }: StartProps) => {
   );
 };
 
-const ReleaseStart = async ({ guideHref }: { readonly guideHref: string }) => {
-  "use cache: remote";
-
-  if (skipGitHubInBuild()) {
-    return null;
-  }
-
-  const { release, resolved } = await resolveLatestRelease();
-
-  if (resolved) {
-    cacheLife("max");
-  } else {
-    cacheLife("minutes");
-  }
-
-  return <Start guideHref={guideHref} release={release} />;
-};
-
-export const GetStarted = () => {
-  const guideHref = getCurrentDocsPath(["deployments"]);
-
-  return (
-    <Suspense fallback={<Start guideHref={guideHref} release={null} />}>
-      <ReleaseStart guideHref={guideHref} />
-    </Suspense>
-  );
-};
+export const GetStarted = () => (
+  <Start
+    guideHref={getCurrentDocsPath(["deployments"])}
+    release={getLatestRelease()}
+  />
+);

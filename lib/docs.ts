@@ -111,10 +111,16 @@ const findSnapshotVersion = (version: string) =>
 export const getDocsVersions = (): readonly DocsVersion[] =>
   readSnapshot().versions.map(({ name, ref }) => ({ name, ref }));
 
+const getLatestDocsRelease = () =>
+  readSnapshot().versions.find(({ name }) => name !== nextVersion);
+
 /** The newest release, or `next` while there is none. */
 export const getCurrentVersion = () =>
-  readSnapshot().versions.find(({ name }) => name !== nextVersion)?.name ??
-  nextVersion;
+  getLatestDocsRelease()?.name ?? nextVersion;
+
+/** The full release version used by the home page, without the leading `v`. */
+export const getLatestRelease = () =>
+  getLatestDocsRelease()?.ref.slice(1) ?? null;
 
 /** The major version of a release: `0` for `v0.6`. */
 export const getMajorVersion = (release: string) =>

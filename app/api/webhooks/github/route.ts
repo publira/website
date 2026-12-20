@@ -7,7 +7,7 @@ import {
   appManifestSchemaRoot,
 } from "#lib/app-manifest-schema";
 import { docsBranch, docsRepository } from "#lib/docs-path";
-import { latestReleaseCacheTag } from "#lib/latest-release";
+import { releaseChangesDocs } from "#lib/docs-releases";
 
 interface PushEvent {
   readonly commits?: readonly {
@@ -15,29 +15,15 @@ interface PushEvent {
     readonly modified?: readonly string[];
     readonly removed?: readonly string[];
   }[];
-  readonly created?: boolean;
-  readonly deleted?: boolean;
   readonly ref?: string;
   readonly repository?: { readonly full_name?: string };
 }
 
 interface ReleaseEvent {
   readonly action?: string;
+  readonly release?: Parameters<typeof releaseChangesDocs>[1];
   readonly repository?: { readonly full_name?: string };
 }
-
-/**
- * The `release` actions that can change which Release is the latest, which is
- * never a prerelease.
- */
-const releaseActions = new Set([
-  "deleted",
-  "edited",
-  "prereleased",
-  "published",
-  "released",
-  "unpublished",
-]);
 
 const isSigned = (body: string, signature: string | null) => {
   const secret = process.env.GITHUB_WEBHOOK_SECRET;
@@ -57,41 +43,35 @@ const isSigned = (body: string, signature: string | null) => {
 
 /** What a push to the documentation's repository changes. */
 const getPushChanges = (event: PushEvent) => {
-  if (event.repository?.full_name !== docsRepository) {
+  if (
+    event.repository?.full_name !== docsRepository ||
+    event.ref !== `refs/heads/${docsBranch}`
+  ) {
     return { docs: false, tags: [] };
   }
 
-  if (event.ref === `refs/heads/${docsBranch}`) {
-    const paths = (event.commits ?? []).flatMap((commit) => [
-      ...(commit.added ?? []),
-      ...(commit.modified ?? []),
-      ...(commit.removed ?? []),
-    ]);
-
-    return {
-      docs: paths.some((path) => path.startsWith("docs/")),
-      tags: paths.some((path) => path.startsWith(appManifestSchemaRoot))
-        ? [appManifestSchemaCacheTag]
-        : [],
-    };
-  }
+  const paths = (event.commits ?? []).flatMap((commit) => [
+    ...(commit.added ?? []),
+    ...(commit.modified ?? []),
+    ...(commit.removed ?? []),
+  ]);
 
   return {
-    // A release's docs are read from its tag.
-    docs: Boolean(
-      event.ref?.startsWith("refs/tags/v") && (event.created || event.deleted)
-    ),
-    tags: [],
+    docs: paths.some((path) => path.startsWith("docs/")),
+    tags: paths.some((path) => path.startsWith(appManifestSchemaRoot))
+      ? [appManifestSchemaCacheTag]
+      : [],
   };
 };
 
-/** The cache tags a change to a Release of the repository makes stale. */
-const getReleaseStaleTags = (event: ReleaseEvent) =>
-  event.repository?.full_name === docsRepository &&
-  event.action &&
-  releaseActions.has(event.action)
-    ? [latestReleaseCacheTag]
-    : [];
+const getReleaseChanges = ({ action, release, repository }: ReleaseEvent) => ({
+  docs: Boolean(
+    repository?.full_name === docsRepository &&
+    release &&
+    releaseChangesDocs(action, release)
+  ),
+  tags: [],
+});
 
 /**
  * Starts a production deployment, which reads the docs again before it builds,
@@ -132,10 +112,7 @@ const receiveEvent = async (request: Request) => {
   const { docs, tags } =
     event === "push"
       ? getPushChanges(JSON.parse(body) as PushEvent)
-      : {
-          docs: false,
-          tags: getReleaseStaleTags(JSON.parse(body) as ReleaseEvent),
-        };
+      : getReleaseChanges(JSON.parse(body) as ReleaseEvent);
 
   for (const tag of tags) {
     revalidateTag(tag, "max");
