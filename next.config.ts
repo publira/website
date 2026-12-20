@@ -1,6 +1,42 @@
 import createMDX from "@next/mdx";
 import type { NextConfig } from "next";
 
+import { getPathname } from "#i18n/navigation";
+import { routing } from "#i18n/routing";
+import { getDocsLandingPath, getDocsPath, latestVersion } from "#lib/docs";
+
+const getDocsRedirects = async () => {
+  try {
+    const redirects = await Promise.all(
+      routing.locales.map(async (locale) => {
+        const source = getPathname({
+          href: getDocsPath(latestVersion),
+          locale,
+        });
+
+        const href = await getDocsLandingPath(locale);
+
+        return {
+          source,
+          destination: getPathname({ href, locale }),
+          permanent: false,
+        };
+      })
+    );
+
+    return redirects.filter(
+      ({ destination, source }) => source !== destination
+    );
+  } catch (error) {
+    // `next typegen` can run before the docs have been fetched.
+    if (error instanceof Error && "code" in error && error.code === "ENOENT") {
+      return [];
+    }
+
+    throw error;
+  }
+};
+
 const withMDX = createMDX({
   extension: /\.mdx?$/u,
   options: {
@@ -47,6 +83,7 @@ const nextConfig: NextConfig = {
   },
   partialPrefetching: true,
   reactCompiler: true,
+  redirects: getDocsRedirects,
   // See `app/api/sitemap/route.ts` (vercel/next.js#99055).
   rewrites: () => [{ destination: "/api/sitemap", source: "/sitemap.xml" }],
   turbopack: {
