@@ -26,7 +26,7 @@ The site is then served on `http://localhost:3000`. A Dev Container definition i
 
 Vitest runs library tests in Node and component tests in jsdom. The test suite needs no GitHub credentials or downloaded documentation.
 
-`pnpm install` also installs the [lefthook] git hooks, so committing formats the staged files with oxfmt and commits the result. It reformats nothing you have left unstaged, and `git commit --no-verify` skips it. Lint rules and the type check are not part of the hook: run `pnpm check`, `pnpm typecheck`, `pnpm test`, and `pnpm build` before opening a pull request. A type error surfaces in `pnpm typecheck` and `pnpm build`, not in `pnpm check`. CI runs `pnpm check`, `pnpm typecheck`, and `pnpm test`; the build runs in Vercel's preview deployment of the pull request.
+`pnpm install` also installs the [lefthook] git hooks, so committing formats the staged files with oxfmt and commits the result. It reformats nothing you have left unstaged, and `git commit --no-verify` skips it. A `commit-msg` hook checks the commit message against [`@publira/commitlint-config`](https://github.com/publira/commitlint-config/tree/main/packages/commitlint-config#readme). Lint rules and the type check are not part of the hook: run `pnpm check`, `pnpm typecheck`, `pnpm test`, and `pnpm build` before opening a pull request. A type error surfaces in `pnpm typecheck` and `pnpm build`, not in `pnpm check`. CI runs `pnpm check`, `pnpm typecheck`, and `pnpm test`; the build runs in Vercel's preview deployment of the pull request.
 
 [Ultracite]: https://www.ultracite.ai/
 [lefthook]: https://lefthook.dev/
