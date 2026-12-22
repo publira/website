@@ -21,7 +21,7 @@ Repository-specific conventions for coding agents.
 - `pnpm fix`: apply the Ultracite fixes.
 - `pnpm typecheck`: generate the route types and type-check the project without building it.
 
-Run `pnpm check`, `pnpm typecheck`, and `pnpm build` before committing. `.github/workflows/ci.yml` runs the first two on every pull request; the build runs in Vercel's deployment of each pull request. `pnpm install` also installs the lefthook pre-commit hook, which formats the staged files with oxfmt and stages the result; it does not lint or type-check.
+Run `pnpm check`, `pnpm typecheck`, and `pnpm build` before committing. `.github/workflows/ci.yml` runs the first two on every pull request; the build runs in Vercel's deployment of each pull request. `pnpm install` also installs the lefthook pre-commit hook, which formats the staged files with oxfmt and stages the result; it does not lint or type-check. The `commit-msg` hook checks the message with commitlint and [`@publira/commitlint-config`](https://github.com/publira/commitlint-config/tree/main/packages/commitlint-config#readme), whose README lists the rules. When it rejects a message, correct it and commit again.
 
 ## Language
 
