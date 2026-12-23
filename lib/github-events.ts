@@ -16,7 +16,7 @@ export interface PushEvent {
 
 /**
  * The cache tags a push to the documentation's repository revalidates. The
- * scheduled check in `app/api/cron/docs/route.ts` picks up changes to `docs/`.
+ * scheduled check in `app/api/schedules/docs/route.ts` picks up changes to `docs/`.
  */
 export const getPushTags = (event: PushEvent) => {
   if (

@@ -1,14 +1,20 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "crons": [
-    {
-      "path": "/api/cron/docs",
-      "schedule": "0 18 * * *"
+  "functions": {
+    "app/api/schedules/docs/route.ts": {
+      "triggers": [{ "type": "schedule/v1beta" }]
     }
-  ],
+  },
   "git": {
     "deploymentEnabled": {
       "gh-readonly-queue/**": false
+    }
+  },
+  "schedules": {
+    "refresh-next-docs": {
+      "function": "api/schedules/docs",
+      "schedule": "0 18 * * *",
+      "timezone": "UTC"
     }
   }
 }

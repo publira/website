@@ -81,7 +81,7 @@ const nextConfig: NextConfig = {
   // The scheduled check compares the snapshot with `main`.
   outputFileTracingIncludes: {
     "/\\[locale\\]/docs/**": [".docs/snapshot.json"],
-    "/api/cron/docs": [".docs/snapshot.json"],
+    "/api/schedules/docs": [".docs/snapshot.json"],
   },
   partialPrefetching: true,
   reactCompiler: true,
