@@ -1,9 +1,11 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import {
+  isDocsScopeLimited,
   readPublishedTags,
   releaseChangesDocs,
   selectDocsReleases,
+  selectDocsVersions,
 } from "#lib/docs-releases";
 
 const publishedRelease = (tag: string) => ({
@@ -171,6 +173,117 @@ describe("published docs releases", () => {
     await expect(readPublishedTags()).rejects.toThrow(
       /Releases list with 503/u
     );
+  });
+});
+
+describe(isDocsScopeLimited, () => {
+  it.each([
+    ["a preview", { VERCEL_ENV: "preview" }, true],
+    [
+      "a preview with every version",
+      { DOCS_ALL_VERSIONS: "true", VERCEL_ENV: "preview" },
+      false,
+    ],
+    [
+      "a preview with the override off",
+      { DOCS_ALL_VERSIONS: "false", VERCEL_ENV: "preview" },
+      true,
+    ],
+    ["production", { VERCEL_ENV: "production" }, false],
+    ["Vercel development", { VERCEL_ENV: "development" }, false],
+    ["a local build", {}, false],
+  ])("%s", (_build, env, expected) => {
+    expect(isDocsScopeLimited(env)).toBe(expected);
+  });
+});
+
+const selectVersions = async (
+  limited: boolean,
+  published: readonly string[],
+  undocumented: readonly string[] = []
+) => {
+  const listed: string[] = [];
+
+  const versions = await selectDocsVersions({
+    limited,
+    head: "head",
+    listEntries: (commit) => {
+      listed.push(commit);
+
+      return Promise.resolve([
+        {
+          path: undocumented.includes(commit) ? "ja/index.md" : "en/index.md",
+          sha: commit,
+        },
+      ]);
+    },
+    published: new Set(published),
+    refs: gitRefs,
+  });
+
+  return { listed, versions: versions.map(({ name, ref }) => [name, ref]) };
+};
+
+describe(selectDocsVersions, () => {
+  const stable = ["v1.9.0", "v1.10.1", "v1.10.2", "v2.0.0"];
+
+  it("limits a preview to the newest patch of the two newest series", async () => {
+    await expect(selectVersions(true, stable)).resolves.toStrictEqual({
+      // Neither `next` nor the older series is read at all.
+      listed: ["v2.0.0", "v1.10.2"],
+      versions: [
+        ["v2.0", "v2.0.0"],
+        ["v1.10", "v1.10.2"],
+      ],
+    });
+  });
+
+  it("orders series numerically and counts patches of one series once", async () => {
+    const { versions } = await selectVersions(true, [
+      "v1.9.0",
+      "v1.10.1",
+      "v1.10.2",
+    ]);
+
+    expect(versions).toStrictEqual([
+      ["v1.10", "v1.10.2"],
+      ["v1.9", "v1.9.0"],
+    ]);
+  });
+
+  it("skips undocumented patches and series without using up the limit", async () => {
+    const { versions } = await selectVersions(true, stable, [
+      "v2.0.0",
+      "v1.10.2",
+    ]);
+
+    expect(versions).toStrictEqual([
+      ["v1.10", "v1.10.1"],
+      ["v1.9", "v1.9.0"],
+    ]);
+  });
+
+  it("serves the only documented release without next", async () => {
+    const { versions } = await selectVersions(true, ["v1.9.0"]);
+
+    expect(versions).toStrictEqual([["v1.9", "v1.9.0"]]);
+  });
+
+  it("falls back to next when no release is documented", async () => {
+    const { versions } = await selectVersions(true, ["v2.0.0"], ["v2.0.0"]);
+
+    expect(versions).toStrictEqual([["next", "main"]]);
+  });
+
+  it("keeps next and every documented series in a full build", async () => {
+    const { versions } = await selectVersions(false, stable);
+
+    expect(versions).toStrictEqual([
+      ["next", "main"],
+      ["v2.0", "v2.0.0"],
+      ["v1.10", "v1.10.2"],
+      ["v1.9", "v1.9.0"],
+    ]);
   });
 });
 
