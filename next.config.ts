@@ -78,8 +78,10 @@ const nextConfig: NextConfig = {
     "/**": [".docs/publira.git/**"],
   },
   // A docs URL the build did not list renders on request from the snapshot.
+  // The scheduled check compares the snapshot with `main`.
   outputFileTracingIncludes: {
     "/\\[locale\\]/docs/**": [".docs/snapshot.json"],
+    "/api/cron/docs": [".docs/snapshot.json"],
   },
   partialPrefetching: true,
   reactCompiler: true,

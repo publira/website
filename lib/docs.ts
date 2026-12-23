@@ -131,6 +131,9 @@ const findSnapshotVersion = (version: string) =>
 export const getDocsVersions = (): readonly DocsVersion[] =>
   readSnapshot().versions.map(({ name, ref }) => ({ name, ref }));
 
+/** The Git tree of `docs/` that this build's `next` was read from. */
+export const getNextDocsTree = () => readSnapshot().nextTree;
+
 const getLatestDocsRelease = () =>
   readSnapshot().versions.find(({ name }) => name !== nextVersion);
 

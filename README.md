@@ -35,7 +35,8 @@ Vitest runs library tests in Node and component tests in jsdom. The test suite n
 
 ```
 app/          The global stylesheet, the routes and layouts under app/[locale]/,
-              and the Route Handlers for the sitemap and the GitHub webhook
+              and the Route Handlers for the sitemap, the GitHub webhook, and the
+              scheduled documentation check
 components/   Presentational building blocks
 lib/          Data shared across components
 i18n/         The locales, the navigation helpers, and the request configuration
@@ -69,9 +70,13 @@ A Vercel preview build (`VERCEL_ENV=preview`) reads only the two newest document
 
 `/schemas/app-manifest/v<N>.json` serves the JSON Schema of the app manifest's format `N`, its `schemaVersion`, from `mobile/config/app.schema.v<N>.json` on `main`, so a tenant's `app.yaml` names it in its `$schema` line across releases. A format with no such file answers 404. The route sits outside `[locale]` and has no localized path.
 
-The documentation changes with a deployment, which publira/publira's webhook starts through `/api/webhooks/github`. A push to `main` that changes a file under `docs/` POSTs to the Deploy Hook in `VERCEL_DEPLOY_HOOK_URL` to refresh `/docs/next`. A push to `main` that changes a file under `mobile/config/` revalidates the schemas. A stable release being published, unpublished, deleted, or moved into or out of prerelease refreshes the stable docs and home page on the next deployment. Edits to published releases also trigger reconciliation because their tag and prerelease status can change. The build checks the current Release list on each deployment. A tag push leaves the release set alone, since the images are pushed before the Release is published.
+The documentation changes with a deployment, and every production deployment, whatever started it, reads the current `main` and Release list.
 
-The build and webhook use these environment variables:
+`/docs/next` is refreshed once a day rather than on every push. [Vercel Cron Jobs](https://vercel.com/docs/cron-jobs) requests `/api/cron/docs` on the production deployment, which compares the Git tree of `docs/` its snapshot was read from with the one at the head of `main`, and POSTs to the Deploy Hook in `VERCEL_DEPLOY_HOOK_URL` only when they differ. The comparison is always with the deployment being served, so a check that fails, or whose deployment fails, is made up for by the next one. The schedule is the `schedule` of `crons` in `vercel.json`, a cron expression in UTC: `0 18 * * *` is daily, and `0 18 * * 0` would be weekly. A change takes effect with the next production deployment. To publish documentation sooner, redeploy the current production deployment from the Vercel dashboard, or POST to the Deploy Hook (`curl -X POST "$VERCEL_DEPLOY_HOOK_URL"`).
+
+publira/publira's webhook, `/api/webhooks/github`, handles the rest. A push to `main` that changes a file under `mobile/config/` revalidates the schemas; one that changes `docs/` starts nothing. A stable release being published, unpublished, deleted, or moved into or out of prerelease POSTs to the Deploy Hook at once, which refreshes the stable docs and home page. Edits to published releases also trigger reconciliation because their tag and prerelease status can change. The build checks the current Release list on each deployment. A tag push leaves the release set alone, since the images are pushed before the Release is published.
+
+The build, the webhook, and the scheduled check use these environment variables:
 
 | Variable | What it is for |
 | --- | --- |
@@ -79,7 +84,8 @@ The build and webhook use these environment variables:
 | `GITHUB_APP_ID` | The ID of the GitHub App the site reads publira/publira as, with an installation token |
 | `GITHUB_APP_PRIVATE_KEY` | A private key of that App, in PEM; line breaks may be written as `\n` |
 | `GITHUB_WEBHOOK_SECRET` | The webhook's secret, which signs each delivery. Without it every delivery is rejected |
-| `VERCEL_DEPLOY_HOOK_URL` | The URL of the `docs-webhook` Deploy Hook (branch `main`), which the webhook POSTs to. Production only |
+| `CRON_SECRET` | The secret Vercel sends as a bearer token with each scheduled request. Without it every check is rejected. Production only |
+| `VERCEL_DEPLOY_HOOK_URL` | The URL of the `docs-webhook` Deploy Hook (branch `main`), which the webhook and the scheduled check POST to. Production only |
 
 Without the App, the site reads the Release list and the schemas with `GITHUB_TOKEN` instead, or without a token, which GitHub allows 60 requests an hour. Locally, `GITHUB_TOKEN=$(gh auth token) pnpm dev` does the same.
 

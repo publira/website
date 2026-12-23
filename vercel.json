@@ -1,5 +1,11 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "crons": [
+    {
+      "path": "/api/cron/docs",
+      "schedule": "0 18 * * *"
+    }
+  ],
   "git": {
     "deploymentEnabled": {
       "gh-readonly-queue/**": false
