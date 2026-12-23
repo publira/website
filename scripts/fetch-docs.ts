@@ -217,12 +217,14 @@ const main = async () => {
   await mkdir(docsDirectory, { recursive: true });
   await updateRepository();
 
-  const head = await gitText(["rev-parse", `refs/heads/${docsBranch}`]);
+  const branch = await gitText(["rev-parse", `refs/heads/${docsBranch}`]);
+  const head = branch.trim();
+  const nextTree = await gitText(["rev-parse", `${head}:docs`]);
 
   const versions = await selectDocsVersions({
     listEntries,
     published,
-    head: head.trim(),
+    head,
     limited: isDocsScopeLimited(process.env),
     refs: await listReleaseRefs(),
   });
@@ -254,6 +256,7 @@ const main = async () => {
     imageSizes: Object.fromEntries(
       imageBlobs.entries().map(([sha, blob]) => [sha, getImageSize(blob)])
     ),
+    nextTree: nextTree.trim(),
     texts: Object.fromEntries(
       texts.entries().map(([sha, blob]) => [sha, blob.toString("utf-8")])
     ),

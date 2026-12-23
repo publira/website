@@ -46,6 +46,8 @@ export interface DocsImageSize {
 export interface DocsSnapshot {
   /** Each image's intrinsic size by blob, or `null` when it cannot be parsed. */
   readonly imageSizes: Readonly<Record<string, DocsImageSize | null>>;
+  /** The Git tree of `docs/` at the head of `main`, which `next` serves. */
+  readonly nextTree: string;
   /** Each Markdown file's text by blob. */
   readonly texts: Readonly<Record<string, string>>;
   /**
