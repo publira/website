@@ -48,6 +48,9 @@ export interface DocsSnapshot {
   readonly imageSizes: Readonly<Record<string, DocsImageSize | null>>;
   /** Each Markdown file's text by blob. */
   readonly texts: Readonly<Record<string, string>>;
-  /** `next`, then the releases, newest first. */
+  /**
+   * `next`, then the releases, newest first. A preview build has only the
+   * newest releases, or only `next` while there is none.
+   */
   readonly versions: readonly DocsSnapshotVersion[];
 }

@@ -1,3 +1,4 @@
+import { docsBranch, nextVersion } from "#lib/docs-path";
 import type {
   DocsSnapshotEntry,
   DocsSnapshotVersion,
@@ -71,11 +72,15 @@ const compareDescending = (a: readonly number[], b: readonly number[]) => {
   return 0;
 };
 
-/** Picks the highest published patch with English docs for each minor. */
+/**
+ * Picks the highest published patch with English docs for each minor, newest
+ * first, up to `limit` minors.
+ */
 export const selectDocsReleases = async (
   refs: readonly ReleaseRef[],
   published: ReadonlySet<string>,
-  listEntries: (commit: string) => Promise<DocsSnapshotEntry[]>
+  listEntries: (commit: string) => Promise<DocsSnapshotEntry[]>,
+  limit = Number.POSITIVE_INFINITY
 ) => {
   const tags = refs
     .values()
@@ -95,6 +100,10 @@ export const selectDocsReleases = async (
   const releases: DocsSnapshotVersion[] = [];
 
   for (const [name, candidates] of minors) {
+    if (releases.length >= limit) {
+      break;
+    }
+
     for (const { commit, tag } of candidates) {
       // Sequential, since each finds the release by the first documented tag.
       // oxlint-disable-next-line no-await-in-loop
@@ -108,6 +117,59 @@ export const selectDocsReleases = async (
   }
 
   return releases;
+};
+
+/** How many release series a preview build reads by default. */
+const previewReleaseLimit = 2;
+
+/**
+ * Whether a build reads only the newest releases: a Vercel preview, unless
+ * `DOCS_ALL_VERSIONS` asks for every version.
+ */
+export const isDocsScopeLimited = (
+  env: Readonly<Record<string, string | undefined>>
+) => env.VERCEL_ENV === "preview" && env.DOCS_ALL_VERSIONS !== "true";
+
+interface DocsVersionSources {
+  /** The commit `next` is read from. */
+  readonly head: string;
+  /** Whether to leave out `next` and all but the newest releases. */
+  readonly limited: boolean;
+  readonly listEntries: (commit: string) => Promise<DocsSnapshotEntry[]>;
+  readonly published: ReadonlySet<string>;
+  readonly refs: readonly ReleaseRef[];
+}
+
+/**
+ * The versions a build serves: `next`, then the releases, newest first. A
+ * limited build has `next` only while no release is documented.
+ */
+export const selectDocsVersions = async ({
+  head,
+  limited,
+  listEntries,
+  published,
+  refs,
+}: DocsVersionSources): Promise<DocsSnapshotVersion[]> => {
+  const releases = await selectDocsReleases(
+    refs,
+    published,
+    listEntries,
+    limited ? previewReleaseLimit : undefined
+  );
+
+  if (limited && releases.length > 0) {
+    return releases;
+  }
+
+  const next = {
+    commit: head,
+    entries: await listEntries(head),
+    name: nextVersion,
+    ref: docsBranch,
+  };
+
+  return [next, ...releases];
 };
 
 /** A Release event can change the stable docs it contributed to the snapshot. */

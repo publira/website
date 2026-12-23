@@ -5,8 +5,12 @@ import path from "node:path";
 
 import { imageSize } from "image-size";
 
-import { docsBranch, docsRepository, nextVersion } from "#lib/docs-path";
-import { readPublishedTags, selectDocsReleases } from "#lib/docs-releases";
+import { docsBranch, docsRepository } from "#lib/docs-path";
+import {
+  isDocsScopeLimited,
+  readPublishedTags,
+  selectDocsVersions,
+} from "#lib/docs-releases";
 import {
   docsDirectory,
   docsImageExtensions,
@@ -214,21 +218,14 @@ const main = async () => {
   await updateRepository();
 
   const head = await gitText(["rev-parse", `refs/heads/${docsBranch}`]);
-  const commit = head.trim();
 
-  const versions = [
-    {
-      commit,
-      entries: await listEntries(commit),
-      name: nextVersion,
-      ref: docsBranch,
-    },
-    ...(await selectDocsReleases(
-      await listReleaseRefs(),
-      published,
-      listEntries
-    )),
-  ];
+  const versions = await selectDocsVersions({
+    listEntries,
+    published,
+    head: head.trim(),
+    limited: isDocsScopeLimited(process.env),
+    refs: await listReleaseRefs(),
+  });
 
   const entries = versions.flatMap((version) => version.entries);
 
