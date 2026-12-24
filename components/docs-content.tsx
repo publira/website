@@ -2,9 +2,6 @@ import { evaluate } from "@mdx-js/mdx";
 import remarkSugarHigh from "@sugar-high/remark";
 import Image from "next/image";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
-import rehypeSlug from "rehype-slug";
-import remarkFrontmatter from "remark-frontmatter";
-import remarkGfm from "remark-gfm";
 import { lang } from "sugar-high/lang";
 
 import { getRootLocale } from "#i18n/locale";
@@ -21,6 +18,7 @@ import {
   resolveDocsUrl,
 } from "#lib/docs";
 import type { DocsTrees, DocsVersion } from "#lib/docs";
+import { docsRehypePlugins, docsRemarkPlugins } from "#lib/docs-headings";
 
 import { imageClassName, mdxComponents } from "../mdx-components";
 
@@ -183,10 +181,9 @@ export const DocsContent = async ({
     jsx,
     jsxs,
     format: "md",
-    rehypePlugins: [rehypeSlug],
+    rehypePlugins: docsRehypePlugins,
     remarkPlugins: [
-      remarkFrontmatter,
-      remarkGfm,
+      ...docsRemarkPlugins,
       remarkDocsImageSizes(trees, page.path),
       remarkDocsUrls(
         locale,
