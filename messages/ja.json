@@ -56,9 +56,14 @@
     }
   },
   "projects": {
-    "title": "プラットフォームと、そこから生まれたライブラリ",
-    "lead": "Publiraの中心はプラットフォームです。開発の過程で必要になった部品のいくつかは独立したライブラリとして切り出し、プラットフォームがなくても誰でも使えるように公開しています。",
-    "libraries": "ライブラリの詳細を見る",
+    "title": "プラットフォームと、そこから生まれたライブラリやアプリケーション",
+    "lead": "Publiraの中心はプラットフォームです。開発の過程で必要になった部品のいくつかは独立したライブラリとして切り出し、プロジェクト自身のサイトのために作ったものも加えて、プラットフォームがなくても誰でも使えるように公開しています。EPUB Webは、これらのライブラリで作ったアプリケーションです。",
+    "libraries": "ライブラリとアプリケーションの詳細を見る",
+    "groups": {
+      "platform": "出版社のためにデプロイする",
+      "libraries": "自分のプロジェクトにインストールする",
+      "applications": "自分で動かす、またはブラウザで開く"
+    },
     "repositories": {
       "publira": {
         "role": "プラットフォーム",
@@ -78,7 +83,27 @@
       "messageFormat": {
         "role": "メッセージ",
         "language": "Dart",
-        "description": "Unicode MessageFormat 2.0のピュアDart実装で、LDML 48.2に準拠しています。モバイルクライアントのメッセージの整形に使っており、Flutterに依存しないのでサーバーやコマンドラインでも同じように動きます。"
+        "description": "Unicode MessageFormat 2.0のピュアDart実装です。モバイルクライアントのメッセージの整形に使っており、Flutterに依存しないのでサーバーやコマンドラインでも同じように動きます。"
+      },
+      "intl": {
+        "role": "メッセージカタログ",
+        "language": "TypeScript",
+        "description": "JavaScript、React、Next.jsのApp Router向けの、Unicode MessageFormat 2による型付きメッセージカタログです。プラットフォームのWebアプリとメールテンプレートはこれを通して文言を読み込み、このサイトでも使っています。"
+      },
+      "nextCacheHandlers": {
+        "role": "キャッシュ",
+        "language": "TypeScript",
+        "description": "Redisを使うNext.jsのキャッシュハンドラーです。セルフホストしたデプロイのすべてのインスタンスで、ひとつのサーバーキャッシュを共有できます。プラットフォームの3つのWebアプリで使っています。"
+      },
+      "designTokens": {
+        "role": "デザイントークン",
+        "language": "CSS, JSON",
+        "description": "プロジェクト自身のサイトで使う色とフォントスタックを、Tailwind CSS v4のテーマ変数として提供します。このサイト、EPUB Web、コミックビューアーのサイトで共有しており、プラットフォームでは使っていません。"
+      },
+      "epubWeb": {
+        "role": "変換ツール",
+        "language": "TypeScript, Go",
+        "description": "ページ画像から固定レイアウトのEPUBやCBZアーカイブを作成し、EPUBから画像を取り出すWebアプリケーションです。epub.publira.devで開くことも、コンテナイメージを自分で動かすこともできます。"
       }
     }
   },
@@ -616,10 +641,10 @@
   "libraries": {
     "metadata": {
       "title": "ライブラリ",
-      "description": "Publiraの開発から生まれ、プラットフォームがなくても使えるライブラリです。ヘッドレスなReact製コミックビューアー、EPUB 3を扱うGoライブラリ、ピュアDartによるUnicode MessageFormat 2.0の実装を公開しています。"
+      "description": "Publiraがプラットフォームなしでも使えるように公開しているライブラリです。ヘッドレスなReact製コミックビューアー、EPUB 3を扱うGoライブラリ、ピュアDartによるUnicode MessageFormat 2.0の実装、型付きメッセージカタログ、Redisを使うNext.jsのキャッシュハンドラー、デザイントークンがあります。EPUB Webとビューアーのデモはブラウザで開けます。"
     },
     "title": "独立して使えるライブラリ",
-    "lead": "いずれもApache-2.0ライセンスで、Publiraの本番の処理でも使われています。プラットフォームを導入しなくても利用できます。",
+    "lead": "いずれもApache-2.0ライセンスで、プラットフォームを導入しなくても利用できます。デザイントークン以外は、Publiraの本番の処理でも使われています。",
     "documentation": "ドキュメントを読む",
     "install": "インストール",
     "comicViewer": {
@@ -632,11 +657,12 @@
         "direction": "既定はマンガ向けの右から左で、欧米のコミック向けに左から右にも切り替えられます。スワイプ、クリック、キーボードでの操作に標準で対応します。",
         "resolvePage": "resolvePage()によるページメタデータの遅延取得。ページ数の多い文書や、有効期限付きの署名付きURLに対応します。"
       },
-      "note": "1.0未満です。0.x系の中ではパッチリリースは互換性の維持を目指しますが、マイナーリリースでは公開APIが変わることがあります。アップグレードの前に変更履歴を確認してください。",
+      "note": "1.0.0以降はセマンティックバージョニングに従い、公開APIの破壊的変更はメジャーリリースでのみ行います。破壊的変更はすべて変更履歴に明記されます。React 19以降が必要です。",
       "links": {
         "npm": "npm",
-        "demo": "Demo with core.css",
-        "demoTailwind": "Demo with Tailwind only"
+        "changelog": "変更履歴",
+        "demo": "default.cssを使ったデモ",
+        "demoTailwind": "Tailwind CSSを使ったデモ"
       }
     },
     "epub": {
@@ -652,23 +678,97 @@
       "note": "生成した出版物は、リポジトリに同梱のスクリプトでW3C公式のEPUBCheckにかけて検証できます。ツールは.tools/以下にキャッシュされます。",
       "links": {
         "pkgGoDev": "pkg.go.dev",
-        "demo": "Demo"
+        "epubWeb": "EPUB Web (このライブラリで作ったアプリケーション)"
       }
     },
     "messageFormat": {
-      "tagline": "Unicode MessageFormat 2.0のピュアDart実装で、LDML 48.2に準拠しています。Publiraのモバイルクライアントのメッセージ整形に使っています。",
+      "tagline": "Unicode MessageFormat 2.0のピュアDart実装です。Publiraのモバイルクライアントのメッセージ整形に使っています。",
       "points": {
         "pureDart": "ピュアDartでFlutterに依存しません。サーバーでもコマンドラインでもFlutterアプリでも同じように動きます。",
-        "conformance": "MessageFormatワーキンググループの適合性テストスイート (LDML48.2) の461件すべてにスキップなしで合格します。CIで変更のたびに実行しています。",
+        "conformance": "messageformat_datetimeの日付と時刻の関数を登録した状態で、MessageFormatワーキンググループの適合性テストスイートのすべてのケースにスキップなしで合格します。Unicode CLDRが配布しているスイートを、CIで変更のたびに実行しています。",
         "functions": "仕様でStableに分類されている関数 (:string, :number, :integer, :offset, :currency, :percent) をすべてサポートし、数値はCLDRのすべてのロケールで整形できます。",
-        "dateTime": "Draftに分類されている日付と時刻の関数はmessageformat_datetimeパッケージに分けているので、日付を整形しないアプリにはそのCLDRデータが含まれません。",
+        "dateTime": "Draftに分類されている日付と時刻の関数はmessageformat_datetimeパッケージに分けているので、日付を整形しないアプリにはそのCLDRデータが含まれません。Draftの関数なので、オプションや出力はマイナーリリースで変わることがあります。",
         "parts": "formatToPartsはパーツをDartのsealedクラスによる型の階層で返すので、装飾付きテキストのような出力も組み立てられます。",
         "errors": "整形中のエラーは例外を投げずにコールバックへ報告し、フォールバック値で表示を続けます。標準の関数に加えて独自の関数も登録できます。"
       },
-      "note": "1.0未満です。LDML 48.2 (UTS #35 Part 9, tr35-78) とUnicode CLDR 48.2のデータに従い、新しいバージョンの仕様への移行はそれだけを含むリリースとして行います。",
+      "note": "1.0未満です。各リリースはLDMLとUnicode CLDRの特定のバージョンに従い、どのバージョンかはREADMEに記載しています。新しいバージョンの仕様への移行はそれだけを含むリリースとして行います。",
       "links": {
         "pubDev": "pub.dev",
         "dateTime": "pub.devのmessageformat_datetime"
+      }
+    },
+    "intl": {
+      "tagline": "JavaScript、React、Next.jsのApp Router向けの、Unicode MessageFormat 2による型付きメッセージカタログです。プラットフォームのWebアプリとメールテンプレートはこれを通して文言を読み込み、このサイトでも使っています。",
+      "points": {
+        "typed": "カタログはアプリケーションが持つネストしたオブジェクトで、bindMessagesが返すアクセサーのキーはTypeScriptがカタログと照合します。",
+        "validation": "validateCatalogsはビルド時にすべてのメッセージをMessageFormat 2として検証し、各ロケールのキーと変数を最初のロケールと比較します。",
+        "appRouter": "createServerMessagesにカタログのローダーとロケールのリゾルバーを渡すと、App Router向けのgetMessagesアクセサーとMessageサーバーコンポーネントが得られます。",
+        "richMessages": "formatRichMessageはメッセージのマークアップをアプリケーションの要素で描画します。順序と入れ子は翻訳が決め、要素とそのpropsはアプリケーションが与えます。",
+        "client": "クライアントコンポーネント向けのプロバイダーとフックは専用のエントリーポイントにあり、カタログの一部だけを渡すこともできます。"
+      },
+      "note": "ESMのパッケージです。ReactとNext.jsは省略可能なpeer dependencyで、それらを使うエントリーポイントでだけ必要になります。対応するバージョンはREADMEに記載しています。",
+      "links": {
+        "npm": "npm"
+      }
+    },
+    "nextCacheHandlers": {
+      "tagline": "Next.jsの2種類のサーバーキャッシュをどちらもRedisに置くキャッシュハンドラーです。セルフホストしたデプロイのすべてのインスタンスでキャッシュを共有できます。プラットフォームの3つのWebアプリで使っています。",
+      "points": {
+        "both": "2つの設定の両方に対応します。cacheHandlersは\"use cache\"と\"use cache: remote\"を、cacheHandlerはISR、Route Handler、fetch、unstable_cacheを受け持ちます。",
+        "images": "組み込みのオプティマイザーを使うアプリでは、同じハンドラーがnext/imageの結果も保持します。",
+        "redisProtocol": "Valkeyをはじめ、Redisプロトコルに対応したサーバーならどれでも使えます。",
+        "keySpaces": "ひとつのRedisを共有するアプリは、PNCH_CACHE_APPで設定するプレフィックスでキーを分けられます。",
+        "environment": "設定は環境変数だけで行います。PNCH_REDIS_URLでキャッシュを無効にすることもでき、その場合はすべての読み取りがキャッシュミスになります。"
+      },
+      "note": "Next.js 16.3以降と、Redis互換のサーバーが必要です。設定は両方行ってください。cacheHandlersだけでは、ISRなどのキャッシュがインスタンスごとに分かれたままになります。",
+      "links": {
+        "npm": "npm"
+      }
+    },
+    "designTokens": {
+      "tagline": "プロジェクト自身のサイト (このサイト、EPUB Web、コミックビューアーのサイト) で共有している色とフォントスタックを、Tailwind CSS v4のテーマ変数として提供します。プラットフォームでは使っていません。",
+      "points": {
+        "roles": "background、primary、destructiveといったセマンティックな色のロールを定義します。面を塗るロールには、コントラスト比4.5:1以上の前景色が対になっています。",
+        "fonts": "日本語の文章に合わせたゴシック体と明朝体のフォントスタックです。読者の環境にすでに入っている書体だけを指定するので、Webフォントはダウンロードされません。",
+        "extends": "Tailwindのデザインシステムを置き換えるのではなく拡張します。スペーシング、サイズ、角丸、シャドウ、文字サイズ、ブレークポイントはTailwindのままです。",
+        "dtcg": "トークンの原本はDesign Tokens Format Module形式のファイルで、Tailwind以外のツールでも読めるようにパッケージに同梱しています。",
+        "noBuild": "パッケージにJavaScriptは含まれず、theme.cssは公開時に生成済みなので、利用する側にビルドの手順は増えません。"
+      },
+      "note": "Tailwind CSS v4が必要です。theme.cssが使う@themeは、Tailwind v3では解釈されません。",
+      "links": {
+        "npm": "npm"
+      }
+    },
+    "applications": {
+      "title": "アプリケーションとデモ",
+      "lead": "ここに挙げるものは、プロジェクトにインストールするものではありません。どれもブラウザで開け、アプリケーションはコンテナイメージから自分で動かすこともできます。",
+      "kinds": {
+        "application": "アプリケーション",
+        "demo": "デモ"
+      },
+      "items": {
+        "epubWeb": {
+          "name": "EPUB Web",
+          "body": "ページ画像、ZIPやCBZのアーカイブ、フォルダーから、固定レイアウトのEPUBまたはCBZのコミックアーカイブを作成します。既存のEPUBは、EPUBリーダーとの互換性を検査したうえで、画像をZIPまたはCBZのファイルとして取り出せます。publira/epubとコミックビューアーで作られており、イメージはghcr.io/publira/epub-webです。",
+          "links": {
+            "open": "EPUB Webを開く",
+            "source": "ソースコードと実行方法"
+          }
+        },
+        "comicViewerDemo": {
+          "name": "コミックビューアーのデモ",
+          "body": "パッケージに同梱のスタイルシートdefault.cssを使った@publira/comic-viewerです。",
+          "links": {
+            "open": "デモを開く"
+          }
+        },
+        "comicViewerTailwindDemo": {
+          "name": "Tailwind CSSを使ったコミックビューアーのデモ",
+          "body": "同じビューアーを、このスタイルシートを使わずにTailwind CSSのユーティリティだけでスタイルしたものです。",
+          "links": {
+            "open": "デモを開く"
+          }
+        }
       }
     }
   },

@@ -24,37 +24,90 @@ import {
   organizationId,
 } from "#lib/structured-data";
 
-// `languages` are the ones each repository's code is written in, as GitHub
-// counts them, less the build and platform glue.
-const repositories = [
+// The repositories, grouped by what a visitor does with each: deploys it,
+// installs it, or runs it. `languages` are the ones each repository's code is
+// written in, as GitHub counts them, less the build and platform glue;
+// `design-tokens` is listed by what it publishes, since its sources are token
+// files GitHub does not count. `install` is what a reader types to get it: a
+// package, a module, or an image.
+const repositoryGroups = [
   {
-    href: "https://github.com/publira/publira",
-    key: "publira",
-    languages: ["TypeScript", "Go", "Dart", "SQL"],
-    name: "publira/publira",
+    key: "platform",
+    repositories: [
+      {
+        href: "https://github.com/publira/publira",
+        key: "publira",
+        languages: ["TypeScript", "Go", "Dart", "SQL"],
+        name: "publira/publira",
+      },
+    ],
   },
   {
-    href: "https://github.com/publira/comic-viewer",
-    install: "@publira/comic-viewer",
-    key: "comicViewer",
-    languages: ["TypeScript"],
-    name: "publira/comic-viewer",
+    key: "libraries",
+    repositories: [
+      {
+        href: "https://github.com/publira/comic-viewer",
+        install: "@publira/comic-viewer",
+        key: "comicViewer",
+        languages: ["TypeScript"],
+        name: "publira/comic-viewer",
+      },
+      {
+        href: "https://github.com/publira/epub",
+        install: "github.com/publira/epub",
+        key: "epub",
+        languages: ["Go"],
+        name: "publira/epub",
+      },
+      {
+        href: "https://github.com/publira/messageformat-dart",
+        install: "messageformat",
+        key: "messageFormat",
+        languages: ["Dart"],
+        name: "publira/messageformat-dart",
+      },
+      {
+        href: "https://github.com/publira/intl",
+        install: "@publira/intl",
+        key: "intl",
+        languages: ["TypeScript"],
+        name: "publira/intl",
+      },
+      {
+        href: "https://github.com/publira/next-cache-handlers",
+        install: "@publira/next-cache-handlers",
+        key: "nextCacheHandlers",
+        languages: ["TypeScript"],
+        name: "publira/next-cache-handlers",
+      },
+      {
+        href: "https://github.com/publira/design-tokens",
+        install: "@publira/design-tokens",
+        key: "designTokens",
+        languages: ["CSS", "JSON"],
+        name: "publira/design-tokens",
+      },
+    ],
   },
   {
-    href: "https://github.com/publira/epub",
-    install: "github.com/publira/epub",
-    key: "epub",
-    languages: ["Go"],
-    name: "publira/epub",
-  },
-  {
-    href: "https://github.com/publira/messageformat-dart",
-    install: "messageformat",
-    key: "messageFormat",
-    languages: ["Dart"],
-    name: "publira/messageformat-dart",
+    key: "applications",
+    repositories: [
+      {
+        href: "https://github.com/publira/epub-web",
+        install: "ghcr.io/publira/epub-web",
+        key: "epubWeb",
+        languages: ["TypeScript", "Go"],
+        name: "publira/epub-web",
+      },
+    ],
   },
 ] as const;
+
+type Repository = (typeof repositoryGroups)[number]["repositories"][number];
+
+const repositories = repositoryGroups.flatMap(
+  (group): readonly Repository[] => group.repositories
+);
 
 const platformFeatures = [
   "multiTenant",
@@ -149,21 +202,32 @@ export const Home = async () => {
           title={t("projects.title")}
           tone="surface"
         >
-          <div className="grid gap-x-6 gap-y-10 md:grid-cols-2">
-            {repositories.map((repository) => (
-              <RepoCard
-                description={t(
-                  `projects.repositories.${repository.key}.description`
-                )}
-                href={repository.href}
-                install={
-                  "install" in repository ? repository.install : undefined
-                }
-                key={repository.key}
-                language={t(`projects.repositories.${repository.key}.language`)}
-                name={repository.name}
-                role={t(`projects.repositories.${repository.key}.role`)}
-              />
+          <div className="space-y-12">
+            {repositoryGroups.map((group) => (
+              <div key={group.key}>
+                <h3 className="font-display text-foreground break-phrase text-2xl">
+                  {t(`projects.groups.${group.key}`)}
+                </h3>
+                <div className="mt-6 grid gap-x-6 gap-y-10 md:grid-cols-2">
+                  {group.repositories.map((repository) => (
+                    <RepoCard
+                      description={t(
+                        `projects.repositories.${repository.key}.description`
+                      )}
+                      href={repository.href}
+                      install={
+                        "install" in repository ? repository.install : undefined
+                      }
+                      key={repository.key}
+                      language={t(
+                        `projects.repositories.${repository.key}.language`
+                      )}
+                      name={repository.name}
+                      role={t(`projects.repositories.${repository.key}.role`)}
+                    />
+                  ))}
+                </div>
+              </div>
             ))}
           </div>
           <Link

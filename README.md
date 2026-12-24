@@ -1,6 +1,11 @@
 # Publira Website
 
-The public site for [Publira](https://github.com/publira/publira), the open-source multi-tenant publishing platform. It introduces the platform and the libraries that grew out of it, [`publira/comic-viewer`](https://github.com/publira/comic-viewer), [`publira/epub`](https://github.com/publira/epub), and [`publira/messageformat-dart`](https://github.com/publira/messageformat-dart).
+The public site for [Publira](https://github.com/publira/publira), the open-source multi-tenant publishing platform. It introduces the platform, the libraries the project publishes, and the application built on them:
+
+- Libraries: [`publira/comic-viewer`](https://github.com/publira/comic-viewer), [`publira/epub`](https://github.com/publira/epub), [`publira/messageformat-dart`](https://github.com/publira/messageformat-dart), [`publira/intl`](https://github.com/publira/intl), [`publira/next-cache-handlers`](https://github.com/publira/next-cache-handlers), and [`publira/design-tokens`](https://github.com/publira/design-tokens).
+- Application: [`publira/epub-web`](https://github.com/publira/epub-web).
+
+The same list is the `repositoryGroups` of `app/[locale]/page.tsx`, the sections of `app/[locale]/libraries/page.tsx`, and the repositories of `components/site-footer.tsx`. A project added to one is added to all three, and to every catalog under `messages/`.
 
 Built with Next.js (App Router), React, and Tailwind CSS.
 

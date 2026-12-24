@@ -56,9 +56,14 @@
     }
   },
   "projects": {
-    "title": "一个平台，以及在开发中独立出来的库",
-    "lead": "Publira 本身是一个平台。开发过程中做出的部分组件已拆分为独立的库并公开发布，无需引入平台的其余部分即可使用。",
-    "libraries": "进一步了解这些库",
+    "title": "一个平台，以及由它衍生出的库和应用",
+    "lead": "Publira 本身是一个平台。开发过程中做出的部分组件已拆分为独立的库，再加上为项目自身的网站制作的几个库，全部公开发布，无需引入平台即可使用。EPUB Web 是用这些库构建的应用。",
+    "libraries": "进一步了解这些库和应用",
+    "groups": {
+      "platform": "为出版社部署",
+      "libraries": "安装到自己的项目中",
+      "applications": "自行运行，或在浏览器中打开"
+    },
     "repositories": {
       "publira": {
         "role": "平台",
@@ -78,7 +83,27 @@
       "messageFormat": {
         "role": "消息格式化",
         "language": "Dart",
-        "description": "用纯 Dart 实现的 Unicode MessageFormat 2.0，符合 LDML 48.2。移动客户端用它来格式化消息；它不依赖 Flutter，同样可以在服务器和命令行中运行。"
+        "description": "用纯 Dart 实现的 Unicode MessageFormat 2.0。移动客户端用它来格式化消息；它不依赖 Flutter，同样可以在服务器和命令行中运行。"
+      },
+      "intl": {
+        "role": "消息目录",
+        "language": "TypeScript",
+        "description": "面向 JavaScript、React 和 Next.js App Router 的类型化消息目录，使用 Unicode MessageFormat 2。平台的网页应用和邮件模板通过它读取文案，本站也在使用。"
+      },
+      "nextCacheHandlers": {
+        "role": "缓存",
+        "language": "TypeScript",
+        "description": "基于 Redis 的 Next.js 缓存处理器，让自托管部署的所有实例共享同一份服务器缓存。平台的三个网页应用都在使用。"
+      },
+      "designTokens": {
+        "role": "设计令牌",
+        "language": "CSS、JSON",
+        "description": "项目自身网站所用的颜色和字体栈，以 Tailwind CSS v4 主题变量的形式提供。本站、EPUB Web 和漫画阅读器的网站共用它们；平台并不使用。"
+      },
+      "epubWeb": {
+        "role": "转换工具",
+        "language": "TypeScript、Go",
+        "description": "一个网页应用，可以用页面图片生成固定版式的 EPUB 或 CBZ 归档，也可以从 EPUB 中提取图片。可以在 epub.publira.dev 打开，也可以自行运行它的容器镜像。"
       }
     }
   },
@@ -616,10 +641,10 @@
   "libraries": {
     "metadata": {
       "title": "库",
-      "description": "在 Publira 开发中诞生、无需平台即可使用的独立库：无头 React 漫画阅读器、处理 EPUB 3 的 Go 库，以及纯 Dart 实现的 Unicode MessageFormat 2.0。"
+      "description": "Publira 公开发布、无需平台即可使用的库：无头 React 漫画阅读器、处理 EPUB 3 的 Go 库、纯 Dart 实现的 Unicode MessageFormat 2.0、类型化消息目录、基于 Redis 的 Next.js 缓存处理器，以及设计令牌。EPUB Web 和阅读器的演示可以直接在浏览器中打开。"
     },
     "title": "可独立使用的软件库",
-    "lead": "均采用 Apache-2.0 许可证，都在 Publira 中实际使用，使用其中任何一个都无需引入整个平台。",
+    "lead": "均采用 Apache-2.0 许可证，使用其中任何一个都无需引入整个平台。除设计令牌外，都在 Publira 的生产环境中实际使用。",
     "documentation": "阅读文档",
     "install": "安装",
     "comicViewer": {
@@ -632,11 +657,12 @@
         "direction": "日式漫画默认从右向左阅读，欧美漫画可设为从左向右，内置滑动、点击和键盘翻页。",
         "resolvePage": "通过 resolvePage() 延迟加载页面元数据，适用于长篇文档和会过期的签名 URL。"
       },
-      "note": "尚未发布 1.0：在 0.x 系列中，补丁版本会尽量保持兼容，次版本则可能变更公开 API。升级前请阅读变更日志。",
+      "note": "自 1.0.0 起遵循语义化版本：公开 API 的破坏性变更只会出现在主版本中，并且都会在变更日志中标明。需要 React 19 或更高版本。",
       "links": {
         "npm": "npm",
-        "demo": "Demo with core.css",
-        "demoTailwind": "Demo with Tailwind only"
+        "changelog": "变更日志",
+        "demo": "使用 default.css 的演示",
+        "demoTailwind": "使用 Tailwind CSS 的演示"
       }
     },
     "epub": {
@@ -652,23 +678,97 @@
       "note": "生成的出版物可以通过仓库附带的脚本，用 W3C 官方的 EPUBCheck 进行检查，该工具会缓存在 .tools/ 下。",
       "links": {
         "pkgGoDev": "pkg.go.dev",
-        "demo": "Demo"
+        "epubWeb": "EPUB Web (用它构建的应用)"
       }
     },
     "messageFormat": {
-      "tagline": "符合 LDML 48.2 的 Unicode MessageFormat 2.0 纯 Dart 实现，用于格式化移动客户端的消息。",
+      "tagline": "Unicode MessageFormat 2.0 的纯 Dart 实现，用于格式化移动客户端的消息。",
       "points": {
         "pureDart": "纯 Dart 实现，不依赖 Flutter，在服务器、命令行和 Flutter 应用中都能运行。",
-        "conformance": "通过 MessageFormat 工作组一致性测试套件 (LDML48.2) 的全部 461 个用例，无一跳过，并在 CI 中随每次变更运行。",
+        "conformance": "注册 messageformat_datetime 的日期和时间函数后，可通过 MessageFormat 工作组一致性测试套件的全部用例，无一跳过。该套件取自 Unicode CLDR 发布的副本，在 CI 中随每次变更运行。",
         "functions": "支持规范中标记为 Stable 的全部函数 (:string, :number, :integer, :offset, :currency, :percent)，可按所有 CLDR 区域设置格式化数字。",
-        "dateTime": "处于 Draft 阶段的日期和时间函数放在 messageformat_datetime 中，不格式化日期的应用无需打包其 CLDR 数据。",
+        "dateTime": "处于 Draft 阶段的日期和时间函数放在 messageformat_datetime 中，不格式化日期的应用无需打包其 CLDR 数据。由于仍是 Draft 函数，其选项和输出可能在次版本中变化。",
         "parts": "formatToParts 返回 sealed 类层次结构的片段，可用于生成带样式的文本等输出。",
         "errors": "格式化出错时不会抛出异常，而是将错误报告给回调并使用后备值；除默认函数外，还可以注册自定义函数。"
       },
-      "note": "尚未发布 1.0。遵循 LDML 48.2 (UTS #35 Part 9, tr35-78) 和 Unicode CLDR 48.2 数据，升级到更新版本的规范时会作为单独的版本发布。",
+      "note": "尚未发布 1.0。每个版本遵循特定版本的 LDML 和 Unicode CLDR，具体版本见 README；升级到更新版本的规范时会作为单独的版本发布。",
       "links": {
         "pubDev": "pub.dev",
         "dateTime": "pub.dev 上的 messageformat_datetime"
+      }
+    },
+    "intl": {
+      "tagline": "面向 JavaScript、React 和 Next.js App Router 的类型化消息目录，使用 Unicode MessageFormat 2。平台的网页应用和邮件模板通过它读取文案，本站也在使用。",
+      "points": {
+        "typed": "消息目录是应用自己的嵌套对象；bindMessages 返回的访问器，其键由 TypeScript 对照目录检查。",
+        "validation": "validateCatalogs 在构建时检查每条消息是否符合 MessageFormat 2，并将各区域设置的键和变量与第一个区域设置比对。",
+        "appRouter": "向 createServerMessages 传入目录加载器和区域设置解析器，即可得到供 App Router 使用的 getMessages 访问器和 Message 服务器组件。",
+        "richMessages": "formatRichMessage 用应用自己的元素渲染消息中的标记：顺序和嵌套由译文决定，元素及其 props 由应用提供。",
+        "client": "面向客户端组件的 provider 和 hooks 位于专门的入口，也可以只传入目录的一部分。"
+      },
+      "note": "这是一个 ESM 包。React 和 Next.js 是可选的 peer dependency，只有用到它们的入口才需要；支持的版本见 README。",
+      "links": {
+        "npm": "npm"
+      }
+    },
+    "nextCacheHandlers": {
+      "tagline": "把 Next.js 的两种服务器缓存都放到 Redis 上的缓存处理器，让自托管部署的所有实例共享缓存。平台的三个网页应用都在使用。",
+      "points": {
+        "both": "同时覆盖两项设置：cacheHandlers 负责 \"use cache\" 和 \"use cache: remote\"，cacheHandler 负责 ISR、Route Handler、fetch 和 unstable_cache。",
+        "images": "对于使用内置优化器的应用，同一个处理器还会保存 next/image 的结果。",
+        "redisProtocol": "任何支持 Redis 协议的服务器都可以使用，包括 Valkey。",
+        "keySpaces": "共用同一个 Redis 的应用，可以通过 PNCH_CACHE_APP 设置各自的前缀来区分键。",
+        "environment": "只通过环境变量配置；PNCH_REDIS_URL 还可以关闭缓存，此时每次读取都是未命中。"
+      },
+      "note": "需要 Next.js 16.3 或更高版本，以及兼容 Redis 的服务器。两项设置都要配置：只配置 cacheHandlers 时，ISR 一类的缓存仍然只保存在各个实例本地。",
+      "links": {
+        "npm": "npm"
+      }
+    },
+    "designTokens": {
+      "tagline": "项目自身的网站 (本站、EPUB Web 和漫画阅读器的网站) 共用的颜色和字体栈，以 Tailwind CSS v4 主题变量的形式提供。平台并不使用。",
+      "points": {
+        "roles": "定义 background、primary、destructive 等语义化颜色角色；用于填充的角色都配有对比度不低于 4.5:1 的前景色。",
+        "fonts": "为日文排版准备的无衬线和衬线字体栈，只列出读者平台上已经安装的字体，因此不会下载网页字体。",
+        "extends": "它是对 Tailwind 设计系统的扩展而非替代：间距、尺寸、圆角、阴影、字号和断点仍然使用 Tailwind 自带的。",
+        "dtcg": "令牌的源文件采用 Design Tokens Format Module 格式，并随包一起发布，供 Tailwind 以外的工具读取。",
+        "noBuild": "包内不含 JavaScript，theme.css 在发布时已经生成，使用时不需要额外的构建步骤。"
+      },
+      "note": "需要 Tailwind CSS v4：theme.css 使用的 @theme，Tailwind v3 无法识别。",
+      "links": {
+        "npm": "npm"
+      }
+    },
+    "applications": {
+      "title": "应用与演示",
+      "lead": "这里列出的内容都不需要安装到项目中。每一个都可以在浏览器中打开，其中的应用还可以用容器镜像自行运行。",
+      "kinds": {
+        "application": "应用",
+        "demo": "演示"
+      },
+      "items": {
+        "epubWeb": {
+          "name": "EPUB Web",
+          "body": "用页面图片、ZIP 或 CBZ 归档，或者一个文件夹，生成固定版式的 EPUB 或 CBZ 漫画归档；对已有的 EPUB，先检查它与阅读器的兼容性，再把图片提取为 ZIP 或 CBZ 文件。它基于 publira/epub 和漫画阅读器构建，镜像为 ghcr.io/publira/epub-web。",
+          "links": {
+            "open": "打开 EPUB Web",
+            "source": "源代码与运行方法"
+          }
+        },
+        "comicViewerDemo": {
+          "name": "漫画阅读器演示",
+          "body": "使用包内自带样式表 default.css 的 @publira/comic-viewer。",
+          "links": {
+            "open": "打开演示"
+          }
+        },
+        "comicViewerTailwindDemo": {
+          "name": "使用 Tailwind CSS 的漫画阅读器演示",
+          "body": "同一个阅读器，不使用该样式表，仅用 Tailwind CSS 的工具类设置样式。",
+          "links": {
+            "open": "打开演示"
+          }
+        }
       }
     }
   },
