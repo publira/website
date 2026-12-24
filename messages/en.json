@@ -114,7 +114,7 @@
     "features": {
       "multiTenant": {
         "title": "Multi-tenant from the ground up",
-        "body": "Every publisher runs under its own brand and domain. Above them, the platform console — or publiractl, for an install that runs without it — manages the tenants, their readers, and the settings the whole install shares."
+        "body": "Every publisher runs under its own brand and domain. Above them, the platform console manages the tenants, their readers, and the settings the whole install shares. An install that runs without it manages the tenants and those settings with publiractl."
       },
       "console": {
         "title": "One console for the whole catalog",
@@ -126,11 +126,11 @@
       },
       "payments": {
         "title": "Paid episodes, through the providers you choose",
-        "body": "A tenant sells on the web through Stripe, PAY.JP, PayPay, or Paidy, as many of them as it sets up, with the reader choosing one at checkout, and through the App Store and Google Play in its app: an episode to keep or to rent, a volume, or the rest of a series at a bundle discount, at a campaign price it schedules ahead. A purchase is written only once the provider confirms it, staff refund all of it or part, and a full refund or a dispute closes the episode again. A period's purchases can be reconciled against the provider's and the stores' own records."
+        "body": "A tenant sells on the web through Stripe, PAY.JP, PayPay, or Paidy, as many of them as it sets up, with the reader choosing one at checkout: an episode to keep or to rent, a volume, or the rest of a series at a bundle discount, at a campaign price it schedules ahead. Its app can also sell an episode to keep through the App Store and Google Play. A purchase is written only once the provider confirms it, staff refund all or part of one paid on the web, and a full refund or a dispute closes the episode again. A period's purchases can be reconciled against the provider's and the stores' own records."
       },
       "plansAndCoins": {
         "title": "Subscription plans and coins",
-        "body": "A tenant also sells subscription plans, billed every period through Stripe, the App Store, or Google Play, that open the whole catalog, some of its labels, or some of its series, and close them again once a subscription is canceled or left unpaid; what subscribers pay is shared out to the authors on the royalty statements. Where the install allows it, readers can buy a pack of the tenant's own coins, under the name it gives them, on the site or in the app, and spend them on episodes without a payment page for each one, until they expire after the days the tenant sets."
+        "body": "A tenant also sells subscription plans, billed every period through Stripe, the App Store, or Google Play, that open the whole catalog, some of its labels, or some of its series, and close them again once a subscription is canceled or left unpaid; what subscribers pay through Stripe is shared out to the authors on the royalty statements. Where the install allows it, readers can buy a pack of the tenant's own coins, under the name it gives them, on the site or in the app, and spend them on episodes without a payment page for each one, until they expire after the days the tenant sets."
       },
       "promotionsAndTips": {
         "title": "Promotion codes and tips",
@@ -154,7 +154,7 @@
       },
       "taxAndReceipts": {
         "title": "Tax and receipts under the tenant's name",
-        "body": "A tenant sets the tax rate its prices include, which applies from the next purchase on, and the share withheld from each author's payout when a month of royalties closes. Each purchase and each tip is followed by a receipt by mail, issued under the name and the qualified invoice registration number the tenant enters."
+        "body": "A tenant sets the tax rate its prices include, which applies from the next purchase on, and the share withheld from each author's payout when a month of royalties closes. Each purchase and each tip on the site is followed by a receipt by mail, issued under the name and the qualified invoice registration number the tenant enters."
       },
       "reports": {
         "title": "Reports on what sells and who reads",
@@ -162,7 +162,7 @@
       },
       "ageRatings": {
         "title": "Age ratings under the tenant's own rule",
-        "body": "R15 and R18 titles are marked wherever they are listed, hidden until the reader confirms, gated on the birth date the account carries under the verification rule each tenant chooses, and ranked in charts of their own that only a reader who may see them can open."
+        "body": "R15 and R18 titles are marked wherever they are listed, left out of the top page, search results, and recommendations until the reader confirms their age, gated on the birth date the account carries under the verification rule each tenant chooses, and ranked in charts of their own that only a reader who may see them can open."
       },
       "comments": {
         "title": "Comments, and the queue behind them",
@@ -174,7 +174,7 @@
       },
       "notifications": {
         "title": "Notifications wherever the reader is",
-        "body": "Each reader chooses, for new episodes of what they follow, their own comments, and announcements, which reach their inbox, their mail, the browser as a Web Push notification, and their phone as a push notification that opens the episode in the app. Staff send an announcement to every reader, or only to those who follow a series, hold a plan, or signed up within some days, now or at a time they schedule, and see how many it reached and how many opened it."
+        "body": "Each reader chooses, for new episodes of what they follow, their own comments, and announcements, which reach their inbox, their mail, the browser as a Web Push notification, and their phone as a push notification that opens the episode in the app. A notice about their own comment reaches the inbox and the mail alone. Staff send an announcement to every reader, or only to those who follow a series, hold a plan, or signed up within some days, now or at a time they schedule, and see how many it reached and how many opened it."
       },
       "mail": {
         "title": "Mail that reads well",
@@ -186,7 +186,7 @@
       },
       "auditLog": {
         "title": "An audit log per tenant",
-        "body": "Who did what, when, and how it turned out — filtered by period, action, or actor, with dates read as calendar days in the tenant's own time zone, and downloaded as CSV for any period. The database roles the processes connect as can neither change nor delete an entry once it is written."
+        "body": "Who did what, when, and how it turned out — filtered by period, action, or actor, with dates read as calendar days in the tenant's own time zone, and downloaded as CSV, up to 366 days at a time. The database roles the processes connect as can neither change nor delete an entry once it is written."
       },
       "integrations": {
         "title": "API keys and webhooks for the tenant's own systems",
@@ -194,7 +194,7 @@
       },
       "databaseRoles": {
         "title": "Role-separated database access",
-        "body": "The reader-facing API, both consoles, and each background job connect to PostgreSQL as roles of their own, and row-level security keeps every tenant's rows apart."
+        "body": "The reader-facing API, both consoles, and the worker connect to PostgreSQL as roles of their own, and row-level security holds the roles of the reader-facing API and the tenant console to one tenant's rows at a time."
       },
       "storage": {
         "title": "Object storage and image delivery",
@@ -202,7 +202,7 @@
       },
       "cache": {
         "title": "A cache built for many instances",
-        "body": "\"use cache\", ISR, route handlers, fetch, and the next/image results are all shared through Redis, so a deployment can run more than one instance."
+        "body": "\"use cache\", ISR, route handlers, and fetch are all shared through Redis, so a deployment can run more than one instance."
       },
       "offline": {
         "title": "Built for a dropped connection",
@@ -581,8 +581,8 @@
         }
       }
     },
-    "processes": "One {#code}publira server{/code} process carries the public, admin, and platform namespaces and delivers the images for both the reader’s origin and the console’s. Started with {#code}--role{/code}, copies split them: one with {#code}--role storefront{/code} takes the tenants’ domains alone, holding only the reader-facing database login and reading the published catalog from a PostgreSQL hot standby when given one, while another with {#code}--role admin,platform{/code} serves the consoles. {#code}publira worker{/code}, from the same binary, delivers the mail and the push notifications and runs every scheduled job: promoting due episodes, applying the free-window boundaries, turning over each tenant’s calendar day, rebuilding the charts, closing royalty months, and purging what has outlived its retention. Running it is all the scheduling a deployment needs, copies of it can divide its queues with {#code}--queue{/code}, and on a single host the two can run as one process, {#code}publira server --with-worker{/code}. An optional {#code}email-renderer{/code} draws the HTML part of each mail, and {#code}publiractl{/code} migrates the database, creates its roles, sets an install up, and runs any of the worker’s jobs by hand.",
-    "tracing": "Every layer is instrumented with {#strong}OpenTelemetry{/strong}, so one browser request reads as a single trace: the Next.js root span, the Connect RPC it makes during SSR, the identically named span on the Go side, and the {#code}db.query{/code} children below it. Point it at whatever collector you already run, or leave tracing off — it is disabled by default. The two Go processes export OpenTelemetry metrics as well, which stay off until enabled in the same way."
+    "processes": "One {#code}publira server{/code} process carries the public, admin, and platform namespaces and delivers the images for both the reader’s origin and the console’s. Started with {#code}--role{/code}, copies split them: one with {#code}--role storefront{/code} takes the tenants’ domains alone, holding only the reader-facing database login and reading the published catalog from a PostgreSQL hot standby when given one, while another with {#code}--role admin,platform{/code} serves the consoles. {#code}publira worker{/code}, from the same binary, delivers the mail and the push notifications and runs every scheduled job: promoting due episodes, applying the free-window boundaries, turning over each tenant’s calendar day, rebuilding the charts, closing royalty months, and purging what has outlived its retention. Running it is all the scheduling a deployment needs, copies of it can divide its queues with {#code}--queue{/code}, and on a single host the two can run as one process, {#code}publira server --with-worker{/code}. An optional {#code}email-renderer{/code} draws the HTML part of each mail, and {#code}publiractl{/code} migrates the database, creates its roles, sets an install up, and runs the worker’s maintenance jobs by hand.",
+    "tracing": "The Next.js apps and both Go processes are instrumented with {#strong}OpenTelemetry{/strong}, so one browser request reads as a single trace: the Next.js root span, the Connect RPC it makes during SSR, the identically named span on the Go side, and the {#code}db.query{/code} children below it. Point it at whatever collector you already run, or leave tracing off — it is disabled by default. The two Go processes export OpenTelemetry metrics as well, which stay off until enabled in the same way."
   },
   "requirements": {
     "title": "What it needs to run",
@@ -612,7 +612,7 @@
       },
       "search": {
         "name": "OpenSearch or Elasticsearch",
-        "purpose": "A catalog search ranked by relevance, for an install that wants one; every node needs the analysis-kuromoji and analysis-icu plugins. Without it, the search runs on PostgreSQL."
+        "purpose": "A catalog search ranked by relevance, for an install that wants one; an engine from the official image works as it ships. Without it, the search runs on PostgreSQL."
       },
       "payments": {
         "name": "A payment provider",
@@ -778,7 +778,7 @@
     "topics": {
       "health": {
         "title": "Health checks",
-        "body": "Every process answers {#code}/livez{/code} and {#code}/readyz{/code} over plain HTTP, ready for an orchestrator's probes or an uptime monitor, and the Compose file checks every Publira process with it. The readiness check of the server and the worker names each database login or service it checked and why one failed; a web app, reachable on every domain it serves, answers with its status alone and writes the check that failed to its log."
+        "body": "Every process answers {#code}/livez{/code} and {#code}/readyz{/code} over plain HTTP, ready for an orchestrator's probes or an uptime monitor, and the Compose file checks every Publira process with it. The readiness check of the server and the worker names each database login it checked and why one failed; a web app, reachable on every domain it serves, answers with its status alone and writes the check that failed to its log."
       },
       "observability": {
         "title": "Logs, metrics, and alerts",
