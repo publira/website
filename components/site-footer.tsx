@@ -14,6 +14,16 @@ const repositories = [
     href: "https://github.com/publira/messageformat-dart",
     name: "publira/messageformat-dart",
   },
+  { href: "https://github.com/publira/intl", name: "publira/intl" },
+  {
+    href: "https://github.com/publira/next-cache-handlers",
+    name: "publira/next-cache-handlers",
+  },
+  {
+    href: "https://github.com/publira/design-tokens",
+    name: "publira/design-tokens",
+  },
+  { href: "https://github.com/publira/epub-web", name: "publira/epub-web" },
 ];
 
 // The header hides its navigation below `md`, so a phone reaches the pages here.

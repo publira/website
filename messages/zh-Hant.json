@@ -56,9 +56,14 @@
     }
   },
   "projects": {
-    "title": "一個平台，以及開發中獨立出來的函式庫",
-    "lead": "Publira 本身是一個平台。開發過程中做出的部分元件已拆分為獨立的函式庫並公開發布，不必引入平台的其餘部分就能使用。",
-    "libraries": "查看函式庫的詳細介紹",
+    "title": "一個平台，以及由它衍生出的函式庫和應用程式",
+    "lead": "Publira 本身是一個平台。開發過程中做出的部分元件已拆分為獨立的函式庫，再加上為專案自己的網站製作的幾個函式庫，全部公開發布，不必引入平台就能使用。EPUB Web 是用這些函式庫打造的應用程式。",
+    "libraries": "查看函式庫和應用程式的詳細介紹",
+    "groups": {
+      "platform": "為出版社部署",
+      "libraries": "安裝到自己的專案中",
+      "applications": "自行執行，或在瀏覽器中開啟"
+    },
     "repositories": {
       "publira": {
         "role": "平台",
@@ -78,7 +83,27 @@
       "messageFormat": {
         "role": "訊息格式化",
         "language": "Dart",
-        "description": "以純 Dart 實作的 Unicode MessageFormat 2.0，符合 LDML 48.2。行動用戶端用它格式化訊息；它不依賴 Flutter，在伺服器和命令列上同樣能執行。"
+        "description": "以純 Dart 實作的 Unicode MessageFormat 2.0。行動用戶端用它格式化訊息；它不依賴 Flutter，在伺服器和命令列上同樣能執行。"
+      },
+      "intl": {
+        "role": "訊息目錄",
+        "language": "TypeScript",
+        "description": "適用於 JavaScript、React 和 Next.js App Router 的型別化訊息目錄，採用 Unicode MessageFormat 2。平台的網頁應用程式和郵件範本透過它讀取文案，本站也在使用。"
+      },
+      "nextCacheHandlers": {
+        "role": "快取",
+        "language": "TypeScript",
+        "description": "以 Redis 為後端的 Next.js 快取處理常式，讓自行架設的部署中所有執行個體共用同一份伺服器快取。平台的三個網頁應用程式都在使用。"
+      },
+      "designTokens": {
+        "role": "設計權杖",
+        "language": "CSS、JSON",
+        "description": "專案自己的網站所用的顏色和字型堆疊，以 Tailwind CSS v4 主題變數的形式提供。本站、EPUB Web 和漫畫閱讀器的網站共用它們；平台並未使用。"
+      },
+      "epubWeb": {
+        "role": "轉換工具",
+        "language": "TypeScript、Go",
+        "description": "一個網頁應用程式，可以用頁面圖片產生固定版面的 EPUB 或 CBZ 封存檔，也可以從 EPUB 中擷取圖片。可以在 epub.publira.dev 開啟，也可以自行執行它的容器映像檔。"
       }
     }
   },
@@ -89,7 +114,7 @@
     "features": {
       "multiTenant": {
         "title": "從設計之初就支援多租戶",
-        "body": "每家出版社都以自己的品牌和網域經營。平台主控台 (未執行它的部署則使用 publiractl) 在此之上統一管理各租戶、租戶的讀者，以及整個部署共用的設定。"
+        "body": "每家出版社都以自己的品牌和網域經營。平台主控台在此之上統一管理各租戶、租戶的讀者，以及整個部署共用的設定。未執行平台主控台的部署，則用 publiractl 管理租戶和這些共用設定。"
       },
       "console": {
         "title": "用一個主控台管理所有作品",
@@ -101,11 +126,11 @@
       },
       "payments": {
         "title": "透過自選的金流服務販售付費章節",
-        "body": "租戶在網頁上透過 Stripe、PAY.JP、PayPay、Paidy 中已設定的服務販售，設定了多家時由讀者在結帳時選擇；在應用程式中透過 App Store 和 Google Play 販售：章節可以買斷也可以租閱，可以按卷打包販售，也可以把系列剩下的章節以打包優惠一次賣出，還能依預先排定的活動價格販售。只有金流服務確認付款後才會記錄購買；工作人員可以全額或部分退款，全額退款或發生爭議時，該章節會恢復為未購買狀態。還可以依時間範圍把購買紀錄與金流服務和應用程式商店的紀錄對帳。"
+        "body": "租戶在網頁上透過 Stripe、PAY.JP、PayPay、Paidy 中已設定的服務販售，設定了多家時由讀者在結帳時選擇：章節可以買斷也可以租閱，可以按卷打包販售，也可以把系列剩下的章節以打包優惠一次賣出，還能依預先排定的活動價格販售。在應用程式中還可以透過 App Store 和 Google Play 販售買斷的章節。只有金流服務確認付款後才會記錄購買；工作人員可以對網頁上的購買全額或部分退款，全額退款或發生爭議時，該章節會恢復為未購買狀態。還可以依時間範圍把購買紀錄與金流服務和應用程式商店的紀錄對帳。"
       },
       "plansAndCoins": {
         "title": "訂閱方案與代幣",
-        "body": "租戶還可以透過 Stripe、App Store 或 Google Play 販售按週期計費的訂閱方案，開放整個作品目錄、部分品牌或部分系列；訂閱被取消或因未付款而終止後，這些章節會重新鎖定。訂閱者支付的金額會在版稅明細中分配給作者。在平台允許的情況下，讀者可以在網頁上或應用程式中購買由租戶自行命名的代幣包，用代幣支付章節，不必每次都進入付款頁面；代幣在租戶設定的天數後失效。"
+        "body": "租戶還可以透過 Stripe、App Store 或 Google Play 販售按週期計費的訂閱方案，開放整個作品目錄、部分品牌或部分系列；訂閱被取消或因未付款而終止後，這些章節會重新鎖定。訂閱者透過 Stripe 支付的金額會在版稅明細中分配給作者。在平台允許的情況下，讀者可以在網頁上或應用程式中購買由租戶自行命名的代幣包，用代幣支付章節，不必每次都進入付款頁面；代幣在租戶設定的天數後失效。"
       },
       "promotionsAndTips": {
         "title": "促銷代碼與打賞",
@@ -129,7 +154,7 @@
       },
       "taxAndReceipts": {
         "title": "稅金設定與以租戶名義開立的收據",
-        "body": "租戶可以設定價格所含的稅率，以及每月結算版稅時從作者版稅中扣繳的比例。新的稅率從下一筆購買起適用。每次購買和打賞後，讀者都會收到以租戶填寫的名稱和合格發票登記號碼開立的郵件收據。"
+        "body": "租戶可以設定價格所含的稅率，以及每月結算版稅時從作者版稅中扣繳的比例。新的稅率從下一筆購買起適用。每次在網頁上購買和打賞後，讀者都會收到以租戶填寫的名稱和合格發票登記號碼開立的郵件收據。"
       },
       "reports": {
         "title": "銷售與讀者報表",
@@ -137,7 +162,7 @@
       },
       "ageRatings": {
         "title": "依租戶自己的規則執行年齡分級",
-        "body": "R15 和 R18 作品在所有列表中都會標示，在讀者確認之前保持隱藏，並依帳號中儲存的出生日期、按各租戶選擇的驗證規則限制存取。這些作品另有獨立的排行榜，只有有權觀看的讀者才能開啟。"
+        "body": "R15 和 R18 作品在所有列表中都會標示，在讀者確認年齡之前不會出現在首頁、搜尋結果和推薦中，並依帳號中儲存的出生日期、按各租戶選擇的驗證規則限制存取。這些作品另有獨立的排行榜，只有有權觀看的讀者才能開啟。"
       },
       "comments": {
         "title": "留言及其審核佇列",
@@ -149,7 +174,7 @@
       },
       "notifications": {
         "title": "透過多種管道通知讀者",
-        "body": "讀者可以針對所追蹤內容的新章節、自己的留言和公告，分別選擇透過站內通知、郵件、瀏覽器的 Web Push 通知，還是點選後直接在應用程式中開啟該章節的手機推播通知來接收。工作人員可以把公告發送給所有讀者，也可以只發送給追蹤某個系列、持有某個訂閱方案或在一定天數內註冊的讀者，並選擇立即發送或預約時間，還能看到送達了多少人、多少人已讀。"
+        "body": "讀者可以針對所追蹤內容的新章節、自己的留言和公告，分別選擇透過站內通知、郵件、瀏覽器的 Web Push 通知，還是點選後直接在應用程式中開啟該章節的手機推播通知來接收。關於自己留言的通知只會送達站內通知和郵件。工作人員可以把公告發送給所有讀者，也可以只發送給追蹤某個系列、持有某個訂閱方案或在一定天數內註冊的讀者，並選擇立即發送或預約時間，還能看到送達了多少人、多少人已讀。"
       },
       "mail": {
         "title": "清楚易讀的郵件",
@@ -161,7 +186,7 @@
       },
       "auditLog": {
         "title": "各租戶獨立的稽核記錄",
-        "body": "記錄誰在何時做了什麼、結果如何，可依時間範圍、操作或操作者篩選，日期以租戶所在時區的日曆日計算，任何時間範圍都可以下載為 CSV。紀錄一經寫入，各程序連線所用的資料庫角色都無法修改或刪除。"
+        "body": "記錄誰在何時做了什麼、結果如何，可依時間範圍、操作或操作者篩選，日期以租戶所在時區的日曆日計算，每次最多可以把 366 天的紀錄下載為 CSV。紀錄一經寫入，各程序連線所用的資料庫角色都無法修改或刪除。"
       },
       "integrations": {
         "title": "連接自有系統的 API 金鑰與 Webhook",
@@ -169,7 +194,7 @@
       },
       "databaseRoles": {
         "title": "依角色分離的資料庫存取",
-        "body": "面向讀者的 API、兩個主控台和每個背景作業都以各自的角色連線到 PostgreSQL，並由資料列層級安全性隔離各租戶的資料。"
+        "body": "面向讀者的 API、兩個主控台和 worker 都以各自的角色連線到 PostgreSQL；面向讀者的 API 和租戶主控台所用的角色受資料列層級安全性限制，只能存取對應租戶的資料列。"
       },
       "storage": {
         "title": "物件儲存與圖片傳遞",
@@ -177,7 +202,7 @@
       },
       "cache": {
         "title": "支援多執行個體的快取",
-        "body": "\"use cache\"、ISR、Route Handler、fetch 和 next/image 的結果都透過 Redis 共享，因此同一個部署可以擴展為多個執行個體。"
+        "body": "\"use cache\"、ISR、Route Handler 和 fetch 的結果都透過 Redis 共享，因此同一個部署可以擴展為多個執行個體。"
       },
       "offline": {
         "title": "從容應對網路中斷",
@@ -556,8 +581,8 @@
         }
       }
     },
-    "processes": "一個 {#code}publira server{/code} 處理程序承載公開、管理和平台三個命名空間，並為讀者端和主控台兩個來源傳送圖片。以 {#code}--role{/code} 啟動可以拆分角色：{#code}--role storefront{/code} 的處理程序只承接租戶的網域，只持有面向讀者的資料庫登入憑證，還可以從 PostgreSQL 熱備援讀取已發布的作品目錄；{#code}--role admin,platform{/code} 的處理程序則負責兩個主控台。同一個執行檔提供的 {#code}publira worker{/code} 負責寄送郵件和推播通知，並執行所有排程作業：發布到期的章節、處理免費期間的開始和結束、為每個租戶切換日曆日、重建排行榜、結算版稅月份，以及清除超過保留期限的資料。部署所需的排程只靠它就夠了；多個 worker 可以用 {#code}--queue{/code} 分擔佇列，在單台主機上也可以用 {#code}publira server --with-worker{/code} 將兩者合併為一個處理程序執行。選用的 {#code}email-renderer{/code} 負責產生每封郵件的 HTML 部分，{#code}publiractl{/code} 負責資料庫遷移、建立資料庫角色和部署的初始設定，也可以手動執行 worker 的任何作業。",
-    "tracing": "每一層都整合了 {#strong}OpenTelemetry{/strong}，一次瀏覽器請求就是一條完整的追蹤：Next.js 的根 span、SSR 期間發出的 Connect RPC、Go 端同名的 span，以及其下的 {#code}db.query{/code} 子 span。可以接到你現有的任何 collector，也可以不啟用追蹤 (預設為關閉)。兩個 Go 處理程序還會匯出 OpenTelemetry 指標，同樣需要啟用後才會匯出。"
+    "processes": "一個 {#code}publira server{/code} 處理程序承載公開、管理和平台三個命名空間，並為讀者端和主控台兩個來源傳送圖片。以 {#code}--role{/code} 啟動可以拆分角色：{#code}--role storefront{/code} 的處理程序只承接租戶的網域，只持有面向讀者的資料庫登入憑證，還可以從 PostgreSQL 熱備援讀取已發布的作品目錄；{#code}--role admin,platform{/code} 的處理程序則負責兩個主控台。同一個執行檔提供的 {#code}publira worker{/code} 負責寄送郵件和推播通知，並執行所有排程作業：發布到期的章節、處理免費期間的開始和結束、為每個租戶切換日曆日、重建排行榜、結算版稅月份，以及清除超過保留期限的資料。部署所需的排程只靠它就夠了；多個 worker 可以用 {#code}--queue{/code} 分擔佇列，在單台主機上也可以用 {#code}publira server --with-worker{/code} 將兩者合併為一個處理程序執行。選用的 {#code}email-renderer{/code} 負責產生每封郵件的 HTML 部分，{#code}publiractl{/code} 負責資料庫遷移、建立資料庫角色和部署的初始設定，也可以手動執行 worker 的維護作業。",
+    "tracing": "Next.js 應用程式和兩個 Go 處理程序都整合了 {#strong}OpenTelemetry{/strong}，一次瀏覽器請求就是一條完整的追蹤：Next.js 的根 span、SSR 期間發出的 Connect RPC、Go 端同名的 span，以及其下的 {#code}db.query{/code} 子 span。可以接到你現有的任何 collector，也可以不啟用追蹤 (預設為關閉)。兩個 Go 處理程序還會匯出 OpenTelemetry 指標，同樣需要啟用後才會匯出。"
   },
   "requirements": {
     "title": "執行環境需求",
@@ -587,7 +612,7 @@
       },
       "search": {
         "name": "OpenSearch 或 Elasticsearch",
-        "purpose": "供需要依相關度排序作品搜尋結果的部署使用，每個節點都需要安裝 analysis-kuromoji 和 analysis-icu 外掛程式。不使用時，搜尋由 PostgreSQL 處理。"
+        "purpose": "供需要依相關度排序作品搜尋結果的部署使用，官方映像檔中的引擎可以直接使用。不使用時，搜尋由 PostgreSQL 處理。"
       },
       "payments": {
         "name": "金流服務",
@@ -616,10 +641,10 @@
   "libraries": {
     "metadata": {
       "title": "函式庫",
-      "description": "在 Publira 開發中誕生、不需要平台即可使用的獨立函式庫：headless 的 React 漫畫閱讀器、處理 EPUB 3 的 Go 函式庫，以及以純 Dart 實作的 Unicode MessageFormat 2.0。"
+      "description": "Publira 公開發布、不需要平台即可使用的函式庫：headless 的 React 漫畫閱讀器、處理 EPUB 3 的 Go 函式庫、以純 Dart 實作的 Unicode MessageFormat 2.0、型別化訊息目錄、以 Redis 為後端的 Next.js 快取處理常式，以及設計權杖。EPUB Web 和閱讀器的示範可以直接在瀏覽器中開啟。"
     },
     "title": "可獨立使用的函式庫",
-    "lead": "全部採用 Apache-2.0 授權，都在 Publira 中實際使用，使用其中任何一個都不必引入整個平台。",
+    "lead": "全部採用 Apache-2.0 授權，使用其中任何一個都不必引入整個平台。除了設計權杖，都在 Publira 的正式環境中實際使用。",
     "documentation": "閱讀文件",
     "install": "安裝",
     "comicViewer": {
@@ -632,11 +657,12 @@
         "direction": "日式漫畫預設由右向左閱讀，歐美漫畫可設為由左向右，內建滑動、點擊和鍵盤翻頁。",
         "resolvePage": "透過 resolvePage() 延遲載入頁面中繼資料，適用於長文件和會過期的簽章 URL。"
       },
-      "note": "尚未發布 1.0：在 0.x 系列中，修補版本會盡量保持相容，次要版本則可能變更公開 API。升級前請閱讀變更記錄。",
+      "note": "自 1.0.0 起遵循語意化版本：公開 API 的破壞性變更只會出現在主要版本中，而且都會在變更記錄中標明。需要 React 19 以上的版本。",
       "links": {
         "npm": "npm",
-        "demo": "Demo with core.css",
-        "demoTailwind": "Demo with Tailwind only"
+        "changelog": "變更記錄",
+        "demo": "使用 default.css 的示範",
+        "demoTailwind": "使用 Tailwind CSS 的示範"
       }
     },
     "epub": {
@@ -652,23 +678,97 @@
       "note": "產生的出版品可以透過儲存庫附帶的指令碼，以 W3C 官方的 EPUBCheck 檢查，該工具會快取在 .tools/ 下。",
       "links": {
         "pkgGoDev": "pkg.go.dev",
-        "demo": "Demo"
+        "epubWeb": "EPUB Web (用它打造的應用程式)"
       }
     },
     "messageFormat": {
-      "tagline": "符合 LDML 48.2 的 Unicode MessageFormat 2.0 純 Dart 實作，用於格式化行動用戶端的訊息。",
+      "tagline": "Unicode MessageFormat 2.0 的純 Dart 實作，用於格式化行動用戶端的訊息。",
       "points": {
         "pureDart": "純 Dart 實作，不依賴 Flutter，在伺服器、命令列和 Flutter 應用程式中都能執行。",
-        "conformance": "通過 MessageFormat 工作小組一致性測試套件 (LDML48.2) 的全部 461 個案例，沒有略過任何一個，並在 CI 中隨每次變更執行。",
+        "conformance": "註冊 messageformat_datetime 的日期和時間函式後，可通過 MessageFormat 工作小組一致性測試套件的全部案例，沒有略過任何一個。該套件取自 Unicode CLDR 發布的版本，在 CI 中隨每次變更執行。",
         "functions": "支援規範中標為 Stable 的所有函式 (:string, :number, :integer, :offset, :currency, :percent)，可依所有 CLDR 地區設定格式化數字。",
-        "dateTime": "處於 Draft 階段的日期和時間函式放在 messageformat_datetime 中，不格式化日期的應用程式不必打包其 CLDR 資料。",
+        "dateTime": "處於 Draft 階段的日期和時間函式放在 messageformat_datetime 中，不格式化日期的應用程式不必打包其 CLDR 資料。由於仍是 Draft 函式，其選項和輸出可能在次要版本中變動。",
         "parts": "formatToParts 傳回 sealed 類別階層的片段，可用於產生帶樣式的文字等輸出。",
         "errors": "格式化出錯時不會擲出例外，而是將錯誤回報給回呼並使用備用值；除了預設函式，也可以註冊自訂函式。"
       },
-      "note": "尚未發布 1.0。遵循 LDML 48.2 (UTS #35 Part 9, tr35-78) 與 Unicode CLDR 48.2 資料，升級到更新版本的規範時會作為單獨的版本發布。",
+      "note": "尚未發布 1.0。每個版本遵循特定版本的 LDML 與 Unicode CLDR，實際版本請見 README；升級到更新版本的規範時會作為單獨的版本發布。",
       "links": {
         "pubDev": "pub.dev",
         "dateTime": "pub.dev 上的 messageformat_datetime"
+      }
+    },
+    "intl": {
+      "tagline": "適用於 JavaScript、React 和 Next.js App Router 的型別化訊息目錄，採用 Unicode MessageFormat 2。平台的網頁應用程式和郵件範本透過它讀取文案，本站也在使用。",
+      "points": {
+        "typed": "訊息目錄是應用程式自己的巢狀物件；bindMessages 傳回的存取器，其鍵由 TypeScript 對照目錄檢查。",
+        "validation": "validateCatalogs 在建置時檢查每則訊息是否符合 MessageFormat 2，並將各地區設定的鍵和變數與第一個地區設定比對。",
+        "appRouter": "將目錄載入器和地區設定解析器傳入 createServerMessages，即可取得供 App Router 使用的 getMessages 存取器和 Message 伺服器元件。",
+        "richMessages": "formatRichMessage 以應用程式自己的元素呈現訊息中的標記：順序和巢狀結構由譯文決定，元素及其 props 由應用程式提供。",
+        "client": "用戶端元件所用的 provider 和 hooks 位於專屬的進入點，也可以只傳入目錄的一部分。"
+      },
+      "note": "這是一個 ESM 套件。React 和 Next.js 是選用的 peer dependency，只有用到它們的進入點才需要；支援的版本請見 README。",
+      "links": {
+        "npm": "npm"
+      }
+    },
+    "nextCacheHandlers": {
+      "tagline": "把 Next.js 的兩種伺服器快取都放到 Redis 上的快取處理常式，讓自行架設的部署中所有執行個體共用快取。平台的三個網頁應用程式都在使用。",
+      "points": {
+        "both": "同時涵蓋兩項設定：cacheHandlers 負責 \"use cache\" 和 \"use cache: remote\"，cacheHandler 負責 ISR、Route Handler、fetch 和 unstable_cache。",
+        "images": "對於使用內建最佳化工具的應用程式，同一個處理常式也會保存 next/image 的結果。",
+        "redisProtocol": "任何支援 Redis 通訊協定的伺服器都可以使用，包括 Valkey。",
+        "keySpaces": "共用同一個 Redis 的應用程式，可以透過 PNCH_CACHE_APP 設定各自的前置詞來區分鍵。",
+        "environment": "只透過環境變數設定；PNCH_REDIS_URL 還可以關閉快取，此時每次讀取都是未命中。"
+      },
+      "note": "需要 Next.js 16.3 以上的版本，以及相容於 Redis 的伺服器。兩項設定都要指定：只指定 cacheHandlers 時，ISR 這類快取仍然只保存在各個執行個體本機。",
+      "links": {
+        "npm": "npm"
+      }
+    },
+    "designTokens": {
+      "tagline": "專案自己的網站 (本站、EPUB Web 和漫畫閱讀器的網站) 共用的顏色和字型堆疊，以 Tailwind CSS v4 主題變數的形式提供。平台並未使用。",
+      "points": {
+        "roles": "定義 background、primary、destructive 等語意化的顏色角色；用於填色的角色都搭配對比度不低於 4.5:1 的前景色。",
+        "fonts": "為日文排版準備的無襯線和襯線字型堆疊，只列出讀者平台上已安裝的字型，因此不會下載網頁字型。",
+        "extends": "它是對 Tailwind 設計系統的擴充而非取代：間距、尺寸、圓角、陰影、字級和中斷點仍然使用 Tailwind 內建的。",
+        "dtcg": "權杖的原始檔採用 Design Tokens Format Module 格式，並隨套件一起發布，供 Tailwind 以外的工具讀取。",
+        "noBuild": "套件內不含 JavaScript，theme.css 在發布時就已產生，使用時不需要額外的建置步驟。"
+      },
+      "note": "需要 Tailwind CSS v4：theme.css 使用的 @theme，Tailwind v3 無法辨識。",
+      "links": {
+        "npm": "npm"
+      }
+    },
+    "applications": {
+      "title": "應用程式與示範",
+      "lead": "這裡列出的項目都不需要安裝到專案中。每一個都可以在瀏覽器中開啟，其中的應用程式還可以用容器映像檔自行執行。",
+      "kinds": {
+        "application": "應用程式",
+        "demo": "示範"
+      },
+      "items": {
+        "epubWeb": {
+          "name": "EPUB Web",
+          "body": "用頁面圖片、ZIP 或 CBZ 封存檔，或是一個資料夾，產生固定版面的 EPUB 或 CBZ 漫畫封存檔；對於現有的 EPUB，會先檢查它與閱讀器的相容性，再把圖片擷取為 ZIP 或 CBZ 檔案。它以 publira/epub 和漫畫閱讀器打造，映像檔為 ghcr.io/publira/epub-web。",
+          "links": {
+            "open": "開啟 EPUB Web",
+            "source": "原始碼與執行方式"
+          }
+        },
+        "comicViewerDemo": {
+          "name": "漫畫閱讀器示範",
+          "body": "使用套件內附樣式表 default.css 的 @publira/comic-viewer。",
+          "links": {
+            "open": "開啟示範"
+          }
+        },
+        "comicViewerTailwindDemo": {
+          "name": "使用 Tailwind CSS 的漫畫閱讀器示範",
+          "body": "同一個閱讀器，不使用該樣式表，只用 Tailwind CSS 的工具類別設定樣式。",
+          "links": {
+            "open": "開啟示範"
+          }
+        }
       }
     }
   },
@@ -678,7 +778,7 @@
     "topics": {
       "health": {
         "title": "健康檢查",
-        "body": "每個程序都透過一般 HTTP 回應 {#code}/livez{/code} 和 {#code}/readyz{/code}，可直接用於協調器的探針或可用性監控，Compose 檔案也用它檢查每個 Publira 程序。伺服器和 worker 的就緒檢查會列出檢查過的每個資料庫登入或服務以及失敗的原因；網頁應用程式在其服務的每個網域上都能存取，因此只回應狀態，哪項檢查失敗則寫入日誌。"
+        "body": "每個程序都透過一般 HTTP 回應 {#code}/livez{/code} 和 {#code}/readyz{/code}，可直接用於協調器的探針或可用性監控，Compose 檔案也用它檢查每個 Publira 程序。伺服器和 worker 的就緒檢查會列出檢查過的每個資料庫登入以及失敗的原因；網頁應用程式在其服務的每個網域上都能存取，因此只回應狀態，哪項檢查失敗則寫入日誌。"
       },
       "observability": {
         "title": "日誌、指標與告警",

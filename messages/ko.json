@@ -56,9 +56,14 @@
     }
   },
   "projects": {
-    "title": "플랫폼, 그리고 개발 과정에서 탄생한 라이브러리",
-    "lead": "Publira의 중심은 플랫폼입니다. 개발하면서 필요했던 구성 요소 가운데 일부는 독립된 라이브러리로 분리해, 플랫폼 없이도 누구나 쓸 수 있도록 공개하고 있습니다.",
-    "libraries": "라이브러리 자세히 보기",
+    "title": "플랫폼, 그리고 거기서 나온 라이브러리와 애플리케이션",
+    "lead": "Publira의 중심은 플랫폼입니다. 개발하면서 필요했던 구성 요소 가운데 일부는 독립된 라이브러리로 분리했고, 프로젝트의 자체 사이트를 위해 만든 것도 더해, 플랫폼 없이도 누구나 쓸 수 있도록 공개하고 있습니다. EPUB Web은 이 라이브러리들로 만든 애플리케이션입니다.",
+    "libraries": "라이브러리와 애플리케이션 자세히 보기",
+    "groups": {
+      "platform": "출판사를 위해 배포하기",
+      "libraries": "내 프로젝트에 설치하기",
+      "applications": "직접 실행하거나 브라우저에서 열기"
+    },
     "repositories": {
       "publira": {
         "role": "플랫폼",
@@ -78,7 +83,27 @@
       "messageFormat": {
         "role": "메시지",
         "language": "Dart",
-        "description": "Unicode MessageFormat 2.0을 순수 Dart로 구현한 라이브러리로, LDML 48.2를 준수합니다. 모바일 클라이언트가 메시지를 포맷하는 데 쓰며, Flutter 없이도 서버나 명령줄에서 똑같이 동작합니다."
+        "description": "Unicode MessageFormat 2.0을 순수 Dart로 구현한 라이브러리입니다. 모바일 클라이언트가 메시지를 포맷하는 데 쓰며, Flutter 없이도 서버나 명령줄에서 똑같이 동작합니다."
+      },
+      "intl": {
+        "role": "메시지 카탈로그",
+        "language": "TypeScript",
+        "description": "JavaScript, React, Next.js App Router를 위한, Unicode MessageFormat 2 기반의 타입이 있는 메시지 카탈로그입니다. 플랫폼의 웹 앱과 메일 템플릿이 이 라이브러리로 문구를 읽어 오며, 이 사이트도 사용합니다."
+      },
+      "nextCacheHandlers": {
+        "role": "캐시",
+        "language": "TypeScript",
+        "description": "Redis를 사용하는 Next.js 캐시 핸들러입니다. 직접 호스팅하는 배포의 모든 인스턴스가 서버 캐시 하나를 공유할 수 있습니다. 플랫폼의 웹 앱 3개가 사용합니다."
+      },
+      "designTokens": {
+        "role": "디자인 토큰",
+        "language": "CSS, JSON",
+        "description": "프로젝트의 자체 사이트에서 쓰는 색상과 글꼴 스택을 Tailwind CSS v4 테마 변수로 제공합니다. 이 사이트, EPUB Web, 만화 뷰어의 사이트가 함께 쓰며, 플랫폼에서는 사용하지 않습니다."
+      },
+      "epubWeb": {
+        "role": "변환 도구",
+        "language": "TypeScript, Go",
+        "description": "페이지 이미지로 고정 레이아웃 EPUB이나 CBZ 아카이브를 만들고, EPUB에서 이미지를 추출하는 웹 애플리케이션입니다. epub.publira.dev에서 열거나 컨테이너 이미지를 직접 실행할 수 있습니다."
       }
     }
   },
@@ -89,7 +114,7 @@
     "features": {
       "multiTenant": {
         "title": "처음부터 멀티테넌트를 고려한 설계",
-        "body": "출판사마다 자체 브랜드와 도메인으로 사이트를 운영할 수 있습니다. 그 상위에 있는 플랫폼 콘솔에서는 테넌트와 그 독자, 설치 환경 전체에 공통으로 적용되는 설정을 관리합니다. 플랫폼 콘솔을 두지 않는 설치 환경에서는 publiractl로 관리합니다."
+        "body": "출판사마다 자체 브랜드와 도메인으로 사이트를 운영할 수 있습니다. 그 상위에 있는 플랫폼 콘솔에서는 테넌트와 그 독자, 설치 환경 전체에 공통으로 적용되는 설정을 관리합니다. 플랫폼 콘솔을 두지 않는 설치 환경에서는 테넌트와 공통 설정을 publiractl로 관리합니다."
       },
       "console": {
         "title": "카탈로그 관리를 하나의 콘솔에서",
@@ -101,11 +126,11 @@
       },
       "payments": {
         "title": "원하는 결제 서비스로 유료 에피소드 판매",
-        "body": "테넌트는 웹에서는 Stripe, PAY.JP, PayPay, Paidy 중 설정한 서비스로 판매하며, 여러 곳을 설정하면 독자가 결제할 때 고릅니다. 앱에서는 App Store와 Google Play로 판매합니다. 에피소드는 구매로도 대여로도 팔 수 있고, 권 단위로 묶거나 작품의 남은 에피소드를 묶음 할인으로 한 번에 팔 수도 있으며, 미리 예약한 캠페인 가격으로도 판매합니다. 구매는 결제 서비스가 결제를 확인한 시점에 기록되고, 스태프는 전액이든 일부든 환불할 수 있으며, 전액 환불되거나 결제 분쟁이 접수되면 독자는 그 에피소드를 더 이상 읽을 수 없습니다. 기간을 정해 구매 기록을 결제 서비스와 스토어의 기록과 대사할 수도 있습니다."
+        "body": "테넌트는 웹에서는 Stripe, PAY.JP, PayPay, Paidy 중 설정한 서비스로 판매하며, 여러 곳을 설정하면 독자가 결제할 때 고릅니다. 에피소드는 구매로도 대여로도 팔 수 있고, 권 단위로 묶거나 작품의 남은 에피소드를 묶음 할인으로 한 번에 팔 수도 있으며, 미리 예약한 캠페인 가격으로도 판매합니다. 앱에서는 소장용 에피소드를 App Store와 Google Play로도 판매할 수 있습니다. 구매는 결제 서비스가 결제를 확인한 시점에 기록되고, 스태프는 웹에서의 구매를 전액이든 일부든 환불할 수 있으며, 전액 환불되거나 결제 분쟁이 접수되면 독자는 그 에피소드를 더 이상 읽을 수 없습니다. 기간을 정해 구매 기록을 결제 서비스와 스토어의 기록과 대사할 수도 있습니다."
       },
       "plansAndCoins": {
         "title": "구독 플랜과 코인",
-        "body": "테넌트는 Stripe, App Store, Google Play로 기간마다 청구되는 구독 플랜도 판매할 수 있습니다. 플랜은 카탈로그 전체나 일부 레이블, 일부 시리즈를 열어 주고, 구독이 해지되거나 미납 상태로 끝나면 다시 닫습니다. 구독자가 낸 금액은 인세 명세서에서 작가에게 배분됩니다. 플랫폼이 허용하면 독자는 테넌트가 이름을 붙인 자체 코인을 웹이나 앱에서 팩 단위로 구매해, 에피소드마다 결제 화면을 거치지 않고 코인으로 결제할 수 있습니다. 코인은 테넌트가 정한 일수가 지나면 소멸합니다."
+        "body": "테넌트는 Stripe, App Store, Google Play로 기간마다 청구되는 구독 플랜도 판매할 수 있습니다. 플랜은 카탈로그 전체나 일부 레이블, 일부 시리즈를 열어 주고, 구독이 해지되거나 미납 상태로 끝나면 다시 닫습니다. 구독자가 Stripe로 낸 금액은 인세 명세서에서 작가에게 배분됩니다. 플랫폼이 허용하면 독자는 테넌트가 이름을 붙인 자체 코인을 웹이나 앱에서 팩 단위로 구매해, 에피소드마다 결제 화면을 거치지 않고 코인으로 결제할 수 있습니다. 코인은 테넌트가 정한 일수가 지나면 소멸합니다."
       },
       "promotionsAndTips": {
         "title": "프로모션 코드와 팁",
@@ -129,7 +154,7 @@
       },
       "taxAndReceipts": {
         "title": "세금 설정과 테넌트 명의의 영수증",
-        "body": "테넌트는 가격에 포함된 세율과, 한 달 치 인세를 마감할 때 작가의 인세에서 원천징수할 비율을 설정합니다. 세율을 바꾸면 다음 구매부터 적용됩니다. 구매와 팁마다 테넌트가 입력한 명의와 적격 청구서 등록번호로 발행한 영수증이 메일로 전송됩니다."
+        "body": "테넌트는 가격에 포함된 세율과, 한 달 치 인세를 마감할 때 작가의 인세에서 원천징수할 비율을 설정합니다. 세율을 바꾸면 다음 구매부터 적용됩니다. 웹에서의 구매와 팁마다 테넌트가 입력한 명의와 적격 청구서 등록번호로 발행한 영수증이 메일로 전송됩니다."
       },
       "reports": {
         "title": "매출과 독자 리포트",
@@ -137,7 +162,7 @@
       },
       "ageRatings": {
         "title": "테넌트 규칙에 따른 연령 등급",
-        "body": "R15와 R18 작품은 어느 목록에서든 표시가 붙고, 독자가 확인하기 전까지 가려집니다. 열람은 테넌트가 고른 확인 방식에 따라 계정의 생년월일로 제한됩니다. 랭킹도 등급별로 따로 집계되며, 열람할 수 있는 독자만 볼 수 있습니다."
+        "body": "R15와 R18 작품은 어느 목록에서든 표시가 붙고, 독자가 연령을 확인하기 전까지 첫 화면, 검색 결과, 추천에 나타나지 않습니다. 열람은 테넌트가 고른 확인 방식에 따라 계정의 생년월일로 제한됩니다. 랭킹도 등급별로 따로 집계되며, 열람할 수 있는 독자만 볼 수 있습니다."
       },
       "comments": {
         "title": "댓글과 모더레이션",
@@ -149,7 +174,7 @@
       },
       "notifications": {
         "title": "사이트, 메일, 푸시로 받는 알림",
-        "body": "독자는 팔로우한 대상의 새 에피소드, 자신의 댓글, 공지사항마다 알림 목록, 메일, 브라우저의 Web Push 알림, 누르면 앱에서 에피소드가 열리는 휴대폰 푸시 알림 중 어디로 받을지 고를 수 있습니다. 스태프는 공지사항을 모든 독자에게 보내거나, 시리즈를 팔로우하는 독자, 플랜을 구독 중인 독자, 최근 가입한 독자처럼 조건으로 받는 사람을 좁힐 수 있고, 바로 보낼지 일시를 예약할지 고를 수 있습니다. 몇 명에게 전달되었고 몇 명이 열람했는지도 확인할 수 있습니다."
+        "body": "독자는 팔로우한 대상의 새 에피소드, 자신의 댓글, 공지사항마다 알림 목록, 메일, 브라우저의 Web Push 알림, 누르면 앱에서 에피소드가 열리는 휴대폰 푸시 알림 중 어디로 받을지 고를 수 있습니다. 자신의 댓글에 대한 알림은 알림 목록과 메일로만 전달됩니다. 스태프는 공지사항을 모든 독자에게 보내거나, 시리즈를 팔로우하는 독자, 플랜을 구독 중인 독자, 최근 가입한 독자처럼 조건으로 받는 사람을 좁힐 수 있고, 바로 보낼지 일시를 예약할지 고를 수 있습니다. 몇 명에게 전달되었고 몇 명이 열람했는지도 확인할 수 있습니다."
       },
       "mail": {
         "title": "읽기 좋은 메일",
@@ -161,7 +186,7 @@
       },
       "auditLog": {
         "title": "테넌트별 감사 로그",
-        "body": "누가 언제 무엇을 했고 결과가 어땠는지 기록합니다. 기간, 작업, 실행자로 필터링할 수 있으며, 날짜는 테넌트 시간대의 날짜로 처리되고, 원하는 기간을 CSV로 내려받을 수 있습니다. 한 번 기록된 항목은 각 프로세스가 접속하는 데이터베이스 역할로는 바꾸거나 지울 수 없습니다."
+        "body": "누가 언제 무엇을 했고 결과가 어땠는지 기록합니다. 기간, 작업, 실행자로 필터링할 수 있으며, 날짜는 테넌트 시간대의 날짜로 처리되고, 한 번에 최대 366일분을 CSV로 내려받을 수 있습니다. 한 번 기록된 항목은 각 프로세스가 접속하는 데이터베이스 역할로는 바꾸거나 지울 수 없습니다."
       },
       "integrations": {
         "title": "자체 시스템과 연결하는 API 키와 웹훅",
@@ -169,7 +194,7 @@
       },
       "databaseRoles": {
         "title": "역할별로 분리한 데이터베이스 접근",
-        "body": "독자용 API, 두 콘솔, 각 백그라운드 작업은 각자 전용 역할로 PostgreSQL에 접속하며, 행 수준 보안으로 테넌트별 데이터를 분리합니다."
+        "body": "독자용 API, 두 콘솔, 워커는 각자 전용 역할로 PostgreSQL에 접속합니다. 독자용 API와 테넌트 콘솔의 역할은 행 수준 보안에 따라 해당 테넌트의 행에만 접근할 수 있습니다."
       },
       "storage": {
         "title": "오브젝트 스토리지와 이미지 전송",
@@ -177,7 +202,7 @@
       },
       "cache": {
         "title": "여러 인스턴스를 고려한 캐시",
-        "body": "\"use cache\", ISR, Route Handler, fetch, next/image의 결과를 모두 Redis로 공유하므로, 한 배포에서 인스턴스를 여러 개 실행할 수 있습니다."
+        "body": "\"use cache\", ISR, Route Handler, fetch의 결과를 모두 Redis로 공유하므로, 한 배포에서 인스턴스를 여러 개 실행할 수 있습니다."
       },
       "offline": {
         "title": "연결이 끊겨도 작업이 사라지지 않도록",
@@ -556,8 +581,8 @@
         }
       }
     },
-    "processes": "{#code}publira server{/code} 프로세스 하나가 공개, 관리, 플랫폼 네임스페이스를 모두 처리하고, 독자용 오리진과 콘솔 오리진 양쪽에 이미지를 전송합니다. {#code}--role{/code}로 실행하면 역할을 나눌 수 있어, {#code}--role storefront{/code} 프로세스에는 테넌트 도메인만 맡기고 독자용 데이터베이스 로그인만 갖게 하며 공개된 카탈로그를 PostgreSQL 핫 스탠바이에서 읽게 할 수도 있고, {#code}--role admin,platform{/code} 프로세스는 두 콘솔을 맡습니다. 같은 바이너리로 실행하는 {#code}publira worker{/code}는 메일과 푸시 알림을 보내고, 예약된 에피소드 공개, 무료 공개 기간의 시작과 종료 처리, 테넌트별 날짜 전환, 랭킹 재집계, 인세 월 마감, 보존 기간이 지난 데이터 삭제 등 모든 정기 작업을 실행합니다. 워커만 실행하면 별도의 스케줄러는 필요 없으며, 여러 워커가 {#code}--queue{/code}로 큐를 나눠 맡을 수도 있고, 호스트 한 대에서는 {#code}publira server --with-worker{/code}로 두 프로세스를 하나로 합쳐 실행할 수도 있습니다. 선택 사항인 {#code}email-renderer{/code}는 각 메일의 HTML 파트를 만들고, {#code}publiractl{/code}은 데이터베이스 마이그레이션, 역할 생성, 설치 환경 초기 설정을 담당하며 워커의 작업을 수동으로 실행할 수도 있습니다.",
-    "tracing": "모든 계층이 {#strong}OpenTelemetry{/strong}로 계측되어 있어, 브라우저 요청 하나를 하나의 트레이스로 추적할 수 있습니다. Next.js 루트 스팬, SSR 중에 호출한 Connect RPC, Go 쪽의 같은 이름의 스팬, 그 아래의 {#code}db.query{/code} 자식 스팬까지 이어집니다. 이미 운영 중인 collector로 보낼 수도, 트레이싱을 끈 채로 둘 수도 있으며, 기본값은 꺼짐입니다. 두 Go 프로세스는 OpenTelemetry 메트릭도 내보내며, 이것도 같은 방법으로 켜기 전까지는 꺼져 있습니다."
+    "processes": "{#code}publira server{/code} 프로세스 하나가 공개, 관리, 플랫폼 네임스페이스를 모두 처리하고, 독자용 오리진과 콘솔 오리진 양쪽에 이미지를 전송합니다. {#code}--role{/code}로 실행하면 역할을 나눌 수 있어, {#code}--role storefront{/code} 프로세스에는 테넌트 도메인만 맡기고 독자용 데이터베이스 로그인만 갖게 하며 공개된 카탈로그를 PostgreSQL 핫 스탠바이에서 읽게 할 수도 있고, {#code}--role admin,platform{/code} 프로세스는 두 콘솔을 맡습니다. 같은 바이너리로 실행하는 {#code}publira worker{/code}는 메일과 푸시 알림을 보내고, 예약된 에피소드 공개, 무료 공개 기간의 시작과 종료 처리, 테넌트별 날짜 전환, 랭킹 재집계, 인세 월 마감, 보존 기간이 지난 데이터 삭제 등 모든 정기 작업을 실행합니다. 워커만 실행하면 별도의 스케줄러는 필요 없으며, 여러 워커가 {#code}--queue{/code}로 큐를 나눠 맡을 수도 있고, 호스트 한 대에서는 {#code}publira server --with-worker{/code}로 두 프로세스를 하나로 합쳐 실행할 수도 있습니다. 선택 사항인 {#code}email-renderer{/code}는 각 메일의 HTML 파트를 만들고, {#code}publiractl{/code}은 데이터베이스 마이그레이션, 역할 생성, 설치 환경 초기 설정을 담당하며 워커의 유지보수 작업을 수동으로 실행할 수도 있습니다.",
+    "tracing": "Next.js 앱과 두 Go 프로세스가 {#strong}OpenTelemetry{/strong}로 계측되어 있어, 브라우저 요청 하나를 하나의 트레이스로 추적할 수 있습니다. Next.js 루트 스팬, SSR 중에 호출한 Connect RPC, Go 쪽의 같은 이름의 스팬, 그 아래의 {#code}db.query{/code} 자식 스팬까지 이어집니다. 이미 운영 중인 collector로 보낼 수도, 트레이싱을 끈 채로 둘 수도 있으며, 기본값은 꺼짐입니다. 두 Go 프로세스는 OpenTelemetry 메트릭도 내보내며, 이것도 같은 방법으로 켜기 전까지는 꺼져 있습니다."
   },
   "requirements": {
     "title": "실행에 필요한 것",
@@ -587,7 +612,7 @@
       },
       "search": {
         "name": "OpenSearch 또는 Elasticsearch",
-        "purpose": "카탈로그 검색 결과를 관련도순으로 정렬하고 싶은 설치 환경에서 사용합니다. 모든 노드에 analysis-kuromoji와 analysis-icu 플러그인이 필요합니다. 쓰지 않으면 PostgreSQL로 검색합니다."
+        "purpose": "카탈로그 검색 결과를 관련도순으로 정렬하고 싶은 설치 환경에서 사용합니다. 공식 이미지의 엔진을 그대로 쓸 수 있습니다. 쓰지 않으면 PostgreSQL로 검색합니다."
       },
       "payments": {
         "name": "결제 서비스",
@@ -616,10 +641,10 @@
   "libraries": {
     "metadata": {
       "title": "라이브러리",
-      "description": "Publira를 개발하면서 만들어, 플랫폼 없이도 쓸 수 있도록 공개한 라이브러리입니다. 헤드리스 React 만화 뷰어, EPUB 3를 다루는 Go 라이브러리, 순수 Dart로 구현한 Unicode MessageFormat 2.0을 소개합니다."
+      "description": "Publira가 플랫폼 없이도 쓸 수 있도록 공개한 라이브러리입니다. 헤드리스 React 만화 뷰어, EPUB 3를 다루는 Go 라이브러리, 순수 Dart로 구현한 Unicode MessageFormat 2.0, 타입이 있는 메시지 카탈로그, Redis를 사용하는 Next.js 캐시 핸들러, 디자인 토큰을 소개합니다. EPUB Web과 뷰어 데모는 브라우저에서 열 수 있습니다."
     },
     "title": "독립적으로 쓸 수 있는 라이브러리",
-    "lead": "모두 Apache-2.0 라이선스이며, Publira의 프로덕션 코드에서 실제로 쓰이고 있습니다. 플랫폼을 도입하지 않아도 사용할 수 있습니다.",
+    "lead": "모두 Apache-2.0 라이선스이며, 플랫폼을 도입하지 않아도 사용할 수 있습니다. 디자인 토큰을 제외하면 모두 Publira의 프로덕션 코드에서 실제로 쓰이고 있습니다.",
     "documentation": "문서 읽기",
     "install": "설치",
     "comicViewer": {
@@ -632,11 +657,12 @@
         "direction": "만화에 맞춰 오른쪽에서 왼쪽으로 넘기는 것이 기본이며, 서양 만화를 위한 왼쪽에서 오른쪽 방향도 지원합니다. 스와이프, 클릭, 키보드 조작을 기본으로 제공합니다.",
         "resolvePage": "resolvePage()로 페이지 메타데이터를 필요할 때 불러옵니다. 페이지가 많은 문서나 만료되는 서명 URL에 대응합니다."
       },
-      "note": "1.0 이전 버전입니다. 같은 0.x 계열 안에서 패치 릴리스는 호환성을 유지하는 것을 목표로 하지만, 마이너 릴리스에서는 공개 API가 바뀔 수 있습니다. 업그레이드하기 전에 변경 기록을 확인하세요.",
+      "note": "1.0.0부터 유의적 버전을 따르며, 공개 API의 호환성을 깨는 변경은 메이저 릴리스에서만 이루어집니다. 그런 변경은 모두 변경 기록에 표시됩니다. React 19 이상이 필요합니다.",
       "links": {
         "npm": "npm",
-        "demo": "Demo with core.css",
-        "demoTailwind": "Demo with Tailwind only"
+        "changelog": "변경 기록",
+        "demo": "default.css를 사용한 데모",
+        "demoTailwind": "Tailwind CSS를 사용한 데모"
       }
     },
     "epub": {
@@ -652,23 +678,97 @@
       "note": "생성한 출판물은 저장소에 포함된 스크립트로 W3C의 공식 EPUBCheck를 실행해 검사할 수 있습니다. 도구는 .tools/ 아래에 캐시됩니다.",
       "links": {
         "pkgGoDev": "pkg.go.dev",
-        "demo": "Demo"
+        "epubWeb": "EPUB Web(이 라이브러리로 만든 애플리케이션)"
       }
     },
     "messageFormat": {
-      "tagline": "LDML 48.2를 준수하는 Unicode MessageFormat 2.0의 순수 Dart 구현으로, 모바일 클라이언트의 메시지 포맷에 쓰입니다.",
+      "tagline": "Unicode MessageFormat 2.0의 순수 Dart 구현으로, 모바일 클라이언트의 메시지 포맷에 쓰입니다.",
       "points": {
         "pureDart": "Flutter에 의존하지 않는 순수 Dart 라이브러리라서, 서버, 명령줄, Flutter 앱 어디서나 똑같이 동작합니다.",
-        "conformance": "MessageFormat 워킹 그룹의 LDML48.2 적합성 테스트 461건을 하나도 건너뛰지 않고 모두 통과하며, 변경할 때마다 CI에서 확인합니다.",
+        "conformance": "messageformat_datetime의 날짜와 시간 함수를 등록하면 MessageFormat 워킹 그룹의 적합성 테스트를 하나도 건너뛰지 않고 모두 통과합니다. Unicode CLDR이 배포하는 테스트를 변경할 때마다 CI에서 실행합니다.",
         "functions": "명세에서 Stable로 정한 함수(:string, :number, :integer, :offset, :currency, :percent)를 모두 지원하며, 모든 CLDR 로캘에서 숫자를 포맷할 수 있습니다.",
-        "dateTime": "Draft 단계인 날짜와 시간 함수는 messageformat_datetime으로 분리되어 있어, 날짜를 다루지 않는 앱에는 해당 CLDR 데이터가 포함되지 않습니다.",
+        "dateTime": "Draft 단계인 날짜와 시간 함수는 messageformat_datetime으로 분리되어 있어, 날짜를 다루지 않는 앱에는 해당 CLDR 데이터가 포함되지 않습니다. Draft 단계의 함수이므로 옵션과 출력은 마이너 릴리스에서 바뀔 수 있습니다.",
         "parts": "formatToParts는 sealed 클래스 계층의 파트를 반환하므로, 스타일을 적용한 텍스트 같은 출력을 만들 수 있습니다.",
         "errors": "포맷 중 오류가 나도 예외를 던지지 않고 콜백으로 알린 뒤 대체 값으로 출력합니다. 기본 함수와 함께 사용자 정의 함수도 등록할 수 있습니다."
       },
-      "note": "1.0 이전 버전입니다. LDML 48.2(UTS #35 Part 9, tr35-78)와 Unicode CLDR 48.2 데이터를 따르며, 이후 버전의 명세로 옮기는 작업은 별도 릴리스로 진행합니다.",
+      "note": "1.0 이전 버전입니다. 릴리스마다 LDML과 Unicode CLDR의 특정 버전을 따르며, 어느 버전인지는 README에 적혀 있습니다. 이후 버전의 명세로 옮기는 작업은 별도 릴리스로 진행합니다.",
       "links": {
         "pubDev": "pub.dev",
         "dateTime": "pub.dev의 messageformat_datetime"
+      }
+    },
+    "intl": {
+      "tagline": "JavaScript, React, Next.js App Router를 위한, Unicode MessageFormat 2 기반의 타입이 있는 메시지 카탈로그입니다. 플랫폼의 웹 앱과 메일 템플릿이 이 라이브러리로 문구를 읽어 오며, 이 사이트도 사용합니다.",
+      "points": {
+        "typed": "카탈로그는 앱이 직접 가지고 있는 중첩 객체이며, bindMessages가 반환하는 접근자의 키는 TypeScript가 카탈로그와 대조해 검사합니다.",
+        "validation": "validateCatalogs는 빌드할 때 모든 메시지를 MessageFormat 2 문법으로 검증하고, 각 로캘의 키와 변수를 첫 번째 로캘과 비교합니다.",
+        "appRouter": "createServerMessages에 카탈로그 로더와 로캘 리졸버를 넘기면 App Router에서 쓸 getMessages 접근자와 Message 서버 컴포넌트를 얻을 수 있습니다.",
+        "richMessages": "formatRichMessage는 메시지의 마크업을 앱의 요소로 렌더링합니다. 순서와 중첩은 번역이 정하고, 요소와 props는 앱이 제공합니다.",
+        "client": "클라이언트 컴포넌트를 위한 프로바이더와 훅은 전용 진입점에 있으며, 카탈로그의 일부만 넘길 수도 있습니다."
+      },
+      "note": "ESM 패키지입니다. React와 Next.js는 선택적 peer dependency로, 이를 사용하는 진입점에서만 필요합니다. 지원하는 버전은 README에 적혀 있습니다.",
+      "links": {
+        "npm": "npm"
+      }
+    },
+    "nextCacheHandlers": {
+      "tagline": "Next.js의 두 가지 서버 캐시를 모두 Redis에 두는 캐시 핸들러입니다. 직접 호스팅하는 배포의 모든 인스턴스가 캐시를 공유할 수 있습니다. 플랫폼의 웹 앱 3개가 사용합니다.",
+      "points": {
+        "both": "두 설정을 모두 지원합니다. cacheHandlers는 \"use cache\"와 \"use cache: remote\"를, cacheHandler는 ISR, Route Handler, fetch, unstable_cache를 담당합니다.",
+        "images": "내장 옵티마이저를 쓰는 앱에서는 같은 핸들러가 next/image의 결과도 보관합니다.",
+        "redisProtocol": "Valkey를 비롯해 Redis 프로토콜을 지원하는 서버라면 어느 것이든 쓸 수 있습니다.",
+        "keySpaces": "Redis 하나를 함께 쓰는 앱들은 PNCH_CACHE_APP으로 지정하는 접두사로 키를 구분합니다.",
+        "environment": "환경 변수만으로 설정합니다. PNCH_REDIS_URL로 캐시를 끌 수도 있으며, 그러면 모든 읽기가 캐시 미스가 됩니다."
+      },
+      "note": "Next.js 16.3 이상과 Redis 호환 서버가 필요합니다. 두 설정을 모두 지정하세요. cacheHandlers만 지정하면 ISR 계열의 캐시는 인스턴스마다 따로 남습니다.",
+      "links": {
+        "npm": "npm"
+      }
+    },
+    "designTokens": {
+      "tagline": "프로젝트의 자체 사이트(이 사이트, EPUB Web, 만화 뷰어의 사이트)가 함께 쓰는 색상과 글꼴 스택을 Tailwind CSS v4 테마 변수로 제공합니다. 플랫폼에서는 사용하지 않습니다.",
+      "points": {
+        "roles": "background, primary, destructive 같은 시맨틱 색상 역할을 정의합니다. 면을 칠하는 역할에는 명암비 4.5:1 이상의 전경색이 짝지어져 있습니다.",
+        "fonts": "일본어 본문에 맞춘 고딕체와 명조체 글꼴 스택입니다. 독자의 플랫폼에 이미 설치된 글꼴만 지정하므로 웹 폰트를 내려받지 않습니다.",
+        "extends": "Tailwind의 디자인 시스템을 대체하지 않고 확장합니다. 간격, 크기, 모서리 반경, 그림자, 글자 크기, 브레이크포인트는 Tailwind의 것을 그대로 씁니다.",
+        "dtcg": "토큰의 원본은 Design Tokens Format Module 형식의 파일이며, Tailwind가 아닌 도구에서도 읽을 수 있도록 패키지에 함께 들어 있습니다.",
+        "noBuild": "패키지에는 JavaScript가 없고 theme.css는 배포할 때 이미 생성되어 있으므로, 사용하는 쪽에 빌드 단계가 늘지 않습니다."
+      },
+      "note": "Tailwind CSS v4가 필요합니다. theme.css가 사용하는 @theme을 Tailwind v3는 해석하지 못합니다.",
+      "links": {
+        "npm": "npm"
+      }
+    },
+    "applications": {
+      "title": "애플리케이션과 데모",
+      "lead": "여기에 있는 것은 프로젝트에 설치하는 것이 아닙니다. 모두 브라우저에서 열 수 있고, 애플리케이션은 컨테이너 이미지로 직접 실행할 수도 있습니다.",
+      "kinds": {
+        "application": "애플리케이션",
+        "demo": "데모"
+      },
+      "items": {
+        "epubWeb": {
+          "name": "EPUB Web",
+          "body": "페이지 이미지, ZIP이나 CBZ 아카이브, 폴더로 고정 레이아웃 EPUB 또는 CBZ 만화 아카이브를 만듭니다. 기존 EPUB은 뷰어 호환성을 검사한 뒤 이미지를 ZIP이나 CBZ 파일로 추출할 수 있습니다. publira/epub과 만화 뷰어로 만들었으며, 이미지는 ghcr.io/publira/epub-web입니다.",
+          "links": {
+            "open": "EPUB Web 열기",
+            "source": "소스 코드와 실행 방법"
+          }
+        },
+        "comicViewerDemo": {
+          "name": "만화 뷰어 데모",
+          "body": "패키지에 포함된 스타일시트 default.css를 사용한 @publira/comic-viewer입니다.",
+          "links": {
+            "open": "데모 열기"
+          }
+        },
+        "comicViewerTailwindDemo": {
+          "name": "Tailwind CSS를 사용한 만화 뷰어 데모",
+          "body": "같은 뷰어를 이 스타일시트 없이 Tailwind CSS 유틸리티만으로 스타일링한 것입니다.",
+          "links": {
+            "open": "데모 열기"
+          }
+        }
       }
     }
   },
@@ -678,7 +778,7 @@
     "topics": {
       "health": {
         "title": "헬스 체크",
-        "body": "모든 프로세스가 일반 HTTP로 {#code}/livez{/code}와 {#code}/readyz{/code}에 응답하므로 오케스트레이터의 프로브나 가동 상태 모니터에 그대로 쓸 수 있으며, Compose 파일도 이것으로 모든 Publira 프로세스를 점검합니다. 서버와 워커의 준비 상태 확인은 확인한 데이터베이스 로그인이나 서비스와 실패한 이유를 알려 줍니다. 웹 앱은 제공하는 모든 도메인에서 접근할 수 있으므로 상태만 응답하고, 어떤 확인이 실패했는지는 로그에 남깁니다."
+        "body": "모든 프로세스가 일반 HTTP로 {#code}/livez{/code}와 {#code}/readyz{/code}에 응답하므로 오케스트레이터의 프로브나 가동 상태 모니터에 그대로 쓸 수 있으며, Compose 파일도 이것으로 모든 Publira 프로세스를 점검합니다. 서버와 워커의 준비 상태 확인은 확인한 데이터베이스 로그인과 실패한 이유를 알려 줍니다. 웹 앱은 제공하는 모든 도메인에서 접근할 수 있으므로 상태만 응답하고, 어떤 확인이 실패했는지는 로그에 남깁니다."
       },
       "observability": {
         "title": "로그, 메트릭, 알림",

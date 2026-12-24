@@ -56,9 +56,14 @@
     }
   },
   "projects": {
-    "title": "One platform, and the libraries it grew",
-    "lead": "Publira is the platform. Some of the pieces it needed grew into libraries of their own, each published for anyone to use without the rest of it.",
-    "libraries": "More about the libraries",
+    "title": "One platform, and what grew around it",
+    "lead": "Publira is the platform. Some of the pieces it needed grew into libraries of their own, and the project's own sites added a few more; each is published for anyone to use without the rest. EPUB Web is an application built on them.",
+    "libraries": "More about the libraries and applications",
+    "groups": {
+      "platform": "Deploy for a publisher",
+      "libraries": "Install in a project of your own",
+      "applications": "Run yourself, or open in a browser"
+    },
     "repositories": {
       "publira": {
         "role": "The platform",
@@ -78,7 +83,27 @@
       "messageFormat": {
         "role": "The messages",
         "language": "Dart",
-        "description": "Unicode MessageFormat 2.0 in pure Dart, conformant to LDML 48.2. The mobile client formats its messages with it, and without Flutter it runs just as well on a server or the command line."
+        "description": "Unicode MessageFormat 2.0 in pure Dart. The mobile client formats its messages with it, and without Flutter it runs just as well on a server or the command line."
+      },
+      "intl": {
+        "role": "The catalogs",
+        "language": "TypeScript",
+        "description": "Typed message catalogs in Unicode MessageFormat 2 for JavaScript, React, and the Next.js App Router. The platform's web apps and mail templates read their text through it, and so does this site."
+      },
+      "nextCacheHandlers": {
+        "role": "The cache",
+        "language": "TypeScript",
+        "description": "Redis-backed cache handlers for Next.js that let every instance of a self-hosted deployment share one server cache. The platform's three web apps run on them."
+      },
+      "designTokens": {
+        "role": "The design tokens",
+        "language": "CSS and JSON",
+        "description": "The colors and font stacks of the project's own sites, as Tailwind CSS v4 theme variables. This site, EPUB Web, and the comic viewer's site share them; the platform does not use them."
+      },
+      "epubWeb": {
+        "role": "The converter",
+        "language": "TypeScript and Go",
+        "description": "A web application that builds a fixed-layout EPUB or a CBZ archive from page images, and extracts the images of an EPUB. Open it at epub.publira.dev, or run its container image yourself."
       }
     }
   },
@@ -89,7 +114,7 @@
     "features": {
       "multiTenant": {
         "title": "Multi-tenant from the ground up",
-        "body": "Every publisher runs under its own brand and domain. Above them, the platform console — or publiractl, for an install that runs without it — manages the tenants, their readers, and the settings the whole install shares."
+        "body": "Every publisher runs under its own brand and domain. Above them, the platform console manages the tenants, their readers, and the settings the whole install shares. An install that runs without it manages the tenants and those settings with publiractl."
       },
       "console": {
         "title": "One console for the whole catalog",
@@ -101,11 +126,11 @@
       },
       "payments": {
         "title": "Paid episodes, through the providers you choose",
-        "body": "A tenant sells on the web through Stripe, PAY.JP, PayPay, or Paidy, as many of them as it sets up, with the reader choosing one at checkout, and through the App Store and Google Play in its app: an episode to keep or to rent, a volume, or the rest of a series at a bundle discount, at a campaign price it schedules ahead. A purchase is written only once the provider confirms it, staff refund all of it or part, and a full refund or a dispute closes the episode again. A period's purchases can be reconciled against the provider's and the stores' own records."
+        "body": "A tenant sells on the web through Stripe, PAY.JP, PayPay, or Paidy, as many of them as it sets up, with the reader choosing one at checkout: an episode to keep or to rent, a volume, or the rest of a series at a bundle discount, at a campaign price it schedules ahead. Its app can also sell an episode to keep through the App Store and Google Play. A purchase is written only once the provider confirms it, staff refund all or part of one paid on the web, and a full refund or a dispute closes the episode again. A period's purchases can be reconciled against the provider's and the stores' own records."
       },
       "plansAndCoins": {
         "title": "Subscription plans and coins",
-        "body": "A tenant also sells subscription plans, billed every period through Stripe, the App Store, or Google Play, that open the whole catalog, some of its labels, or some of its series, and close them again once a subscription is canceled or left unpaid; what subscribers pay is shared out to the authors on the royalty statements. Where the install allows it, readers can buy a pack of the tenant's own coins, under the name it gives them, on the site or in the app, and spend them on episodes without a payment page for each one, until they expire after the days the tenant sets."
+        "body": "A tenant also sells subscription plans, billed every period through Stripe, the App Store, or Google Play, that open the whole catalog, some of its labels, or some of its series, and close them again once a subscription is canceled or left unpaid; what subscribers pay through Stripe is shared out to the authors on the royalty statements. Where the install allows it, readers can buy a pack of the tenant's own coins, under the name it gives them, on the site or in the app, and spend them on episodes without a payment page for each one, until they expire after the days the tenant sets."
       },
       "promotionsAndTips": {
         "title": "Promotion codes and tips",
@@ -129,7 +154,7 @@
       },
       "taxAndReceipts": {
         "title": "Tax and receipts under the tenant's name",
-        "body": "A tenant sets the tax rate its prices include, which applies from the next purchase on, and the share withheld from each author's payout when a month of royalties closes. Each purchase and each tip is followed by a receipt by mail, issued under the name and the qualified invoice registration number the tenant enters."
+        "body": "A tenant sets the tax rate its prices include, which applies from the next purchase on, and the share withheld from each author's payout when a month of royalties closes. Each purchase and each tip on the site is followed by a receipt by mail, issued under the name and the qualified invoice registration number the tenant enters."
       },
       "reports": {
         "title": "Reports on what sells and who reads",
@@ -137,7 +162,7 @@
       },
       "ageRatings": {
         "title": "Age ratings under the tenant's own rule",
-        "body": "R15 and R18 titles are marked wherever they are listed, hidden until the reader confirms, gated on the birth date the account carries under the verification rule each tenant chooses, and ranked in charts of their own that only a reader who may see them can open."
+        "body": "R15 and R18 titles are marked wherever they are listed, left out of the top page, search results, and recommendations until the reader confirms their age, gated on the birth date the account carries under the verification rule each tenant chooses, and ranked in charts of their own that only a reader who may see them can open."
       },
       "comments": {
         "title": "Comments, and the queue behind them",
@@ -149,7 +174,7 @@
       },
       "notifications": {
         "title": "Notifications wherever the reader is",
-        "body": "Each reader chooses, for new episodes of what they follow, their own comments, and announcements, which reach their inbox, their mail, the browser as a Web Push notification, and their phone as a push notification that opens the episode in the app. Staff send an announcement to every reader, or only to those who follow a series, hold a plan, or signed up within some days, now or at a time they schedule, and see how many it reached and how many opened it."
+        "body": "Each reader chooses, for new episodes of what they follow, their own comments, and announcements, which reach their inbox, their mail, the browser as a Web Push notification, and their phone as a push notification that opens the episode in the app. A notice about their own comment reaches the inbox and the mail alone. Staff send an announcement to every reader, or only to those who follow a series, hold a plan, or signed up within some days, now or at a time they schedule, and see how many it reached and how many opened it."
       },
       "mail": {
         "title": "Mail that reads well",
@@ -161,7 +186,7 @@
       },
       "auditLog": {
         "title": "An audit log per tenant",
-        "body": "Who did what, when, and how it turned out — filtered by period, action, or actor, with dates read as calendar days in the tenant's own time zone, and downloaded as CSV for any period. The database roles the processes connect as can neither change nor delete an entry once it is written."
+        "body": "Who did what, when, and how it turned out — filtered by period, action, or actor, with dates read as calendar days in the tenant's own time zone, and downloaded as CSV, up to 366 days at a time. The database roles the processes connect as can neither change nor delete an entry once it is written."
       },
       "integrations": {
         "title": "API keys and webhooks for the tenant's own systems",
@@ -169,7 +194,7 @@
       },
       "databaseRoles": {
         "title": "Role-separated database access",
-        "body": "The reader-facing API, both consoles, and each background job connect to PostgreSQL as roles of their own, and row-level security keeps every tenant's rows apart."
+        "body": "The reader-facing API, both consoles, and the worker connect to PostgreSQL as roles of their own, and row-level security holds the roles of the reader-facing API and the tenant console to one tenant's rows at a time."
       },
       "storage": {
         "title": "Object storage and image delivery",
@@ -177,7 +202,7 @@
       },
       "cache": {
         "title": "A cache built for many instances",
-        "body": "\"use cache\", ISR, route handlers, fetch, and the next/image results are all shared through Redis, so a deployment can run more than one instance."
+        "body": "\"use cache\", ISR, route handlers, and fetch are all shared through Redis, so a deployment can run more than one instance."
       },
       "offline": {
         "title": "Built for a dropped connection",
@@ -556,8 +581,8 @@
         }
       }
     },
-    "processes": "One {#code}publira server{/code} process carries the public, admin, and platform namespaces and delivers the images for both the reader’s origin and the console’s. Started with {#code}--role{/code}, copies split them: one with {#code}--role storefront{/code} takes the tenants’ domains alone, holding only the reader-facing database login and reading the published catalog from a PostgreSQL hot standby when given one, while another with {#code}--role admin,platform{/code} serves the consoles. {#code}publira worker{/code}, from the same binary, delivers the mail and the push notifications and runs every scheduled job: promoting due episodes, applying the free-window boundaries, turning over each tenant’s calendar day, rebuilding the charts, closing royalty months, and purging what has outlived its retention. Running it is all the scheduling a deployment needs, copies of it can divide its queues with {#code}--queue{/code}, and on a single host the two can run as one process, {#code}publira server --with-worker{/code}. An optional {#code}email-renderer{/code} draws the HTML part of each mail, and {#code}publiractl{/code} migrates the database, creates its roles, sets an install up, and runs any of the worker’s jobs by hand.",
-    "tracing": "Every layer is instrumented with {#strong}OpenTelemetry{/strong}, so one browser request reads as a single trace: the Next.js root span, the Connect RPC it makes during SSR, the identically named span on the Go side, and the {#code}db.query{/code} children below it. Point it at whatever collector you already run, or leave tracing off — it is disabled by default. The two Go processes export OpenTelemetry metrics as well, which stay off until enabled in the same way."
+    "processes": "One {#code}publira server{/code} process carries the public, admin, and platform namespaces and delivers the images for both the reader’s origin and the console’s. Started with {#code}--role{/code}, copies split them: one with {#code}--role storefront{/code} takes the tenants’ domains alone, holding only the reader-facing database login and reading the published catalog from a PostgreSQL hot standby when given one, while another with {#code}--role admin,platform{/code} serves the consoles. {#code}publira worker{/code}, from the same binary, delivers the mail and the push notifications and runs every scheduled job: promoting due episodes, applying the free-window boundaries, turning over each tenant’s calendar day, rebuilding the charts, closing royalty months, and purging what has outlived its retention. Running it is all the scheduling a deployment needs, copies of it can divide its queues with {#code}--queue{/code}, and on a single host the two can run as one process, {#code}publira server --with-worker{/code}. An optional {#code}email-renderer{/code} draws the HTML part of each mail, and {#code}publiractl{/code} migrates the database, creates its roles, sets an install up, and runs the worker’s maintenance jobs by hand.",
+    "tracing": "The Next.js apps and both Go processes are instrumented with {#strong}OpenTelemetry{/strong}, so one browser request reads as a single trace: the Next.js root span, the Connect RPC it makes during SSR, the identically named span on the Go side, and the {#code}db.query{/code} children below it. Point it at whatever collector you already run, or leave tracing off — it is disabled by default. The two Go processes export OpenTelemetry metrics as well, which stay off until enabled in the same way."
   },
   "requirements": {
     "title": "What it needs to run",
@@ -587,7 +612,7 @@
       },
       "search": {
         "name": "OpenSearch or Elasticsearch",
-        "purpose": "A catalog search ranked by relevance, for an install that wants one; every node needs the analysis-kuromoji and analysis-icu plugins. Without it, the search runs on PostgreSQL."
+        "purpose": "A catalog search ranked by relevance, for an install that wants one; an engine from the official image works as it ships. Without it, the search runs on PostgreSQL."
       },
       "payments": {
         "name": "A payment provider",
@@ -616,10 +641,10 @@
   "libraries": {
     "metadata": {
       "title": "Libraries",
-      "description": "The libraries Publira grew and publishes for use without the platform: a headless React comic viewer, a Go library for EPUB 3, and Unicode MessageFormat 2.0 in pure Dart."
+      "description": "The libraries Publira publishes for use without the platform: a headless React comic viewer, a Go library for EPUB 3, Unicode MessageFormat 2.0 in pure Dart, typed message catalogs, Redis-backed Next.js cache handlers, and design tokens. EPUB Web and the viewer's demos open in a browser."
     },
     "title": "Pieces you can take on their own",
-    "lead": "Each is Apache-2.0, each is used by Publira in production paths, and none asks you to adopt the platform to use it.",
+    "lead": "Each is Apache-2.0, and none asks you to adopt the platform to use it. All but the design tokens run in Publira's production paths.",
     "documentation": "Read the documentation",
     "install": "Install",
     "comicViewer": {
@@ -632,11 +657,12 @@
         "direction": "Right-to-left by default for manga, left-to-right for Western comics, with swipe, click, and keyboard navigation built in.",
         "resolvePage": "Lazy page metadata through resolvePage(), for long documents and expiring signed URLs."
       },
-      "note": "Pre-1.0: within a 0.x line, patch releases aim to preserve compatibility, while a minor release may change the public API. Read the changelog before upgrading.",
+      "note": "From 1.0.0 on it follows Semantic Versioning: a breaking change to the public API waits for a major release, and the changelog marks every one. It needs React 19 or later.",
       "links": {
         "npm": "npm",
-        "demo": "Demo with core.css",
-        "demoTailwind": "Demo with Tailwind only"
+        "changelog": "Changelog",
+        "demo": "Demo with default.css",
+        "demoTailwind": "Demo with Tailwind CSS"
       }
     },
     "epub": {
@@ -652,23 +678,97 @@
       "note": "Generated publications can be checked against the official W3C EPUBCheck through the script the repository ships, which caches the tool under .tools/.",
       "links": {
         "pkgGoDev": "pkg.go.dev",
-        "demo": "Demo"
+        "epubWeb": "EPUB Web, an application built on it"
       }
     },
     "messageFormat": {
-      "tagline": "A pure-Dart implementation of Unicode MessageFormat 2.0, conformant to LDML 48.2, that formats the messages of the mobile client.",
+      "tagline": "A pure-Dart implementation of Unicode MessageFormat 2.0 that formats the messages of the mobile client.",
       "points": {
         "pureDart": "Pure Dart with no dependency on Flutter, so it runs on a server, on the command line, and in a Flutter app alike.",
-        "conformance": "All 461 cases of the MessageFormat Working Group's conformance suite at LDML48.2 pass, none skipped, on every change in CI.",
+        "conformance": "Every case of the MessageFormat Working Group's conformance suite passes, none skipped, once the date and time functions of messageformat_datetime are registered. The suite runs on every change in CI, in the copy Unicode CLDR distributes.",
         "functions": "Every function the specification marks Stable — :string, :number, :integer, :offset, :currency, and :percent — with numbers formatted in every CLDR locale.",
-        "dateTime": "The Draft date and time functions live in messageformat_datetime, so an app that formats no dates does not ship their CLDR data.",
+        "dateTime": "The Draft date and time functions live in messageformat_datetime, so an app that formats no dates does not ship their CLDR data. As Draft functions, their options and output can change in a minor release.",
         "parts": "formatToParts returns a sealed hierarchy of parts, for output such as styled text.",
         "errors": "Formatting reports errors to a callback and falls back instead of throwing, and custom functions can be registered alongside the defaults."
       },
-      "note": "Pre-1.0. It follows LDML 48.2 (UTS #35 Part 9, tr35-78) with Unicode CLDR 48.2 data, and a move to a later version of the specification is a release of its own.",
+      "note": "Pre-1.0. Each release follows one version of LDML and of Unicode CLDR, which the README names, and a move to a later version of the specification is a release of its own.",
       "links": {
         "pubDev": "pub.dev",
         "dateTime": "messageformat_datetime on pub.dev"
+      }
+    },
+    "intl": {
+      "tagline": "Typed message catalogs in Unicode MessageFormat 2 for JavaScript, React, and the Next.js App Router. The platform's web apps and mail templates read their text through it, and so does this site.",
+      "points": {
+        "typed": "A catalog is a nested object of your own, and bindMessages returns an accessor whose keys TypeScript checks against it.",
+        "validation": "validateCatalogs checks every message for MessageFormat 2 errors at build time, and compares each locale's keys and variables with the first locale's.",
+        "appRouter": "createServerMessages turns a catalog loader and a locale resolver into a getMessages accessor and a Message Server Component for the App Router.",
+        "richMessages": "formatRichMessage renders the markup of a message with elements of your own: the translation decides their order and nesting, and the app supplies each element and its props.",
+        "client": "Client Components get a provider and hooks from an entry point of their own, and can be given a subset of the catalog."
+      },
+      "note": "An ESM package. React and Next.js are optional peers, needed only by the entry points that use them, and the README names the versions it supports.",
+      "links": {
+        "npm": "npm"
+      }
+    },
+    "nextCacheHandlers": {
+      "tagline": "Cache handlers that put both of Next.js's server caches on Redis, so every instance of a self-hosted deployment shares them. The platform's three web apps run on them.",
+      "points": {
+        "both": "Covers both settings: cacheHandlers for \"use cache\" and \"use cache: remote\", and cacheHandler for ISR, Route Handlers, fetch, and unstable_cache.",
+        "images": "The same handler holds the results of next/image for an app that uses the built-in optimizer.",
+        "redisProtocol": "Any server that speaks the Redis protocol works, Valkey included.",
+        "keySpaces": "Apps that share one Redis keep their keys apart with a prefix of their own, set through PNCH_CACHE_APP.",
+        "environment": "It is configured through environment variables alone, and PNCH_REDIS_URL can turn the cache off, so that every read is a miss."
+      },
+      "note": "It needs Next.js 16.3 or later and a Redis-compatible server. Wire both settings: with cacheHandlers alone, the ISR family stays local to each instance.",
+      "links": {
+        "npm": "npm"
+      }
+    },
+    "designTokens": {
+      "tagline": "The colors and font stacks that the project's own sites share (this site, EPUB Web, and the comic viewer's site), as Tailwind CSS v4 theme variables. The platform does not use them.",
+      "points": {
+        "roles": "Semantic color roles such as background, primary, and destructive. Each role that paints a fill comes with a foreground at a contrast ratio of at least 4.5:1.",
+        "fonts": "Sans-serif and serif font stacks made for Japanese text, naming only faces the reader's platform already has, so no web font is downloaded.",
+        "extends": "It extends Tailwind's design system rather than replacing it: spacing, sizes, radii, shadows, the type scale, and breakpoints stay Tailwind's own.",
+        "dtcg": "The source is a set of Design Tokens Format Module files, which the package ships as well for tools other than Tailwind.",
+        "noBuild": "The package holds no JavaScript, and theme.css is generated when it is published, so using it adds no build step."
+      },
+      "note": "It needs Tailwind CSS v4: theme.css uses @theme, which Tailwind v3 does not understand.",
+      "links": {
+        "npm": "npm"
+      }
+    },
+    "applications": {
+      "title": "Applications and demos",
+      "lead": "Nothing here is installed into a project. Each opens in a browser, and the application can also be run from its container image.",
+      "kinds": {
+        "application": "Application",
+        "demo": "Demo"
+      },
+      "items": {
+        "epubWeb": {
+          "name": "EPUB Web",
+          "body": "Builds a fixed-layout EPUB, or a CBZ comic archive, from page images, ZIP or CBZ archives, or a folder, and extracts the images of an EPUB as a ZIP or CBZ file after inspecting it for reader compatibility. It is built on publira/epub and the comic viewer, and its image is ghcr.io/publira/epub-web.",
+          "links": {
+            "open": "Open EPUB Web",
+            "source": "Source and how to run it"
+          }
+        },
+        "comicViewerDemo": {
+          "name": "Comic viewer demo",
+          "body": "@publira/comic-viewer with default.css, the stylesheet the package bundles.",
+          "links": {
+            "open": "Open the demo"
+          }
+        },
+        "comicViewerTailwindDemo": {
+          "name": "Comic viewer demo with Tailwind CSS",
+          "body": "The same viewer styled through Tailwind CSS utilities alone, without that stylesheet.",
+          "links": {
+            "open": "Open the demo"
+          }
+        }
       }
     }
   },
@@ -678,7 +778,7 @@
     "topics": {
       "health": {
         "title": "Health checks",
-        "body": "Every process answers {#code}/livez{/code} and {#code}/readyz{/code} over plain HTTP, ready for an orchestrator's probes or an uptime monitor, and the Compose file checks every Publira process with it. The readiness check of the server and the worker names each database login or service it checked and why one failed; a web app, reachable on every domain it serves, answers with its status alone and writes the check that failed to its log."
+        "body": "Every process answers {#code}/livez{/code} and {#code}/readyz{/code} over plain HTTP, ready for an orchestrator's probes or an uptime monitor, and the Compose file checks every Publira process with it. The readiness check of the server and the worker names each database login it checked and why one failed; a web app, reachable on every domain it serves, answers with its status alone and writes the check that failed to its log."
       },
       "observability": {
         "title": "Logs, metrics, and alerts",

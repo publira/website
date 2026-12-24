@@ -56,9 +56,14 @@
     }
   },
   "projects": {
-    "title": "一个平台，以及在开发中独立出来的库",
-    "lead": "Publira 本身是一个平台。开发过程中做出的部分组件已拆分为独立的库并公开发布，无需引入平台的其余部分即可使用。",
-    "libraries": "进一步了解这些库",
+    "title": "一个平台，以及由它衍生出的库和应用",
+    "lead": "Publira 本身是一个平台。开发过程中做出的部分组件已拆分为独立的库，再加上为项目自身的网站制作的几个库，全部公开发布，无需引入平台即可使用。EPUB Web 是用这些库构建的应用。",
+    "libraries": "进一步了解这些库和应用",
+    "groups": {
+      "platform": "为出版社部署",
+      "libraries": "安装到自己的项目中",
+      "applications": "自行运行，或在浏览器中打开"
+    },
     "repositories": {
       "publira": {
         "role": "平台",
@@ -78,7 +83,27 @@
       "messageFormat": {
         "role": "消息格式化",
         "language": "Dart",
-        "description": "用纯 Dart 实现的 Unicode MessageFormat 2.0，符合 LDML 48.2。移动客户端用它来格式化消息；它不依赖 Flutter，同样可以在服务器和命令行中运行。"
+        "description": "用纯 Dart 实现的 Unicode MessageFormat 2.0。移动客户端用它来格式化消息；它不依赖 Flutter，同样可以在服务器和命令行中运行。"
+      },
+      "intl": {
+        "role": "消息目录",
+        "language": "TypeScript",
+        "description": "面向 JavaScript、React 和 Next.js App Router 的类型化消息目录，使用 Unicode MessageFormat 2。平台的网页应用和邮件模板通过它读取文案，本站也在使用。"
+      },
+      "nextCacheHandlers": {
+        "role": "缓存",
+        "language": "TypeScript",
+        "description": "基于 Redis 的 Next.js 缓存处理器，让自托管部署的所有实例共享同一份服务器缓存。平台的三个网页应用都在使用。"
+      },
+      "designTokens": {
+        "role": "设计令牌",
+        "language": "CSS、JSON",
+        "description": "项目自身网站所用的颜色和字体栈，以 Tailwind CSS v4 主题变量的形式提供。本站、EPUB Web 和漫画阅读器的网站共用它们；平台并不使用。"
+      },
+      "epubWeb": {
+        "role": "转换工具",
+        "language": "TypeScript、Go",
+        "description": "一个网页应用，可以用页面图片生成固定版式的 EPUB 或 CBZ 归档，也可以从 EPUB 中提取图片。可以在 epub.publira.dev 打开，也可以自行运行它的容器镜像。"
       }
     }
   },
@@ -89,7 +114,7 @@
     "features": {
       "multiTenant": {
         "title": "从设计之初就支持多租户",
-        "body": "每家出版社都以自己的品牌和域名运营。平台控制台 (不运行它的部署则使用 publiractl) 在此之上统一管理各租户、租户的读者，以及整个部署共享的设置。"
+        "body": "每家出版社都以自己的品牌和域名运营。平台控制台在此之上统一管理各租户、租户的读者，以及整个部署共享的设置。不运行平台控制台的部署，则用 publiractl 管理租户和这些共享设置。"
       },
       "console": {
         "title": "用一个控制台管理全部作品",
@@ -101,11 +126,11 @@
       },
       "payments": {
         "title": "通过自选的支付服务销售付费章节",
-        "body": "租户在网页端通过 Stripe、PAY.JP、PayPay、Paidy 中已设置的服务销售，设置了多家时由读者在结账时选择；在应用内通过 App Store 和 Google Play 销售：章节可以买断也可以租阅，可以按卷打包出售，也可以把系列剩余的章节以打包优惠一次售出，还能按预先安排的活动价格销售。只有支付服务确认付款后才会记录购买；工作人员可以全额或部分退款，全额退款或发生争议时，该章节会恢复为未购买状态。还可以按时间段把购买记录与支付服务和应用商店的记录对账。"
+        "body": "租户在网页端通过 Stripe、PAY.JP、PayPay、Paidy 中已设置的服务销售，设置了多家时由读者在结账时选择：章节可以买断也可以租阅，可以按卷打包出售，也可以把系列剩余的章节以打包优惠一次售出，还能按预先安排的活动价格销售。在应用内还可以通过 App Store 和 Google Play 销售买断的章节。只有支付服务确认付款后才会记录购买；工作人员可以对网页端的购买全额或部分退款，全额退款或发生争议时，该章节会恢复为未购买状态。还可以按时间段把购买记录与支付服务和应用商店的记录对账。"
       },
       "plansAndCoins": {
         "title": "订阅方案与代币",
-        "body": "租户还可以通过 Stripe、App Store 或 Google Play 销售按周期计费的订阅方案，开放整个作品目录、部分品牌或部分系列；订阅被取消或因未付款而终止后，这些章节会重新锁定。订阅者支付的金额会在版税明细中分配给作者。在平台允许的情况下，读者可以在网页端或应用内购买由租户自行命名的代币包，用代币支付章节，无需每次都进入付款页面；代币在租户设定的天数后过期。"
+        "body": "租户还可以通过 Stripe、App Store 或 Google Play 销售按周期计费的订阅方案，开放整个作品目录、部分品牌或部分系列；订阅被取消或因未付款而终止后，这些章节会重新锁定。订阅者通过 Stripe 支付的金额会在版税明细中分配给作者。在平台允许的情况下，读者可以在网页端或应用内购买由租户自行命名的代币包，用代币支付章节，无需每次都进入付款页面；代币在租户设定的天数后过期。"
       },
       "promotionsAndTips": {
         "title": "优惠码与打赏",
@@ -129,7 +154,7 @@
       },
       "taxAndReceipts": {
         "title": "税费设置与以租户名义开具的收据",
-        "body": "租户可以设置价格所含的税率，以及每月结算版税时从作者版税中代扣的比例。新的税率从下一笔购买起生效。每次购买和打赏后，读者都会收到以租户填写的名称和合格发票登记编号开具的邮件收据。"
+        "body": "租户可以设置价格所含的税率，以及每月结算版税时从作者版税中代扣的比例。新的税率从下一笔购买起生效。每次在网页端购买和打赏后，读者都会收到以租户填写的名称和合格发票登记编号开具的邮件收据。"
       },
       "reports": {
         "title": "销售与读者报表",
@@ -137,7 +162,7 @@
       },
       "ageRatings": {
         "title": "按租户自定的规则执行年龄分级",
-        "body": "R15 和 R18 作品在所有列表中都会标示，在读者确认之前保持隐藏，并根据账户登记的出生日期、按各租户选择的验证规则限制访问。这些作品另有独立的排行榜，只有有权查看的读者才能打开。"
+        "body": "R15 和 R18 作品在所有列表中都会标示，在读者确认年龄之前不会出现在首页、搜索结果和推荐中，并根据账户登记的出生日期、按各租户选择的验证规则限制访问。这些作品另有独立的排行榜，只有有权查看的读者才能打开。"
       },
       "comments": {
         "title": "评论及其审核队列",
@@ -149,7 +174,7 @@
       },
       "notifications": {
         "title": "通过多种渠道通知读者",
-        "body": "读者可以针对所关注内容的新章节、自己的评论和公告，分别选择通过站内通知、邮件、浏览器的 Web Push 通知，还是点击后直接在应用中打开该章节的手机推送通知来接收。工作人员可以把公告发给所有读者，也可以只发给关注某个系列、持有某个订阅方案或在一定天数内注册的读者，并选择立即投放或预约时间，还能看到送达了多少人、多少人已读。"
+        "body": "读者可以针对所关注内容的新章节、自己的评论和公告，分别选择通过站内通知、邮件、浏览器的 Web Push 通知，还是点击后直接在应用中打开该章节的手机推送通知来接收。关于自己评论的通知只会送达站内通知和邮件。工作人员可以把公告发给所有读者，也可以只发给关注某个系列、持有某个订阅方案或在一定天数内注册的读者，并选择立即投放或预约时间，还能看到送达了多少人、多少人已读。"
       },
       "mail": {
         "title": "清晰易读的邮件",
@@ -161,7 +186,7 @@
       },
       "auditLog": {
         "title": "各租户独立的审计日志",
-        "body": "记录谁在何时做了什么、结果如何，可按时间段、操作或操作者筛选，日期按租户所在时区的日历日计算，任意时间段都可以下载为 CSV。记录一经写入，各进程连接所用的数据库角色都无法修改或删除。"
+        "body": "记录谁在何时做了什么、结果如何，可按时间段、操作或操作者筛选，日期按租户所在时区的日历日计算，每次最多可以把 366 天的记录下载为 CSV。记录一经写入，各进程连接所用的数据库角色都无法修改或删除。"
       },
       "integrations": {
         "title": "连接自有系统的 API 密钥与 Webhook",
@@ -169,7 +194,7 @@
       },
       "databaseRoles": {
         "title": "按角色分离的数据库访问",
-        "body": "面向读者的 API、两个控制台和每个后台任务都以各自的角色连接 PostgreSQL，并由行级安全策略隔离各租户的数据。"
+        "body": "面向读者的 API、两个控制台和 worker 都以各自的角色连接 PostgreSQL；面向读者的 API 和租户控制台所用的角色受行级安全策略限制，只能访问对应租户的数据行。"
       },
       "storage": {
         "title": "对象存储与图片分发",
@@ -177,7 +202,7 @@
       },
       "cache": {
         "title": "支持多实例的缓存",
-        "body": "\"use cache\"、ISR、Route Handler、fetch 和 next/image 的结果都通过 Redis 共享，因此同一部署可以运行多个实例。"
+        "body": "\"use cache\"、ISR、Route Handler 和 fetch 的结果都通过 Redis 共享，因此同一部署可以运行多个实例。"
       },
       "offline": {
         "title": "从容应对网络中断",
@@ -556,8 +581,8 @@
         }
       }
     },
-    "processes": "一个 {#code}publira server{/code} 进程承载公开、管理和平台三个命名空间，并为读者端和控制台两个源分发图片。以 {#code}--role{/code} 启动可以拆分角色：{#code}--role storefront{/code} 的进程只承接租户的域名，只持有面向读者的数据库登录凭据，还可以从 PostgreSQL 热备库读取已发布的作品目录；{#code}--role admin,platform{/code} 的进程则负责两个控制台。同一个二进制文件提供的 {#code}publira worker{/code} 负责投递邮件和推送通知，并运行所有定时任务：发布到期的章节、处理免费期的开始和结束、为每个租户切换日历日、重建排行榜、结算版税月份，以及清除超过保留期限的数据。部署所需的调度只靠它就够了；多个 worker 可以用 {#code}--queue{/code} 分担队列，在单台主机上也可以用 {#code}publira server --with-worker{/code} 将两者合并为一个进程运行。可选的 {#code}email-renderer{/code} 负责生成每封邮件的 HTML 部分，{#code}publiractl{/code} 负责数据库迁移、创建数据库角色和部署的初始设置，也可以手动运行 worker 的任意任务。",
-    "tracing": "每一层都接入了 {#strong}OpenTelemetry{/strong}，一次浏览器请求就是一条完整的链路：Next.js 的根 span、SSR 期间发出的 Connect RPC、Go 端同名的 span，以及其下的 {#code}db.query{/code} 子 span。可以接入你现有的任何 collector，也可以不启用追踪 (默认关闭)。两个 Go 进程还会导出 OpenTelemetry 指标，同样需要启用后才会导出。"
+    "processes": "一个 {#code}publira server{/code} 进程承载公开、管理和平台三个命名空间，并为读者端和控制台两个源分发图片。以 {#code}--role{/code} 启动可以拆分角色：{#code}--role storefront{/code} 的进程只承接租户的域名，只持有面向读者的数据库登录凭据，还可以从 PostgreSQL 热备库读取已发布的作品目录；{#code}--role admin,platform{/code} 的进程则负责两个控制台。同一个二进制文件提供的 {#code}publira worker{/code} 负责投递邮件和推送通知，并运行所有定时任务：发布到期的章节、处理免费期的开始和结束、为每个租户切换日历日、重建排行榜、结算版税月份，以及清除超过保留期限的数据。部署所需的调度只靠它就够了；多个 worker 可以用 {#code}--queue{/code} 分担队列，在单台主机上也可以用 {#code}publira server --with-worker{/code} 将两者合并为一个进程运行。可选的 {#code}email-renderer{/code} 负责生成每封邮件的 HTML 部分，{#code}publiractl{/code} 负责数据库迁移、创建数据库角色和部署的初始设置，也可以手动运行 worker 的维护任务。",
+    "tracing": "Next.js 应用和两个 Go 进程都接入了 {#strong}OpenTelemetry{/strong}，一次浏览器请求就是一条完整的链路：Next.js 的根 span、SSR 期间发出的 Connect RPC、Go 端同名的 span，以及其下的 {#code}db.query{/code} 子 span。可以接入你现有的任何 collector，也可以不启用追踪 (默认关闭)。两个 Go 进程还会导出 OpenTelemetry 指标，同样需要启用后才会导出。"
   },
   "requirements": {
     "title": "运行环境要求",
@@ -587,7 +612,7 @@
       },
       "search": {
         "name": "OpenSearch 或 Elasticsearch",
-        "purpose": "供需要按相关度排序作品搜索结果的部署使用，每个节点都需要安装 analysis-kuromoji 和 analysis-icu 插件。不使用时，搜索由 PostgreSQL 完成。"
+        "purpose": "供需要按相关度排序作品搜索结果的部署使用，官方镜像中的引擎可以直接使用。不使用时，搜索由 PostgreSQL 完成。"
       },
       "payments": {
         "name": "支付服务",
@@ -616,10 +641,10 @@
   "libraries": {
     "metadata": {
       "title": "库",
-      "description": "在 Publira 开发中诞生、无需平台即可使用的独立库：无头 React 漫画阅读器、处理 EPUB 3 的 Go 库，以及纯 Dart 实现的 Unicode MessageFormat 2.0。"
+      "description": "Publira 公开发布、无需平台即可使用的库：无头 React 漫画阅读器、处理 EPUB 3 的 Go 库、纯 Dart 实现的 Unicode MessageFormat 2.0、类型化消息目录、基于 Redis 的 Next.js 缓存处理器，以及设计令牌。EPUB Web 和阅读器的演示可以直接在浏览器中打开。"
     },
     "title": "可独立使用的软件库",
-    "lead": "均采用 Apache-2.0 许可证，都在 Publira 中实际使用，使用其中任何一个都无需引入整个平台。",
+    "lead": "均采用 Apache-2.0 许可证，使用其中任何一个都无需引入整个平台。除设计令牌外，都在 Publira 的生产环境中实际使用。",
     "documentation": "阅读文档",
     "install": "安装",
     "comicViewer": {
@@ -632,11 +657,12 @@
         "direction": "日式漫画默认从右向左阅读，欧美漫画可设为从左向右，内置滑动、点击和键盘翻页。",
         "resolvePage": "通过 resolvePage() 延迟加载页面元数据，适用于长篇文档和会过期的签名 URL。"
       },
-      "note": "尚未发布 1.0：在 0.x 系列中，补丁版本会尽量保持兼容，次版本则可能变更公开 API。升级前请阅读变更日志。",
+      "note": "自 1.0.0 起遵循语义化版本：公开 API 的破坏性变更只会出现在主版本中，并且都会在变更日志中标明。需要 React 19 或更高版本。",
       "links": {
         "npm": "npm",
-        "demo": "Demo with core.css",
-        "demoTailwind": "Demo with Tailwind only"
+        "changelog": "变更日志",
+        "demo": "使用 default.css 的演示",
+        "demoTailwind": "使用 Tailwind CSS 的演示"
       }
     },
     "epub": {
@@ -652,23 +678,97 @@
       "note": "生成的出版物可以通过仓库附带的脚本，用 W3C 官方的 EPUBCheck 进行检查，该工具会缓存在 .tools/ 下。",
       "links": {
         "pkgGoDev": "pkg.go.dev",
-        "demo": "Demo"
+        "epubWeb": "EPUB Web (用它构建的应用)"
       }
     },
     "messageFormat": {
-      "tagline": "符合 LDML 48.2 的 Unicode MessageFormat 2.0 纯 Dart 实现，用于格式化移动客户端的消息。",
+      "tagline": "Unicode MessageFormat 2.0 的纯 Dart 实现，用于格式化移动客户端的消息。",
       "points": {
         "pureDart": "纯 Dart 实现，不依赖 Flutter，在服务器、命令行和 Flutter 应用中都能运行。",
-        "conformance": "通过 MessageFormat 工作组一致性测试套件 (LDML48.2) 的全部 461 个用例，无一跳过，并在 CI 中随每次变更运行。",
+        "conformance": "注册 messageformat_datetime 的日期和时间函数后，可通过 MessageFormat 工作组一致性测试套件的全部用例，无一跳过。该套件取自 Unicode CLDR 发布的副本，在 CI 中随每次变更运行。",
         "functions": "支持规范中标记为 Stable 的全部函数 (:string, :number, :integer, :offset, :currency, :percent)，可按所有 CLDR 区域设置格式化数字。",
-        "dateTime": "处于 Draft 阶段的日期和时间函数放在 messageformat_datetime 中，不格式化日期的应用无需打包其 CLDR 数据。",
+        "dateTime": "处于 Draft 阶段的日期和时间函数放在 messageformat_datetime 中，不格式化日期的应用无需打包其 CLDR 数据。由于仍是 Draft 函数，其选项和输出可能在次版本中变化。",
         "parts": "formatToParts 返回 sealed 类层次结构的片段，可用于生成带样式的文本等输出。",
         "errors": "格式化出错时不会抛出异常，而是将错误报告给回调并使用后备值；除默认函数外，还可以注册自定义函数。"
       },
-      "note": "尚未发布 1.0。遵循 LDML 48.2 (UTS #35 Part 9, tr35-78) 和 Unicode CLDR 48.2 数据，升级到更新版本的规范时会作为单独的版本发布。",
+      "note": "尚未发布 1.0。每个版本遵循特定版本的 LDML 和 Unicode CLDR，具体版本见 README；升级到更新版本的规范时会作为单独的版本发布。",
       "links": {
         "pubDev": "pub.dev",
         "dateTime": "pub.dev 上的 messageformat_datetime"
+      }
+    },
+    "intl": {
+      "tagline": "面向 JavaScript、React 和 Next.js App Router 的类型化消息目录，使用 Unicode MessageFormat 2。平台的网页应用和邮件模板通过它读取文案，本站也在使用。",
+      "points": {
+        "typed": "消息目录是应用自己的嵌套对象；bindMessages 返回的访问器，其键由 TypeScript 对照目录检查。",
+        "validation": "validateCatalogs 在构建时检查每条消息是否符合 MessageFormat 2，并将各区域设置的键和变量与第一个区域设置比对。",
+        "appRouter": "向 createServerMessages 传入目录加载器和区域设置解析器，即可得到供 App Router 使用的 getMessages 访问器和 Message 服务器组件。",
+        "richMessages": "formatRichMessage 用应用自己的元素渲染消息中的标记：顺序和嵌套由译文决定，元素及其 props 由应用提供。",
+        "client": "面向客户端组件的 provider 和 hooks 位于专门的入口，也可以只传入目录的一部分。"
+      },
+      "note": "这是一个 ESM 包。React 和 Next.js 是可选的 peer dependency，只有用到它们的入口才需要；支持的版本见 README。",
+      "links": {
+        "npm": "npm"
+      }
+    },
+    "nextCacheHandlers": {
+      "tagline": "把 Next.js 的两种服务器缓存都放到 Redis 上的缓存处理器，让自托管部署的所有实例共享缓存。平台的三个网页应用都在使用。",
+      "points": {
+        "both": "同时覆盖两项设置：cacheHandlers 负责 \"use cache\" 和 \"use cache: remote\"，cacheHandler 负责 ISR、Route Handler、fetch 和 unstable_cache。",
+        "images": "对于使用内置优化器的应用，同一个处理器还会保存 next/image 的结果。",
+        "redisProtocol": "任何支持 Redis 协议的服务器都可以使用，包括 Valkey。",
+        "keySpaces": "共用同一个 Redis 的应用，可以通过 PNCH_CACHE_APP 设置各自的前缀来区分键。",
+        "environment": "只通过环境变量配置；PNCH_REDIS_URL 还可以关闭缓存，此时每次读取都是未命中。"
+      },
+      "note": "需要 Next.js 16.3 或更高版本，以及兼容 Redis 的服务器。两项设置都要配置：只配置 cacheHandlers 时，ISR 一类的缓存仍然只保存在各个实例本地。",
+      "links": {
+        "npm": "npm"
+      }
+    },
+    "designTokens": {
+      "tagline": "项目自身的网站 (本站、EPUB Web 和漫画阅读器的网站) 共用的颜色和字体栈，以 Tailwind CSS v4 主题变量的形式提供。平台并不使用。",
+      "points": {
+        "roles": "定义 background、primary、destructive 等语义化颜色角色；用于填充的角色都配有对比度不低于 4.5:1 的前景色。",
+        "fonts": "为日文排版准备的无衬线和衬线字体栈，只列出读者平台上已经安装的字体，因此不会下载网页字体。",
+        "extends": "它是对 Tailwind 设计系统的扩展而非替代：间距、尺寸、圆角、阴影、字号和断点仍然使用 Tailwind 自带的。",
+        "dtcg": "令牌的源文件采用 Design Tokens Format Module 格式，并随包一起发布，供 Tailwind 以外的工具读取。",
+        "noBuild": "包内不含 JavaScript，theme.css 在发布时已经生成，使用时不需要额外的构建步骤。"
+      },
+      "note": "需要 Tailwind CSS v4：theme.css 使用的 @theme，Tailwind v3 无法识别。",
+      "links": {
+        "npm": "npm"
+      }
+    },
+    "applications": {
+      "title": "应用与演示",
+      "lead": "这里列出的内容都不需要安装到项目中。每一个都可以在浏览器中打开，其中的应用还可以用容器镜像自行运行。",
+      "kinds": {
+        "application": "应用",
+        "demo": "演示"
+      },
+      "items": {
+        "epubWeb": {
+          "name": "EPUB Web",
+          "body": "用页面图片、ZIP 或 CBZ 归档，或者一个文件夹，生成固定版式的 EPUB 或 CBZ 漫画归档；对已有的 EPUB，先检查它与阅读器的兼容性，再把图片提取为 ZIP 或 CBZ 文件。它基于 publira/epub 和漫画阅读器构建，镜像为 ghcr.io/publira/epub-web。",
+          "links": {
+            "open": "打开 EPUB Web",
+            "source": "源代码与运行方法"
+          }
+        },
+        "comicViewerDemo": {
+          "name": "漫画阅读器演示",
+          "body": "使用包内自带样式表 default.css 的 @publira/comic-viewer。",
+          "links": {
+            "open": "打开演示"
+          }
+        },
+        "comicViewerTailwindDemo": {
+          "name": "使用 Tailwind CSS 的漫画阅读器演示",
+          "body": "同一个阅读器，不使用该样式表，仅用 Tailwind CSS 的工具类设置样式。",
+          "links": {
+            "open": "打开演示"
+          }
+        }
       }
     }
   },
@@ -678,7 +778,7 @@
     "topics": {
       "health": {
         "title": "健康检查",
-        "body": "每个进程都通过普通 HTTP 响应 {#code}/livez{/code} 和 {#code}/readyz{/code}，可直接用于编排器的探针或可用性监控，Compose 文件也用它检查每个 Publira 进程。服务器和 worker 的就绪检查会列出检查过的每个数据库登录或服务以及失败的原因；网页应用在其服务的每个域名上都可访问，因此只返回状态，哪项检查失败则写入日志。"
+        "body": "每个进程都通过普通 HTTP 响应 {#code}/livez{/code} 和 {#code}/readyz{/code}，可直接用于编排器的探针或可用性监控，Compose 文件也用它检查每个 Publira 进程。服务器和 worker 的就绪检查会列出检查过的每个数据库登录以及失败的原因；网页应用在其服务的每个域名上都可访问，因此只返回状态，哪项检查失败则写入日志。"
       },
       "observability": {
         "title": "日志、指标与告警",

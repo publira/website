@@ -1,4 +1,5 @@
 import { Highlight } from "@sugar-high/react/core";
+import { tokenize as cssTokenize } from "sugar-high/lang/css";
 import {
   keywords as goKeywords,
   onCommentEnd as goOnCommentEnd,
@@ -58,6 +59,7 @@ const onDartLiteral = (current: string, index: number, code: string) => {
 // Only the languages the page shows are imported, so the rest of Sugar High's
 // registry stays out of the bundle.
 const languages = {
+  css: { tokenize: cssTokenize },
   dart: {
     keywords: dartKeywords,
     onCommentEnd: goOnCommentEnd,
