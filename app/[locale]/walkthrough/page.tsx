@@ -1,13 +1,9 @@
 import { formatRichMessage } from "@publira/intl/react";
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Fragment } from "react";
-import type { ReactNode } from "react";
 
 import { BrowserFrame } from "#components/browser-frame";
 import { GuideLinks } from "#components/guide-links";
-import { getGuideRenderers } from "#components/guide-renderers";
-import { Link } from "#components/localized-link";
 import { PageSection, PageShell } from "#components/page-shell";
 import { PhoneFrame } from "#components/phone-frame";
 import { code, strong } from "#components/rich-text";
@@ -47,10 +43,7 @@ type Screen = {
 
 type WalkthroughMessages = Messages["walkthrough"];
 
-type Actor = Exclude<
-  keyof WalkthroughMessages["example"]["actors"],
-  "roles" | "title"
->;
+type Actor = keyof WalkthroughMessages["actors"];
 
 // A path's key in the catalog is also its section's fragment, the same in
 // every locale.
@@ -192,7 +185,7 @@ const royalties: Path = {
     },
     {
       actor: "revenue",
-      guides: ["statementCsv"],
+      guides: ["statementCsv", "authorStatements"],
       key: "royalties.steps.statement",
       screen: { key: "admin.reports.views.statement", surface: "admin" },
     },
@@ -247,38 +240,6 @@ const branding: Path = {
 // of the links at the top of the page.
 const paths = [publishing, selling, royalties, branding] as const;
 
-// What the example is made of, from the publisher down to the one sale.
-const exampleFacts = [
-  "publisher",
-  "series",
-  "episode",
-  "sale",
-  "reports",
-] as const;
-
-// Everyone a step can name, the operator last.
-const actors = [
-  "editor",
-  "reader",
-  "revenue",
-  "admin",
-  "operator",
-] as const satisfies readonly Actor[];
-
-// Each party's part of the setup, in the order the last path meets it.
-const operatorSetup = ["tenant", "domain", "storage", "mail", "app"] as const;
-
-const publisherSetup = ["brand", "pages", "staff", "accounts"] as const;
-
-const nextPages = ["screenshots", "publishers", "gettingStarted"] as const;
-
-// The guides the running text names, each by a tag of its key.
-const inlineGuides = [
-  "authorStatements",
-  "gettingStarted",
-  "tenantStaff",
-] as const satisfies readonly GuideKey[];
-
 export const generateMetadata = async (): Promise<Metadata> => {
   const t = await getMessages();
 
@@ -288,38 +249,15 @@ export const generateMetadata = async (): Promise<Metadata> => {
   });
 };
 
-// The links the copy names, beside the guides the page resolves on a request.
-const links = {
-  publishers: (chunks: ReactNode) => (
-    <Link className="text-primary underline" href="/publishers">
-      {chunks}
-    </Link>
-  ),
-  screenshots: (chunks: ReactNode) => (
-    <Link className="text-primary underline" href="/screenshots">
-      {chunks}
-    </Link>
-  ),
-  code,
-  strong,
-};
+const renderers = { code, strong };
 
-const getRenderers = async () => ({
-  ...(await getGuideRenderers(inlineGuides)),
-  ...links,
-});
+type Translator = Awaited<ReturnType<typeof getMessages>>;
 
-// A part is handed what the page read once, rather than reading the catalog
-// and resolving the guides again for itself.
-interface PartProps {
-  readonly renderers: Awaited<ReturnType<typeof getRenderers>>;
-  readonly t: Awaited<ReturnType<typeof getMessages>>;
-}
-
-interface StepScreenProps extends Pick<PartProps, "t"> {
+interface StepScreenProps {
   /** What the step's text says the picture shows, for the enlarged view. */
   readonly caption: string;
   readonly screen: Screen;
+  readonly t: Translator;
 }
 
 /**
@@ -391,10 +329,11 @@ const StepScreen = ({ caption, screen, t }: StepScreenProps) => {
   );
 };
 
-interface StepItemProps extends PartProps {
+interface StepItemProps {
   /** The step's place in its path, counted from one. */
   readonly number: number;
   readonly step: Step;
+  readonly t: Translator;
 }
 
 /**
@@ -402,7 +341,7 @@ interface StepItemProps extends PartProps {
  * procedure. Where the step has a picture, the text is the picture's caption,
  * beside it on a wide screen and above it on a narrow one.
  */
-const StepItem = ({ number, renderers, step, t }: StepItemProps) => {
+const StepItem = ({ number, step, t }: StepItemProps) => {
   const text = (
     <>
       <h3 className="font-display text-foreground flex gap-3 text-xl">
@@ -416,7 +355,7 @@ const StepItem = ({ number, renderers, step, t }: StepItemProps) => {
           {t("walkthrough.step.who")}
         </dt>
         <dd className="text-foreground">
-          {t(`walkthrough.example.actors.${step.actor}.name`)}
+          {t(`walkthrough.actors.${step.actor}`)}
         </dd>
         <dt className="text-foreground mt-3 font-medium sm:mt-0">
           {t("walkthrough.step.action")}
@@ -455,105 +394,28 @@ const StepItem = ({ number, renderers, step, t }: StepItemProps) => {
   );
 };
 
-interface PathSectionProps extends PartProps {
-  /** What follows the steps, such as who else reads their result. */
-  readonly children?: ReactNode;
-  /** What has to be said before the first step. */
-  readonly notice?: ReactNode;
+interface PathSectionProps {
   readonly path: Path;
+  readonly t: Translator;
 }
 
 /** A path as a section: its steps, numbered in the order they are done. */
-const PathSection = ({
-  children,
-  notice,
-  path,
-  renderers,
-  t,
-}: PathSectionProps) => (
+const PathSection = ({ path, t }: PathSectionProps) => (
   <PageSection
     id={path.id}
     lead={t(`walkthrough.${path.id}.lead`)}
     title={t(`walkthrough.${path.id}.title`)}
   >
-    {notice}
     <ol className="mt-8 space-y-10">
       {path.steps.map((step, index) => (
-        <StepItem
-          key={step.key}
-          number={index + 1}
-          renderers={renderers}
-          step={step}
-          t={t}
-        />
+        <StepItem key={step.key} number={index + 1} step={step} t={t} />
       ))}
     </ol>
-    {children}
-  </PageSection>
-);
-
-interface SetupListProps<Key extends string> {
-  readonly keys: readonly Key[];
-  /** The text of the item `key` names. */
-  readonly text: (key: Key) => ReactNode;
-  readonly title: string;
-}
-
-/** One party's part of the setup, in a frame beside the other's. */
-const SetupList = <Key extends string>({
-  keys,
-  text,
-  title,
-}: SetupListProps<Key>) => (
-  <div className="border-border rounded-md border px-5 py-4">
-    <h4 className="text-foreground font-medium">{title}</h4>
-    <ul className="text-muted-foreground mt-3 list-disc space-y-2 pl-6 leading-relaxed">
-      {keys.map((key) => (
-        <li className="pl-1" key={key}>
-          {text(key)}
-        </li>
-      ))}
-    </ul>
-  </div>
-);
-
-const Example = ({ renderers, t }: PartProps) => (
-  <PageSection
-    id="example"
-    lead={t("walkthrough.example.lead")}
-    title={t("walkthrough.example.title")}
-  >
-    <ul className="text-muted-foreground max-w-3xl list-disc space-y-2 pl-6 leading-relaxed">
-      {exampleFacts.map((fact) => (
-        <li className="pl-1" key={fact}>
-          {formatRichMessage(t, `walkthrough.example.facts.${fact}`, renderers)}
-        </li>
-      ))}
-    </ul>
-    <h3 className="text-foreground mt-8 font-medium">
-      {t("walkthrough.example.actors.title")}
-    </h3>
-    <dl className="mt-3 grid max-w-3xl grid-cols-1 gap-x-6 leading-relaxed sm:grid-cols-[auto_1fr] sm:gap-y-3">
-      {actors.map((actor) => (
-        <Fragment key={actor}>
-          <dt className="text-foreground mt-3 font-medium first:mt-0 sm:mt-0">
-            {t(`walkthrough.example.actors.${actor}.name`)}
-          </dt>
-          <dd className="text-muted-foreground">
-            {t(`walkthrough.example.actors.${actor}.role`)}
-          </dd>
-        </Fragment>
-      ))}
-    </dl>
-    <p className="text-muted-foreground mt-6 max-w-3xl leading-relaxed">
-      {formatRichMessage(t, "walkthrough.example.actors.roles", renderers)}{" "}
-      {t("walkthrough.guidesNote")}
-    </p>
   </PageSection>
 );
 
 const Walkthrough = async () => {
-  const [t, renderers] = await Promise.all([getMessages(), getRenderers()]);
+  const t = await getMessages();
 
   return (
     <PageShell
@@ -587,64 +449,9 @@ const Walkthrough = async () => {
         </ol>
       </nav>
 
-      <Example renderers={renderers} t={t} />
-
-      <PathSection path={publishing} renderers={renderers} t={t} />
-      <PathSection path={selling} renderers={renderers} t={t} />
-      <PathSection
-        notice={
-          <p className="border-border text-foreground max-w-3xl rounded-md border px-4 py-3 leading-relaxed">
-            {t("walkthrough.royalties.boundary")}
-          </p>
-        }
-        path={royalties}
-        renderers={renderers}
-        t={t}
-      >
-        <p className="text-muted-foreground border-border mt-10 max-w-3xl border-t pt-8 leading-relaxed">
-          {formatRichMessage(t, "walkthrough.royalties.authors", renderers)}
-        </p>
-      </PathSection>
-      <PathSection path={branding} renderers={renderers} t={t}>
-        <div className="border-border mt-10 border-t pt-8">
-          <h3 className="text-foreground font-medium">
-            {t("walkthrough.branding.split.title")}
-          </h3>
-          <div className="mt-4 grid gap-4 sm:grid-cols-2">
-            <SetupList
-              keys={operatorSetup}
-              text={(item) =>
-                t(`walkthrough.branding.split.operator.items.${item}`)
-              }
-              title={t("walkthrough.branding.split.operator.title")}
-            />
-            <SetupList
-              keys={publisherSetup}
-              text={(item) =>
-                t(`walkthrough.branding.split.publisher.items.${item}`)
-              }
-              title={t("walkthrough.branding.split.publisher.title")}
-            />
-          </div>
-          <p className="text-muted-foreground mt-6 max-w-3xl leading-relaxed">
-            {formatRichMessage(t, "walkthrough.branding.split.more", renderers)}
-          </p>
-        </div>
-      </PathSection>
-
-      <PageSection id="next" title={t("walkthrough.next.title")}>
-        <ul className="text-muted-foreground max-w-3xl list-disc space-y-2 pl-6 leading-relaxed">
-          {nextPages.map((item) => (
-            <li className="pl-1" key={item}>
-              {formatRichMessage(
-                t,
-                `walkthrough.next.items.${item}`,
-                renderers
-              )}
-            </li>
-          ))}
-        </ul>
-      </PageSection>
+      {paths.map((path) => (
+        <PathSection key={path.id} path={path} t={t} />
+      ))}
     </PageShell>
   );
 };

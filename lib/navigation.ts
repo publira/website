@@ -9,7 +9,7 @@ export const navigation = ["docs", "libraries", "screenshots"] as const;
 export type NavigationKey = (typeof navigation)[number];
 
 /** The pages the footer lists after the navigation's, which the header has no room for. */
-const footerPages = ["walkthrough", "releases", "security"] as const;
+const footerPages = ["releases", "security"] as const;
 
 export type FooterNavigationKey = NavigationKey | (typeof footerPages)[number];
 
@@ -18,7 +18,6 @@ const paths = {
   releases: "/releases",
   screenshots: "/screenshots",
   security: "/security",
-  walkthrough: "/walkthrough",
 } as const satisfies Record<Exclude<FooterNavigationKey, "docs">, Page>;
 
 export interface NavigationItem {

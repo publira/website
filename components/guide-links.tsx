@@ -68,19 +68,23 @@ export const GuideLinks = async ({
     return null;
   }
 
+  // Where a translation lacks a heading, two guides of an article both lead to
+  // the article, which is listed once.
+  const listed = new Map(
+    keys.flatMap((key) => {
+      const link = links.get(key);
+
+      return link ? [[link.href, link] as const] : [];
+    })
+  );
+
   return (
     <ul className={`space-y-1 text-sm ${className}`}>
-      {keys.flatMap((key) => {
-        const link = links.get(key);
-
-        return link
-          ? [
-              <li key={key}>
-                <GuideAnchor link={link} locale={locale} />
-              </li>,
-            ]
-          : [];
-      })}
+      {[...listed].map(([href, link]) => (
+        <li key={href}>
+          <GuideAnchor link={link} locale={locale} />
+        </li>
+      ))}
     </ul>
   );
 };

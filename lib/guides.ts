@@ -48,7 +48,6 @@ export const guides = {
   creatingSeries: at("console/catalog/series", "creating-a-series"),
   creatingTenant: at("operations/tenants", "creating-a-tenant"),
   episodePages: at(consoleCatalogEpisodesPage, "adding-the-pages"),
-  gettingStarted: at("getting-started"),
   mobileBuilding: at("mobile-app/building"),
   objectStorage: at("operations/object-storage"),
   openMonth: at(consoleReportsAndRoyaltiesPage, "reading-the-open-month"),
