@@ -893,10 +893,10 @@
     "lead": "来到本页的有两类读者：一类运行着 Publira，需要知道某项修复是否与自己有关；另一类发现了问题，需要在不先公之于众的情况下报告。",
     "fixes": {
       "title": "如果你在运行 Publira",
-      "lead": "漏洞会在修复它的发布版本推出之后公开。安全公告、发布策略和发布说明都放在平台的仓库中，本页只指向它们。",
+      "lead": "漏洞会在修复它的发布版本推出之后公开。安全公告、发布策略和发布说明都放在平台的仓库中。",
       "steps": {
         "advisories": "阅读 publira/publira {#advisories}已发布的安全公告{/advisories}。每份公告都写明受影响的发布版本和修复它的发布版本。",
-        "supported": "确认{#supportedReleases}哪些发布版本会获得修复{/supportedReleases}。这一点以文档中的发布策略为准，本页不再重复。",
+        "supported": "确认{#supportedReleases}哪些发布版本会获得修复{/supportedReleases}。这一点以文档中的发布策略为准。",
         "notes": "在{#releases}发布版本列表{/releases}中找到包含该修复的发布版本，并阅读从你正在运行的版本到该版本之间每个发布版本的说明。",
         "upgrading": "按{#upgrading}升级指南{/upgrading}所述的方式升级：先备份，然后是迁移和数据库角色，最后是各个进程。"
       }

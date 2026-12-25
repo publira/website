@@ -893,10 +893,10 @@
     "lead": "來到這裡的讀者有兩種：一種是正在執行 Publira、需要知道某項修正是否與自己有關的人；另一種是發現了問題、需要在不先讓所有人知道的情況下回報的人。",
     "fixes": {
       "title": "如果你正在執行 Publira",
-      "lead": "漏洞要等到修正它的版本發布後才會揭露。安全性公告、版本政策和版本資訊都放在平台的儲存庫中，本頁只負責指向它們。",
+      "lead": "漏洞要等到修正它的版本發布後才會揭露。安全性公告、版本政策和版本資訊都放在平台的儲存庫中。",
       "steps": {
         "advisories": "閱讀 publira/publira {#advisories}已發布的安全性公告{/advisories}。每一則都會列出受影響的版本，以及修正該問題的版本。",
-        "supported": "確認{#supportedReleases}哪些版本會獲得修正{/supportedReleases}。這一點以文件中的版本政策為準，因此本頁不再重複。",
+        "supported": "確認{#supportedReleases}哪些版本會獲得修正{/supportedReleases}。這一點以文件中的版本政策為準。",
         "notes": "在{#releases}版本列表{/releases}中找到包含該修正的版本，並閱讀從你目前執行的版本到該版本之間每個版本的版本資訊。",
         "upgrading": "依照{#upgrading}升級指南{/upgrading}說明的方式升級：先備份，接著是資料庫遷移和資料庫角色，最後是各個處理程序。"
       }

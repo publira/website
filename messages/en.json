@@ -893,10 +893,10 @@
     "lead": "Two readers come here: someone who runs Publira and needs to know whether a fix concerns them, and someone who found a problem and needs to report it without telling everyone first.",
     "fixes": {
       "title": "If you run Publira",
-      "lead": "A vulnerability is disclosed once there is a release that fixes it. The advisory, the release policy, and the release notes all live with the platform's repository, and this page only points at them.",
+      "lead": "A vulnerability is disclosed once there is a release that fixes it. The advisory, the release policy, and the release notes all live with the platform's repository.",
       "steps": {
         "advisories": "Read the {#advisories}published security advisories{/advisories} of publira/publira. Each one names the releases it affects and the release that fixes it.",
-        "supported": "Check {#supportedReleases}which releases receive fixes{/supportedReleases}. The release policy in the documentation is the authority on that, so this page does not repeat it.",
+        "supported": "Check {#supportedReleases}which releases receive fixes{/supportedReleases}. The release policy in the documentation decides that.",
         "notes": "Find the release that carries the fix in the {#releases}list of releases{/releases}, and read the notes of every release between the one you run and that one.",
         "upgrading": "Upgrade the way {#upgrading}the upgrade guide{/upgrading} describes: the backup first, then the migrations and the database roles, then the processes."
       }
