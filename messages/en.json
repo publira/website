@@ -896,7 +896,8 @@
     "terms": "Terms of Use",
     "seedData": "Every screenshot on this page is the development seed data, and the scenario seeds, that ship with the repository.",
     "releases": "Releases",
-    "security": "Security"
+    "security": "Security",
+    "brand": "Brand"
   },
   "guides": {
     "page": "Guide: {#article}{$title}{/article}",
@@ -937,6 +938,53 @@
       "title": "Which policy applies where",
       "platform": "The release policy linked above belongs to the platform, publira/publira, and says nothing about the other repositories.",
       "others": "A library, an application, or this site follows the {#policy}organization's security policy{/policy} unless its repository carries a policy of its own. Under it, a repository that publishes releases without a support policy promises no particular release a fix, so report against the newest one, and a repository without releases is fixed on its main branch."
+    }
+  },
+  "brand": {
+    "metadata": {
+      "title": "Brand",
+      "description": "How to write Publira's name, and the colors of the project's own sites."
+    },
+    "title": "The name and the colors",
+    "lead": "For anyone preparing an article, a listing, or an integration page about Publira: how the name is written, and the colors the project's own sites use.",
+    "name": {
+      "title": "Writing the name",
+      "lead": "The project and its platform share one name.",
+      "rule": "The project writes {#code}Publira{/code} as one word, with a capital P and the rest in lowercase: no space, no hyphen, no capital inside it. Lowercase belongs to the names of repositories and packages, which are written exactly as they are published.",
+      "otherLanguages": "In Japanese, Korean, and Chinese text the name stays in Latin letters, as this site's pages in those languages write it.",
+      "correct": {
+        "title": "As the project writes it",
+        "items": {
+          "project": "The project and the platform, in running text and in headings.",
+          "repository": "The platform's repository, as GitHub writes it.",
+          "package": "A package, in lowercase with its scope, as it is published."
+        }
+      },
+      "incorrect": {
+        "title": "Not how the project writes it",
+        "items": {
+          "capitals": "All capitals.",
+          "hyphen": "A hyphen inside the name.",
+          "space": "A space or a second capital inside the name.",
+          "lowercase": "Lowercase for the project in running text. Lowercase is for a repository or a package."
+        }
+      },
+      "license": "Publira's repositories are licensed under the Apache License 2.0. Section 6 of that license says it does not grant permission to use the licensor's trade names, trademarks, service marks, or product names, except as required for reasonable and customary use in describing the origin of the work and reproducing the content of the NOTICE file."
+    },
+    "colors": {
+      "title": "Colors",
+      "lead": "The palette of the project's own sites.",
+      "source": "The values come from {#tokens}@publira/design-tokens{/tokens}, the package that holds the colors and font stacks the project's own sites share: this site, EPUB Web, and the comic viewer's site. Its token files, written in the Design Tokens Format Module, are the source of truth. Each color has a role, named for what it is for, and each role that paints a fill comes with a foreground for the text and icons on it, at a contrast ratio of at least 4.5:1.",
+      "roles": {
+        "background": "The page, and the text set directly on it.",
+        "surface": "An area raised slightly off the page, such as a section or a panel.",
+        "card": "A card.",
+        "primary": "Ai, an indigo: the main action, links, and the selected state.",
+        "secondary": "Shu, a vermilion: the second brand color, used sparingly.",
+        "accent": "A quiet highlight, such as hover and the current item.",
+        "muted": "A subdued fill. Its foreground is also the color of secondary text.",
+        "border": "Hairlines and dividers."
+      }
     }
   },
   "releases": {
