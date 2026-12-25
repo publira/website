@@ -6,6 +6,7 @@ import path from "node:path";
 import { imageSize } from "image-size";
 
 import { docsBranch, docsRepository } from "#lib/docs-path";
+import { referenceSourcePaths } from "#lib/docs-reference";
 import {
   isDocsScopeLimited,
   readPublishedReleases,
@@ -20,6 +21,7 @@ import type {
   DocsImageSize,
   DocsSnapshot,
   DocsSnapshotEntry,
+  DocsSnapshotSource,
 } from "#lib/docs-snapshot";
 
 // Reads publication metadata from GitHub Releases and documentation trees
@@ -110,6 +112,28 @@ const listEntries = async (commit: string): Promise<DocsSnapshotEntry[]> => {
     const [, type, sha = ""] = info.split(" ");
 
     return type === "blob" ? [{ path: entry.slice("docs/".length), sha }] : [];
+  });
+};
+
+/**
+ * Which of the reference index's files and directories a commit has. Trees
+ * are in the partial clone already, so this asks the remote for nothing.
+ */
+const listSources = async (commit: string): Promise<DocsSnapshotSource[]> => {
+  const output = await gitText([
+    "ls-tree",
+    "-z",
+    commit,
+    "--",
+    ...referenceSourcePaths,
+  ]);
+
+  return output.split("\0").flatMap((line) => {
+    // `<mode> <type> <sha>\t<path>`
+    const [info = "", entry = ""] = line.split("\t");
+    const [, type] = info.split(" ");
+
+    return type === "blob" || type === "tree" ? [{ path: entry, type }] : [];
   });
 };
 
@@ -222,13 +246,20 @@ const main = async () => {
   const head = branch.trim();
   const nextTree = await gitText(["rev-parse", `${head}:docs`]);
 
-  const versions = await selectDocsVersions({
+  const selected = await selectDocsVersions({
     listEntries,
     published,
     head,
     limited: isDocsScopeLimited(process.env),
     refs: await listReleaseRefs(),
   });
+
+  const versions = await Promise.all(
+    selected.map(async (version) => ({
+      ...version,
+      sources: await listSources(version.commit),
+    }))
+  );
 
   const entries = versions.flatMap((version) => version.entries);
 

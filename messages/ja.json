@@ -860,6 +860,72 @@
     "sectionLink": {
       "label": "セクション「{$section}」へのリンク",
       "copiedNotice": "セクションへのリンクをクリップボードにコピーしました"
+    },
+    "reference": {
+      "title": "リファレンス",
+      "description": "Publira {$version}のコマンド、設定、APIコントラクト、Webhookイベントが定義されている場所の一覧です。リンクはどれもそのバージョンのものを指します。",
+      "lead": "ガイドは作業のやり方を説明します。このページは、フラグ、環境変数、プロシージャ、イベントなどの名前がすでに手元にあり、それを定義している場所を知りたい読者のためのものです。",
+      "scope": {
+        "release": "リンク先はすべて{$version}のものです。このバージョンのガイドか、このバージョンのドキュメントの読み込み元であるタグ{#code}{$ref}{/code}の時点の{#repository}publira/publira{/repository}のファイルです。",
+        "next": "リンク先はすべて開発版のものです。{#code}next{/code}のガイドか、{#repository}publira/publira{/repository}の{#code}{$ref}{/code}にあるファイルで、こちらはまだリリースされていない変更を含むことがあります。"
+      },
+      "sourceLanguage": "リポジトリのファイルは英語で書かれています。",
+      "english": "英語",
+      "missing": {
+        "guide": "{$version}のドキュメントには、これについての説明がありません。",
+        "source": "リポジトリの{#code}{$ref}{/code}には{#code}{$path}{/code}がありません。"
+      },
+      "sections": {
+        "operating": {
+          "title": "環境の運用",
+          "body": "オペレーター向けです。環境をセットアップして保守するコマンドと、各プロセスが起動時に読むものを扱います。"
+        },
+        "integrating": {
+          "title": "連携のためのインターフェース",
+          "body": "環境の外にあるシステムが土台にするものです。そのシステムが呼び出すAPIと、環境がそのシステムに送るイベントがあります。"
+        },
+        "internal": {
+          "title": "内部サービス",
+          "body": "環境を構成するプロセスどうしのコントラクトで、一緒にリリースされ、一緒に変わります。環境の外から呼び出すことは想定していません。ログやネットワークのルールで見かけた名前を、上のインターフェースと区別できるように掲載しています。"
+        }
+      },
+      "groups": {
+        "commands": "publiractl",
+        "configuration": "各プロセスの設定",
+        "api": "APIコントラクトと認証",
+        "webhooks": "Webhookのイベントと配信",
+        "services": "サービスコントラクト"
+      },
+      "items": {
+        "publiractl": "すべてのコマンドと、そのフラグ、終了のしかた。",
+        "installing": "最初のインストールで使うコマンドと、その実行順。",
+        "upgrading": "アップグレードで実行するコマンドと、そのタイミング。",
+        "runningJobs": "メンテナンスジョブを手動で実行する方法と、繰り返し実行しても安全なジョブ。",
+        "deploy": "環境で動かすものと、最小構成の環境で各プロセスに設定する環境変数。",
+        "server": "publira serverとpublira workerのフラグと環境変数。",
+        "storefront": "読者向けサイトであるweb-storefrontの環境変数。",
+        "admin": "テナントのコンソールであるweb-adminの環境変数。",
+        "platform": "プラットフォームコンソールであるweb-platformの環境変数。",
+        "emailRenderer": "HTMLメールを生成する任意のプロセス、email-rendererの動かし方。",
+        "imageServer": "画像処理サービスであるimage-serverの環境変数。",
+        "processes": "環境を構成するプロセスと、それらが依存するサービス。",
+        "composeEnv": "Composeファイルが.envから読む変数。",
+        "apiKeys": "管理APIを呼び出すシステムのためのキーの作成と、キーでできること。",
+        "apiRequests": "リクエストでキーを渡してテナントを指定する方法と、キーに対して返されるエラー。",
+        "adminApi": "キーで呼び出す管理API、publira.admin.v1のプロシージャとフィールド。",
+        "publicApi": "テナントのモバイルアプリや、環境を土台に作られたそのほかのものが呼び出す公開API、publira.v1のプロシージャとフィールド。",
+        "sharedTypes": "APIが共有するメッセージ、publira.types.v1。",
+        "publicApiPromise": "以前のリリースに合わせてビルドされたアプリに対して、公開APIが約束すること。",
+        "contractRules": "コントラクトがリリース間でどう変わりうるかと、定義が従う規約。",
+        "webhookEndpoints": "配信の送信先となるURLの追加、テスト、削除。",
+        "webhookEvents": "エンドポイントに送られうるイベント。",
+        "webhookBody": "配信のボディのフィールド。",
+        "webhookVerifying": "配信が環境から送られたものであることの確認。",
+        "webhookRetries": "失敗した配信が再送されるタイミングと、手動での再送。",
+        "platformApi": "プラットフォームコンソールが呼び出すpublira.platform.v1。",
+        "emailApi": "サーバーがemail-rendererに対して呼び出すpublira.email.v1。",
+        "imageApi": "サーバーが画像処理サービスに対して呼び出すpublira.image.v1。"
+      }
     }
   },
   "codeBlock": {

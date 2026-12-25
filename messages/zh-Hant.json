@@ -860,6 +860,72 @@
     "sectionLink": {
       "label": "「{$section}」小節的連結",
       "copiedNotice": "已將小節連結複製到剪貼簿"
+    },
+    "reference": {
+      "title": "參考資料",
+      "description": "Publira {$version} 的指令、設定、API 合約和 Webhook 事件定義在哪裡，每一項都連結到該版本。",
+      "lead": "指南說明如何完成一項工作。本頁則是為手上已經有某個名稱 (例如旗標、環境變數、程序或事件)、想找到其定義所在的讀者準備的。",
+      "scope": {
+        "release": "每個連結都指向 {$version}：該版本的指南，或 {#repository}publira/publira{/repository} 在 {#code}{$ref}{/code} 的檔案；此版本的文件就是從這個標籤讀取的。",
+        "next": "每個連結都指向開發版本：{#code}next{/code} 下的指南，或 {#repository}publira/publira{/repository} 在 {#code}{$ref}{/code} 上的檔案，其中可能包含尚未發布的變更。"
+      },
+      "sourceLanguage": "儲存庫中的檔案以英文撰寫。",
+      "english": "英文",
+      "missing": {
+        "guide": "{$version} 的文件沒有涵蓋這一項。",
+        "source": "儲存庫在 {#code}{$ref}{/code} 沒有 {#code}{$path}{/code}。"
+      },
+      "sections": {
+        "operating": {
+          "title": "維運部署",
+          "body": "供營運人員參考：用來設定和維護部署的指令，以及每個處理程序啟動時讀取的內容。"
+        },
+        "integrating": {
+          "title": "整合介面",
+          "body": "部署以外的系統可以作為基礎的部分：它呼叫的 API，以及部署傳送給它的事件。"
+        },
+        "internal": {
+          "title": "內部服務",
+          "body": "部署自身各處理程序之間的合約，這些處理程序一起發布、一起變更。部署以外的任何東西都不應呼叫它們。把它們列在這裡，是為了讓你在日誌或網路規則中看到某個名稱時，能把它和上面的介面區分開來。"
+        }
+      },
+      "groups": {
+        "commands": "publiractl",
+        "configuration": "各處理程序的設定",
+        "api": "API 合約與驗證",
+        "webhooks": "Webhook 事件與傳送",
+        "services": "服務合約"
+      },
+      "items": {
+        "publiractl": "每個指令、其旗標，以及結束的方式。",
+        "installing": "首次部署時執行的指令，依執行順序排列。",
+        "upgrading": "升級時執行的指令，以及執行的時機。",
+        "runningJobs": "手動執行維護作業，以及哪些作業可以放心重複執行。",
+        "deploy": "一個部署會執行哪些東西，以及最小規模的部署在每個處理程序上設定的環境變數。",
+        "server": "publira server 和 publira worker 的旗標與環境變數。",
+        "storefront": "讀者網站 web-storefront 的環境變數。",
+        "admin": "租戶主控台 web-admin 的環境變數。",
+        "platform": "平台主控台 web-platform 的環境變數。",
+        "emailRenderer": "執行 email-renderer，也就是轉譯 HTML 郵件的選用處理程序。",
+        "imageServer": "圖片處理服務 image-server 的環境變數。",
+        "processes": "部署的各個處理程序，以及它們依賴的服務。",
+        "composeEnv": "Compose 檔案從 .env 讀取的變數。",
+        "apiKeys": "為呼叫管理 API 的系統建立金鑰，以及金鑰可以做什麼。",
+        "apiRequests": "請求如何帶上金鑰並指明租戶，以及金鑰會收到哪些錯誤回應。",
+        "adminApi": "管理 API publira.admin.v1 的程序與欄位，由金鑰呼叫。",
+        "publicApi": "公開 API publira.v1 的程序與欄位，由租戶的行動應用程式以及其他建構在部署之上的程式呼叫。",
+        "sharedTypes": "各 API 共用的訊息 publira.types.v1。",
+        "publicApiPromise": "公開 API 對依較早版本建置的應用程式所作的承諾。",
+        "contractRules": "合約在版本之間可以如何變更，以及這些定義遵循的慣例。",
+        "webhookEndpoints": "新增、測試和移除接收傳送的 URL。",
+        "webhookEvents": "可以傳送給端點的事件。",
+        "webhookBody": "每次傳送的本文所包含的欄位。",
+        "webhookVerifying": "確認某次傳送確實來自部署。",
+        "webhookRetries": "失敗的傳送何時會再次傳送，以及如何手動再次傳送。",
+        "platformApi": "publira.platform.v1，由平台主控台呼叫。",
+        "emailApi": "publira.email.v1，由伺服器向 email-renderer 呼叫。",
+        "imageApi": "publira.image.v1，由伺服器向圖片處理服務呼叫。"
+      }
     }
   },
   "codeBlock": {

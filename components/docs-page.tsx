@@ -27,6 +27,8 @@ import { getAbsoluteUrl } from "#lib/site";
 import { getPageUrl, getWebSiteId, organizationId } from "#lib/structured-data";
 
 interface VersionNoticeProps {
+  /** Where the newest release has the same thing: its first page, if unset. */
+  readonly href?: string;
   readonly latest: string;
   readonly version: string;
 }
@@ -34,11 +36,11 @@ interface VersionNoticeProps {
 const code = (chunks: ReactNode) => <code>{chunks}</code>;
 
 /** Where a page outside the newest release stands, and a way to the newest. */
-const VersionNotice = async ({ latest, version }: VersionNoticeProps) => {
+const VersionNotice = async ({ href, latest, version }: VersionNoticeProps) => {
   const t = await getMessages();
 
   const link = (chunks: ReactNode) => (
-    <Link className="text-primary underline" href={getDocsPath(latest)}>
+    <Link className="text-primary underline" href={href ?? getDocsPath(latest)}>
       {chunks}
     </Link>
   );
@@ -54,6 +56,8 @@ const VersionNotice = async ({ latest, version }: VersionNoticeProps) => {
     </p>
   );
 };
+
+export { VersionNotice as DocsVersionNotice };
 
 interface TranslatedInVersionNoticeProps {
   readonly slug: readonly string[];

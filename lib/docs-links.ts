@@ -21,6 +21,11 @@ export interface GuideLink {
   readonly language: Locale;
   /** The heading the link leads to, as the article words it. */
   readonly section?: string;
+  /**
+   * Set when the guide names a heading that the version's article does not
+   * have in any language, rather than one a translation words differently.
+   */
+  readonly sectionMissing?: true;
   /** The page's title, as the article words it. */
   readonly title: string;
 }
@@ -57,7 +62,7 @@ const findHeading = (
  * A page that was renamed is followed through its `redirect_from`. A heading
  * the article does not have leaves the link at the page.
  */
-const resolveGuideIn = async (
+export const resolveGuideIn = async (
   version: string,
   segment: string,
   locale: Locale,
@@ -88,13 +93,18 @@ const resolveGuideIn = async (
 
   const heading = findHeading(sourceHeadings, servedHeadings, guide.hash);
 
-  return heading
-    ? {
-        ...link,
-        href: `${path}#${encodeURIComponent(heading.id)}`,
-        section: heading.text,
-      }
-    : { ...link, href: path };
+  if (heading) {
+    return {
+      ...link,
+      href: `${path}#${encodeURIComponent(heading.id)}`,
+      section: heading.text,
+    };
+  }
+
+  // A translation that words its outline differently still has the section.
+  return sourceHeadings.some(({ id }) => id === guide.hash)
+    ? { ...link, href: path }
+    : { ...link, href: path, sectionMissing: true };
 };
 
 /**

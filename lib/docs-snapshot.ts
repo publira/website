@@ -29,11 +29,24 @@ export interface DocsSnapshotEntry {
   readonly sha: string;
 }
 
+/** A file or a directory of the repository that a version has. */
+export interface DocsSnapshotSource {
+  /** The path from the repository's root, such as `proto/README.md`. */
+  readonly path: string;
+  readonly type: "blob" | "tree";
+}
+
 export interface DocsSnapshotVersion {
   /** The commit the ref pointed at, which the images are loaded from. */
   readonly commit: string;
   /** The files under `docs/`. */
   readonly entries: readonly DocsSnapshotEntry[];
+  /**
+   * Which of the files and directories the reference index names exist at the
+   * commit, so that it links none a release does not have. Absent from a
+   * snapshot written before they were looked up.
+   */
+  readonly sources?: readonly DocsSnapshotSource[];
   /** `next`, or `vX.Y`: the URL segment. */
   readonly name: string;
   /** The branch or tag the version is read from. */

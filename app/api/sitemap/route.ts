@@ -9,6 +9,7 @@ import {
   latestVersion,
   nextVersion,
 } from "#lib/docs";
+import { docsReferenceSlug } from "#lib/docs-reference";
 import { getAbsoluteUrl, pages } from "#lib/site";
 
 // Served at `/sitemap.xml` through a rewrite, since a route at that path is
@@ -77,7 +78,22 @@ const getReleaseEntries = (
 
   const segments = version === current ? [latestVersion, version] : [version];
 
-  return segments.flatMap((segment) =>
+  // The reference index, which every version has in every locale.
+  const reference = segments.flatMap((segment) =>
+    routing.locales.map((locale) => {
+      const { canonical, languages } = getAlternates(
+        getDocsPath(segment, [docsReferenceSlug]),
+        locale
+      );
+
+      return {
+        alternates: toAbsoluteAlternates(languages),
+        url: getAbsoluteUrl(canonical),
+      };
+    })
+  );
+
+  const articles = segments.flatMap((segment) =>
     trees.flatMap(({ locale, tree }) =>
       (tree?.pages ?? []).map(({ published, slug, updated }) => {
         const { canonical, languages } = getAlternates(
@@ -94,6 +110,8 @@ const getReleaseEntries = (
       })
     )
   );
+
+  return [...articles, ...reference];
 };
 
 const getDocsEntries = () => {

@@ -144,6 +144,13 @@ export const getDocsVersions = (): readonly DocsVersion[] =>
   readSnapshot().versions.map(({ name, ref }) => ({ name, ref }));
 
 /**
+ * The files and directories of the repository that the reference index names
+ * and `version` has, or `null` when the snapshot was written without them.
+ */
+export const getDocsSources = (version: string) =>
+  findSnapshotVersion(version)?.sources ?? null;
+
+/**
  * Every published stable release, or `null` when the snapshot was written
  * without the list.
  */

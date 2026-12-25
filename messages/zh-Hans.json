@@ -860,6 +860,72 @@
     "sectionLink": {
       "label": "“{$section}”小节的链接",
       "copiedNotice": "小节链接已复制到剪贴板"
+    },
+    "reference": {
+      "title": "参考",
+      "description": "Publira {$version} 的命令、设置、API 契约和 Webhook 事件各自在哪里定义，每个链接都指向该版本。",
+      "lead": "指南说明如何完成一项任务。本页面向的是手头已经有一个名称 (例如某个标志、环境变量、过程或事件)，想找到其定义位置的读者。",
+      "scope": {
+        "release": "每个链接都指向 {$version}：该版本的指南，或 {#repository}publira/publira{/repository} 在 {#code}{$ref}{/code} 上的文件，本版本的文档就是从这个标签读取的。",
+        "next": "每个链接都指向开发版本：{#code}next{/code} 下的指南，或 {#repository}publira/publira{/repository} 在 {#code}{$ref}{/code} 上的文件，其中可能包含尚未发布的更改。"
+      },
+      "sourceLanguage": "仓库中的文件以英文撰写。",
+      "english": "英文",
+      "missing": {
+        "guide": "{$version} 的文档没有涉及这一项。",
+        "source": "仓库在 {#code}{$ref}{/code} 上没有 {#code}{$path}{/code}。"
+      },
+      "sections": {
+        "operating": {
+          "title": "运行部署",
+          "body": "面向运营人员：用于完成部署初始设置和日常维护的命令，以及各进程启动时读取的内容。"
+        },
+        "integrating": {
+          "title": "集成接口",
+          "body": "部署之外的系统可以依赖的内容：它调用的 API，以及部署发送给它的事件。"
+        },
+        "internal": {
+          "title": "内部服务",
+          "body": "部署自身各进程之间的契约，这些进程一同发布、一同变更。它们不供部署之外的任何系统调用。把它们列在这里，是为了在日志或网络规则中看到某个名称时，能把它与上面的接口区分开。"
+        }
+      },
+      "groups": {
+        "commands": "publiractl",
+        "configuration": "各进程的配置",
+        "api": "API 契约与身份验证",
+        "webhooks": "Webhook 事件与发送",
+        "services": "服务契约"
+      },
+      "items": {
+        "publiractl": "每个命令、它的标志，以及它如何退出。",
+        "installing": "首次安装所用的命令，按运行顺序排列。",
+        "upgrading": "升级时运行的命令，以及运行的时机。",
+        "runningJobs": "手动运行维护任务，以及哪些任务可以安全地重复运行。",
+        "deploy": "部署运行哪些组件，以及最小部署为每个进程设置的环境变量。",
+        "server": "publira server 和 publira worker 的标志与环境变量。",
+        "storefront": "读者网站 web-storefront 的环境变量。",
+        "admin": "租户控制台 web-admin 的环境变量。",
+        "platform": "平台控制台 web-platform 的环境变量。",
+        "emailRenderer": "运行 email-renderer，即渲染 HTML 邮件的可选进程。",
+        "imageServer": "图片处理服务 image-server 的环境变量。",
+        "processes": "部署的各个进程及其依赖的服务。",
+        "composeEnv": "Compose 文件从 .env 读取的变量。",
+        "apiKeys": "为调用管理 API 的系统创建密钥，以及密钥可以做什么。",
+        "apiRequests": "请求如何携带密钥并指定租户，以及使用密钥的请求会收到哪些错误。",
+        "adminApi": "密钥所调用的管理 API publira.admin.v1 的过程和字段。",
+        "publicApi": "公开 API publira.v1 的过程和字段，租户的移动应用以及基于部署构建的其他一切都调用它。",
+        "sharedTypes": "各 API 共用的消息 publira.types.v1。",
+        "publicApiPromise": "公开 API 对基于较早发布版本构建的应用所作的承诺。",
+        "contractRules": "契约在发布版本之间可以如何变更，以及这些定义遵循的约定。",
+        "webhookEndpoints": "添加、测试和删除接收发送的 URL。",
+        "webhookEvents": "端点可以收到的事件。",
+        "webhookBody": "每次发送的正文所含的字段。",
+        "webhookVerifying": "验证一次发送确实来自部署。",
+        "webhookRetries": "失败的发送何时重新发送，以及如何手动重新发送。",
+        "platformApi": "平台控制台调用的 publira.platform.v1。",
+        "emailApi": "服务器在 email-renderer 上调用的 publira.email.v1。",
+        "imageApi": "服务器在图片处理服务上调用的 publira.image.v1。"
+      }
     }
   },
   "codeBlock": {

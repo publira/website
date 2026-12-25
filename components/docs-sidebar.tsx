@@ -42,6 +42,7 @@ export const DocsSidebar = async ({ version: segment }: DocsSidebarProps) => {
         slug,
         title,
       }))}
+      referenceLabel={t("docs.reference.title")}
       segment={segment}
       version={version}
       versionLabel={t("docs.versionLabel")}

@@ -860,6 +860,72 @@
     "sectionLink": {
       "label": "Link to the section “{$section}”",
       "copiedNotice": "The link to the section is on the clipboard"
+    },
+    "reference": {
+      "title": "Reference",
+      "description": "Where the commands, settings, API contracts, and webhook events of Publira {$version} are defined, each linked at that version.",
+      "lead": "The guides explain how to do a task. This page is for a reader who already has a name in hand, such as a flag, an environment variable, a procedure, or an event, and wants the place that defines it.",
+      "scope": {
+        "release": "Every link leads to {$version}: a guide of this version, or a file of {#repository}publira/publira{/repository} at {#code}{$ref}{/code}, the tag this version's documentation was read from.",
+        "next": "Every link leads to the development version: a guide under {#code}next{/code}, or a file of {#repository}publira/publira{/repository} on {#code}{$ref}{/code}, which may hold changes that are not released yet."
+      },
+      "sourceLanguage": "The files of the repository are written in English.",
+      "english": "English",
+      "missing": {
+        "guide": "The documentation of {$version} does not cover this.",
+        "source": "The repository has no {#code}{$path}{/code} at {#code}{$ref}{/code}."
+      },
+      "sections": {
+        "operating": {
+          "title": "Running an install",
+          "body": "For an operator: the command that sets an install up and maintains it, and what each process reads when it starts."
+        },
+        "integrating": {
+          "title": "Integration surfaces",
+          "body": "What a system outside the install builds on: the APIs it calls, and the events the install sends to it."
+        },
+        "internal": {
+          "title": "Internal services",
+          "body": "Contracts between the install's own processes, which are released together and change together. Nothing outside the install is meant to call them. They are listed so that a name seen in a log or a network rule can be told apart from the surfaces above."
+        }
+      },
+      "groups": {
+        "commands": "publiractl",
+        "configuration": "Configuration of each process",
+        "api": "API contracts and authentication",
+        "webhooks": "Webhook events and delivery",
+        "services": "Service contracts"
+      },
+      "items": {
+        "publiractl": "Every command, its flags, and how it exits.",
+        "installing": "The commands of a first install, in the order they run.",
+        "upgrading": "The commands an upgrade runs, and when.",
+        "runningJobs": "Running a maintenance job by hand, and which jobs are safe to repeat.",
+        "deploy": "What an install runs, and the environment variables a minimal install sets on each process.",
+        "server": "The flags and environment variables of publira server and publira worker.",
+        "storefront": "The environment variables of web-storefront, the readers' site.",
+        "admin": "The environment variables of web-admin, the tenant console.",
+        "platform": "The environment variables of web-platform, the Platform Console.",
+        "emailRenderer": "Running email-renderer, the optional process that renders HTML mail.",
+        "imageServer": "The environment variables of image-server, the image processing service.",
+        "processes": "The processes of an install and the services they depend on.",
+        "composeEnv": "The variables the Compose file reads from .env.",
+        "apiKeys": "Creating a key for a system that calls the admin API, and what a key may do.",
+        "apiRequests": "How a request carries a key and names its tenant, and the errors a key is answered with.",
+        "adminApi": "The procedures and fields of the admin API, publira.admin.v1, which a key calls.",
+        "publicApi": "The procedures and fields of the public API, publira.v1, which a tenant's mobile app and anything else built on the install call.",
+        "sharedTypes": "The messages the APIs share, publira.types.v1.",
+        "publicApiPromise": "What the public API promises an app built against an earlier release.",
+        "contractRules": "How a contract may change between releases, and the conventions the definitions follow.",
+        "webhookEndpoints": "Adding, testing, and removing the URL that deliveries are sent to.",
+        "webhookEvents": "The events an endpoint can be sent.",
+        "webhookBody": "The fields of a delivery's body.",
+        "webhookVerifying": "Checking that a delivery came from the install.",
+        "webhookRetries": "When a failed delivery is sent again, and sending one again by hand.",
+        "platformApi": "publira.platform.v1, which the Platform Console calls.",
+        "emailApi": "publira.email.v1, which the server calls on email-renderer.",
+        "imageApi": "publira.image.v1, which the server calls on the image processing service."
+      }
     }
   },
   "codeBlock": {

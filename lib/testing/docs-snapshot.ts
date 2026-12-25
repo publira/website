@@ -1,4 +1,4 @@
-import type { DocsSnapshot } from "#lib/docs-snapshot";
+import type { DocsSnapshot, DocsSnapshotSource } from "#lib/docs-snapshot";
 
 /** A version of the documentation, as the files it has under `docs/`. */
 export interface SnapshotFixtureVersion {
@@ -8,6 +8,8 @@ export interface SnapshotFixtureVersion {
   readonly name: string;
   /** The branch or tag: `main`, or `vX.Y.Z`. */
   readonly ref: string;
+  /** The reference index's files and directories the version has. */
+  readonly sources?: readonly DocsSnapshotSource[];
 }
 
 /** A page with a title and a body, as the documentation writes one. */
@@ -29,7 +31,7 @@ export const createDocsSnapshot = (
     texts,
     imageSizes: {},
     nextTree: "tree",
-    versions: versions.map(({ files, name, ref }) => ({
+    versions: versions.map(({ files, name, ref, sources }) => ({
       commit: `${ref}-commit`,
       entries: Object.entries(files).map(([path, text]) => {
         const sha = `${ref}:${path}`;
@@ -40,6 +42,7 @@ export const createDocsSnapshot = (
       }),
       name,
       ref,
+      sources,
     })),
     ...extra,
   };
