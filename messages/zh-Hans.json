@@ -868,5 +868,9 @@
     "privacy": "隐私政策",
     "terms": "使用条款",
     "seedData": "本页所有截图均使用仓库附带的开发用种子数据和场景种子数据拍摄。"
+  },
+  "guides": {
+    "page": "指南：{#article}{$title}{/article}",
+    "section": "指南：{#article}{$title}：{$section}{/article}"
   }
 }

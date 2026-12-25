@@ -124,6 +124,18 @@ const readSnapshot = () => {
   return snapshot;
 };
 
+const treeCache = new Map<string, DocsTree | null>();
+
+/**
+ * Serves `source` in place of the file the fetch script wrote. A test hands
+ * the documentation it is about through here, so it needs neither the clone
+ * nor the network; the site itself never calls it.
+ */
+export const provideDocsSnapshot = (source: DocsSnapshot) => {
+  snapshot = source;
+  treeCache.clear();
+};
+
 const findSnapshotVersion = (version: string) =>
   readSnapshot().versions.find(({ name }) => name === version);
 
@@ -321,8 +333,6 @@ const toImage = (
     },
   ];
 };
-
-const treeCache = new Map<string, DocsTree | null>();
 
 /**
  * A version's pages and images in a locale, or `null` for a version that is

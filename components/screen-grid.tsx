@@ -2,6 +2,7 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 
 import { BrowserFrame } from "#components/browser-frame";
+import { GuideLinks } from "#components/guide-links";
 import { MailFrame } from "#components/mail-frame";
 import { PhoneFrame } from "#components/phone-frame";
 import { ScreenshotDialog } from "#components/screenshot-dialog";
@@ -134,6 +135,7 @@ export const ScreenGrid = async ({
                 <span className="text-muted-foreground mt-2 block text-sm leading-relaxed">
                   {screenshot.caption}
                 </span>
+                <GuideLinks className="mt-3" keys={screenshot.guides} />
               </figcaption>
             </figure>
           );

@@ -868,5 +868,9 @@
     "privacy": "隱私權政策",
     "terms": "使用條款",
     "seedData": "本頁所有截圖均以儲存庫附帶的開發用種子資料和情境種子資料拍攝。"
+  },
+  "guides": {
+    "page": "指南：{#article}{$title}{/article}",
+    "section": "指南：{#article}{$title}：{$section}{/article}"
   }
 }

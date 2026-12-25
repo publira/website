@@ -1,6 +1,7 @@
 import Image from "next/image";
 
 import { BrowserFrame } from "#components/browser-frame";
+import { GuideLinks } from "#components/guide-links";
 import { ScreenshotDialog } from "#components/screenshot-dialog";
 import { getMessages } from "#i18n/server";
 import type { Screenshot } from "#lib/screenshots";
@@ -56,6 +57,7 @@ export const ScreenshotCard = async ({
         <span className="text-muted-foreground mt-2 block text-sm leading-relaxed">
           {screenshot.caption}
         </span>
+        <GuideLinks className="mt-3" keys={screenshot.guides} />
       </figcaption>
     </figure>
   );

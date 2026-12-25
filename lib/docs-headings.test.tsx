@@ -129,12 +129,27 @@ describe(getHeadingFragment, () => {
 describe(getMarkdownHeadings, () => {
   it("lists the headings of the body, not the frontmatter, with their ids", async () => {
     await expect(getMarkdownHeadings(english)).resolves.toStrictEqual([
-      { depth: 2, id: "health-checks" },
-      { depth: 3, id: "probing" },
-      { depth: 2, id: "logs" },
-      { depth: 3, id: "what-to-alert-on" },
-      { depth: 2, id: "metrics" },
-      { depth: 3, id: "probing-1" },
+      { depth: 2, id: "health-checks", text: "Health checks" },
+      { depth: 3, id: "probing", text: "Probing" },
+      { depth: 2, id: "logs", text: "Logs" },
+      { depth: 3, id: "what-to-alert-on", text: "What to alert on" },
+      { depth: 2, id: "metrics", text: "Metrics" },
+      { depth: 3, id: "probing-1", text: "Probing" },
+    ]);
+  });
+
+  it("reads a heading's text out of its inline code and emphasis", async () => {
+    await expect(
+      getMarkdownHeadings(
+        article("## Setting `PUBLIRA_DATABASE_URL`", "### The *first* run")
+      )
+    ).resolves.toStrictEqual([
+      {
+        depth: 2,
+        id: "setting-publira_database_url",
+        text: "Setting PUBLIRA_DATABASE_URL",
+      },
+      { depth: 3, id: "the-first-run", text: "The first run" },
     ]);
   });
 });
