@@ -14,7 +14,7 @@ interface SiteFooterProps {
 
 export const SiteFooter = async ({ note }: SiteFooterProps) => {
   const [locale, t] = await Promise.all([getRootLocale(), getMessages()]);
-  const pages = getFooterNavigation(await getDocsLandingPath(locale));
+  const pages = getFooterNavigation(getDocsLandingPath(locale));
 
   return (
     <footer className="border-border bg-surface border-t">
