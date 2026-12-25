@@ -860,6 +860,24 @@
     "sectionLink": {
       "label": "Link to the section “{$section}”",
       "copiedNotice": "The link to the section is on the clipboard"
+    },
+    "search": {
+      "open": "Search",
+      "openLabel": "Search the documentation",
+      "title": "Search the documentation",
+      "scope": "Titles, headings, and text of {$version}, in the language you are reading.",
+      "inputLabel": "Search {$version}",
+      "placeholder": "A task, a setting, an identifier",
+      "hint": "Type what you are looking for: a task such as a refund, the name of a setting, or an identifier such as an environment variable. Every word has to appear in the same section.",
+      "loading": "Loading the index of {$version}…",
+      "error": "The search index could not be loaded. The pages and the navigation beside them still work.",
+      "retry": "Try again",
+      "noResults": "Nothing in {$version} has all of “{$query}”. Try fewer words, or another word for it.",
+      "results": "Sections found: {$count}",
+      "resultsLabel": "Sections found",
+      "page": "The page itself",
+      "english": "In English",
+      "close": "Close the search"
     }
   },
   "codeBlock": {

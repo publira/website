@@ -75,6 +75,116 @@ const readHeadings = async (markdown: string) => {
   return headings;
 };
 
+export interface DocsSection {
+  /** The text under the heading, up to the next one, code included. */
+  readonly body: string;
+  /** The heading as a reader sees it, or nothing before the first heading. */
+  readonly heading: string;
+  /** The `id` the rendered heading has, or nothing before the first one. */
+  readonly id: string;
+}
+
+/** A section while its text is being gathered, piece by piece. */
+interface CollectedSection {
+  body: string[];
+  heading: string;
+  id: string;
+}
+
+// The elements that end a line of text. A link or a code span inside a
+// sentence does not, which matters where words are written without spaces.
+const blockTags = new Set([
+  "blockquote",
+  "br",
+  "dd",
+  "div",
+  "dt",
+  "li",
+  "p",
+  "pre",
+  "td",
+  "th",
+  "tr",
+]);
+
+/**
+ * Collects the text of the tree by the heading it stands under. Each block
+ * ends a word, so that the cells of a table or the items of a list do not run
+ * together.
+ */
+const rehypeCollectSections =
+  (sections: CollectedSection[]) => () => (root: HtmlNode) => {
+    let current: CollectedSection = { body: [], heading: "", id: "" };
+
+    sections.push(current);
+
+    const visit = (node: HtmlNode) => {
+      if (headingDepths.get(node.tagName ?? "")) {
+        current = {
+          body: [],
+          heading: getNodeText(node).trim(),
+          id: String(node.properties?.id ?? ""),
+        };
+
+        sections.push(current);
+
+        return;
+      }
+
+      if (node.type === "text") {
+        current.body.push(node.value ?? "");
+      }
+
+      for (const child of node.children ?? []) {
+        visit(child);
+      }
+
+      if (blockTags.has(node.tagName ?? "")) {
+        current.body.push(" ");
+      }
+    };
+
+    visit(root);
+  };
+
+const readSections = async (markdown: string): Promise<DocsSection[]> => {
+  const sections: CollectedSection[] = [];
+
+  await compile(markdown, {
+    format: "md",
+    rehypePlugins: [...docsRehypePlugins, rehypeCollectSections(sections)],
+    remarkPlugins: docsRemarkPlugins,
+  });
+
+  return sections.flatMap(({ body, heading, id }) => {
+    const text = body.join("").replaceAll(/\s+/gu, " ").trim();
+
+    // The part before the first heading is a section only when it says
+    // something.
+    return heading || text ? [{ body: text, heading, id }] : [];
+  });
+};
+
+const sectionsCache = new Map<string, Promise<readonly DocsSection[]>>();
+
+/**
+ * A docs page's Markdown as the sections a reader can be sent to: the text
+ * before the first heading, then each heading with the text under it, in
+ * document order and with the ids the page renders.
+ */
+export const getMarkdownSections = (markdown: string) => {
+  const cached = sectionsCache.get(markdown);
+
+  if (cached) {
+    return cached;
+  }
+
+  const sections = readSections(markdown);
+  sectionsCache.set(markdown, sections);
+
+  return sections;
+};
+
 const headingsCache = new Map<string, Promise<readonly DocsHeading[]>>();
 
 /** The headings of a docs page's Markdown in document order, as it renders. */

@@ -91,6 +91,8 @@ publira/publira's webhook, `/api/webhooks/github`, handles the rest. A push to `
 
 An article's `h2` and `h3` headings each carry a link to themselves that also copies the URL (`components/section-link.tsx`), and `components/docs-toc.tsx` lists them as "On this page": beside the article from the `xl` breakpoint, where it marks the section being read, and as a disclosure above it on a narrower screen. The list is built from the same parse of the Markdown that gives the headings their ids (`lib/docs-headings.ts`), so the two cannot disagree.
 
+The search of a version (`components/docs-search-dialog.tsx`, opened from the sidebar or with Ctrl+K or ⌘K) runs in the browser against a static index. `lib/docs-search-index.ts` builds one index for each version and locale from the snapshot: every page the locale serves, the English articles it falls back to included and marked as English, cut into sections at their headings. `app/[locale]/docs/[version]/search-index.json/route.ts` prerenders it, and the browser asks for it only when the search is first opened. `searchDocs` in `lib/docs-search.ts` matches every word of a query as a substring, after folding case and character width, so it needs no word segmentation for Japanese, Korean, or Chinese and finds an identifier such as an environment variable inside a table or a code block. `latest` searches the index of the release it stands for and keeps the URLs without a version in its results.
+
 The build, the webhook, and the scheduled check use these environment variables:
 
 | Variable | What it is for |
