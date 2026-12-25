@@ -16,7 +16,8 @@
       "screenshots": "Screenshots"
     },
     "localeLabel": "Language",
-    "github": "GitHub"
+    "github": "GitHub",
+    "menuLabel": "Site menu"
   },
   "hero": {
     "title": "An open-source platform for distributing manga under your own brand.",

@@ -2,21 +2,16 @@ import { Suspense } from "react";
 
 import { LocaleMenu, LocaleMenuFallback } from "#components/locale-menu";
 import { Link } from "#components/localized-link";
+import { SiteMenu } from "#components/site-menu";
 import { getRootLocale } from "#i18n/locale";
 import type { Locale } from "#i18n/routing";
 import { routing } from "#i18n/routing";
 import { getMessages } from "#i18n/server";
 import { getDocsLandingPath } from "#lib/docs";
+import { getNavigation } from "#lib/navigation";
+import type { NavigationKey } from "#lib/navigation";
 
-// The docs link marks the section as current throughout the docs.
-const getNavigation = (docsHref: string) =>
-  [
-    { current: "true", href: docsHref, key: "docs" },
-    { current: "page", href: "/libraries", key: "libraries" },
-    { current: "page", href: "/screenshots", key: "screenshots" },
-  ] as const;
-
-type NavigationKey = ReturnType<typeof getNavigation>[number]["key"];
+const githubUrl = "https://github.com/publira/publira";
 
 /** A locale's name in its own language. */
 const autonym = (locale: string) =>
@@ -38,7 +33,13 @@ export const SiteHeader = async ({
     getMessages(),
   ]);
 
-  const navigation = getNavigation(await getDocsLandingPath(currentLocale));
+  const navigation = getNavigation(await getDocsLandingPath(currentLocale)).map(
+    ({ current, href, key }) => ({
+      current: key === section ? current : undefined,
+      label: t(`header.navigation.${key}`),
+      href,
+    })
+  );
 
   const menu = {
     label: t("header.localeLabel"),
@@ -64,14 +65,14 @@ export const SiteHeader = async ({
           aria-label={t("header.navigationLabel")}
           className="ml-auto hidden items-center gap-6 md:flex"
         >
-          {navigation.map(({ current, href, key }) => (
+          {navigation.map(({ current, href, label }) => (
             <Link
-              aria-current={key === section ? current : undefined}
+              aria-current={current}
               className="text-muted-foreground hover:text-foreground [&[aria-current]]:text-foreground text-sm whitespace-nowrap"
               href={href}
-              key={key}
+              key={href}
             >
-              {t(`header.navigation.${key}`)}
+              {label}
             </Link>
           ))}
         </nav>
@@ -85,13 +86,23 @@ export const SiteHeader = async ({
         </div>
 
         <a
-          className="border-primary text-primary hover:bg-accent rounded-sm border px-4 py-2 text-sm font-medium whitespace-nowrap"
-          href="https://github.com/publira/publira"
+          className="border-primary text-primary hover:bg-accent hidden rounded-sm border px-4 py-2 text-sm font-medium whitespace-nowrap md:inline-block"
+          href={githubUrl}
           rel="noreferrer"
           target="_blank"
         >
           {t("header.github")}
         </a>
+
+        {/* Below `md` the row above is hidden, and the same links, with the
+            one to GitHub, are a menu. */}
+        <nav aria-label={t("header.navigationLabel")} className="md:hidden">
+          <SiteMenu
+            external={{ href: githubUrl, label: t("header.github") }}
+            items={navigation}
+            label={t("header.menuLabel")}
+          />
+        </nav>
       </div>
     </header>
   );
