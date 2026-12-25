@@ -1,13 +1,16 @@
 import { docsBranch, nextVersion } from "#lib/docs-path";
 import type {
   DocsSnapshotEntry,
+  DocsSnapshotRelease,
   DocsSnapshotVersion,
 } from "#lib/docs-snapshot";
 import { fetchGitHub } from "#lib/github";
+import { summarizeReleaseNotes } from "#lib/release-notes";
 
 const releaseTag = /^v(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)$/u;
 
 interface Release {
+  readonly body?: string | null;
   readonly draft: boolean;
   readonly prerelease: boolean;
   readonly published_at: string | null;
@@ -20,9 +23,13 @@ const isPublished = (release: Release) =>
   Boolean(release.published_at) &&
   releaseTag.test(release.tag_name);
 
-/** Lists stable Release tags from GitHub, including older pages. */
-export const readPublishedTags = async () => {
-  const tags = new Set<string>();
+/**
+ * Lists the stable Releases from GitHub, including older pages, each with what
+ * its notes say at a glance. One listing serves the whole build: the versions
+ * of the documentation and the list of releases both come from it.
+ */
+export const readPublishedReleases = async () => {
+  const published = new Map<string, DocsSnapshotRelease>();
   let page = 1;
   let more: boolean;
 
@@ -43,7 +50,11 @@ export const readPublishedTags = async () => {
 
     for (const release of releases) {
       if (isPublished(release)) {
-        tags.add(release.tag_name);
+        published.set(release.tag_name, {
+          ...summarizeReleaseNotes(release.body),
+          publishedAt: release.published_at ?? "",
+          tag: release.tag_name,
+        });
       }
     }
 
@@ -51,7 +62,14 @@ export const readPublishedTags = async () => {
     page += 1;
   } while (more);
 
-  return tags;
+  return [...published.values()];
+};
+
+/** Lists stable Release tags from GitHub, including older pages. */
+export const readPublishedTags = async () => {
+  const releases = await readPublishedReleases();
+
+  return new Set(releases.map(({ tag }) => tag));
 };
 
 interface ReleaseRef {

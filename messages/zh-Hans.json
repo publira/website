@@ -820,7 +820,8 @@
     "release": "{#p}归档中包含该版本的 Compose 文件、代理用的 {#code}Caddyfile{/code} 和 {#code}.env.example{/code}。{#code}publiractl env generate{/code} 会据此生成 {#code}.env{/code}，并自动生成所有密钥。{/p}{#p}每个版本都会以版本号为标签，将 linux/amd64 和 linux/arm64 镜像发布到 GitHub Container Registry，例如 {#code}ghcr.io/publira/publiractl:{$version}{/code}。拉取镜像无需登录，因此主机上无需构建任何内容。{/p}{#p}{#code}.env{/code} 中的 {#code}PUBLIRA_IMAGE_TAG{/code} 已设为该版本号，请勿修改。镜像必须与 {#code}.env{/code} 所在目录中的文件来自同一版本：{#code}publiractl{/code} 包含该版本的数据库迁移，各进程依赖该版本的数据库结构，代理则按归档中 {#code}Caddyfile{/code} 的路由运行。{/p}{#p}如果修改了代码或在其他平台上运行，请从仓库检出代码自行构建镜像，并改为指定这些镜像。{/p}",
     "guide": "阅读部署指南",
     "releaseNotes": ".input {$version :string}\n.match $version\nnone {{发布说明}}\n* {{v{$version} 发布说明}}",
-    "contributing": "Contributing"
+    "contributing": "Contributing",
+    "releases": "所有发布版本"
   },
   "documents": {
     "referenceTranslation": "本文为参考译文。原文为{#link}日文版{/link}，两者内容不一致时以日文版为准。"
@@ -850,7 +851,8 @@
       "olderTitle": "更早的版本",
       "previous": "{$latest} 的上一个发布版本，{$latest} 发布后不再获得修复。",
       "lastOfMajor": "{$major}.x 的最后一个发布版本，不再获得修复。",
-      "olderNote": "这些发布版本不再获得修复。"
+      "olderNote": "这些发布版本不再获得修复。",
+      "releases": "这里的一个版本指一个次版本系列，其页面说明的是该系列中最新的补丁版本。{#link}发布版本{/link}页面列出包括补丁版本在内的每个发布版本，以及各自的日期和升级说明。"
     },
     "toc": {
       "label": "本页内容"
@@ -874,10 +876,41 @@
     "policies": "政策",
     "privacy": "隐私政策",
     "terms": "使用条款",
-    "seedData": "本页所有截图均使用仓库附带的开发用种子数据和场景种子数据拍摄。"
+    "seedData": "本页所有截图均使用仓库附带的开发用种子数据和场景种子数据拍摄。",
+    "releases": "发布版本"
   },
   "guides": {
     "page": "指南：{#article}{$title}{/article}",
     "section": "指南：{#article}{$title}：{$section}{/article}"
+  },
+  "releases": {
+    "metadata": {
+      "title": "发布版本",
+      "description": "Publira 平台所有已发布的版本，从新到旧排列：发布日期、发布说明要求运营人员处理的事项，以及指向发布说明、升级指南和所属版本系列文档的链接。"
+    },
+    "title": "发布版本",
+    "lead": "平台在 GitHub 上发布的所有稳定版本，从新到旧排列，包括补丁版本。不包括候选版本和草稿。",
+    "source": "列表在本站构建时从 {#github}GitHub Releases{/github} 读取，每当有版本发布，本站都会重新构建。发布说明本身仍以英文保存在 GitHub 上，每个发布版本都链接到自己的发布说明。",
+    "skipping": "每个发布版本的说明都以升级到该版本时运营人员必须处理的事项开头。跨版本升级时，中间每个发布版本的升级说明都需要逐一处理。具体步骤见{#upgrading}升级指南{/upgrading}，每类发布版本可能带来哪些变更见{#releasePolicy}发布策略{/releasePolicy}。",
+    "docsNote": "文档为每个次版本 (例如 {#code}v0.10{/code}) 各提供一套页面，每套页面说明的是该次版本中最新的补丁版本。下面每个版本系列都标明了这个版本。",
+    "all": "GitHub 上的所有发布版本",
+    "unavailable": {
+      "title": "无法读取列表",
+      "body": "本站是在没有发布版本列表的情况下构建的。{#github}GitHub Releases{/github} 上有每个发布版本及其发布说明，最新的排在最上面。"
+    },
+    "series": {
+      "docs": "{#docs}{$series} 的文档{/docs}说明的是 {#code}{$ref}{/code}。",
+      "upgrading": "{$series} 的升级指南",
+      "noDocs": "本站没有 {$series} 的文档。这些发布版本的内容以 GitHub 上的发布说明为准。"
+    },
+    "release": {
+      "published": "发布于 {#time}{$date}{/time}",
+      "changes": ".input {$count :number}\n.match $count\none {{发布说明中列出了 {$count} 项变更}}\n* {{发布说明中列出了 {$count} 项变更}}",
+      "upgradeNotes": ".input {$count :number}\n.match $count\none {{有 {$count} 项变更需要在升级时处理：}}\n* {{有 {$count} 项变更需要在升级时处理：}}",
+      "noUpgradeNotes": "除升级步骤本身外，发布说明没有要求运营人员处理其他事项。",
+      "advisories": "发布说明中提到的安全公告：",
+      "notes": "发布说明",
+      "notesLabel": "GitHub 上 {$tag} 的发布说明"
+    }
   }
 }

@@ -820,7 +820,8 @@
     "release": "{#p}아카이브에는 해당 릴리스의 Compose 파일, 프록시용 {#code}Caddyfile{/code}, {#code}.env.example{/code}이 들어 있습니다. {#code}publiractl env generate{/code}를 실행하면 {#code}.env.example{/code}을 바탕으로 {#code}.env{/code}를 만들고 모든 비밀 값을 생성해 채웁니다.{/p}{#p}릴리스마다 이미지가 {#code}ghcr.io/publira/publiractl:{$version}{/code}처럼 해당 버전 태그로 GitHub Container Registry에 공개됩니다. linux/amd64와 linux/arm64를 지원하며 로그인 없이 받을 수 있으므로, 호스트에서 직접 빌드할 필요가 없습니다.{/p}{#p}{#code}.env{/code}의 {#code}PUBLIRA_IMAGE_TAG{/code}에는 이미 해당 릴리스의 버전이 들어 있으니 바꾸지 마세요. 이미지는 {#code}.env{/code}와 같은 디렉터리에 있는 파일과 같은 릴리스여야 합니다. {#code}publiractl{/code}에는 그 릴리스의 마이그레이션이 들어 있고, 각 프로세스는 그 릴리스의 스키마를 전제로 하며, 프록시는 아카이브에 든 {#code}Caddyfile{/code}의 라우팅대로 동작하기 때문입니다.{/p}{#p}코드를 수정하거나 다른 플랫폼에서 실행하려면 저장소를 체크아웃해 이미지를 직접 빌드하고, 그 이미지를 지정하세요.{/p}",
     "guide": "배포 가이드 읽기",
     "releaseNotes": ".input {$version :string}\n.match $version\nnone {{릴리스 노트}}\n* {{v{$version} 릴리스 노트}}",
-    "contributing": "Contributing"
+    "contributing": "Contributing",
+    "releases": "모든 릴리스"
   },
   "documents": {
     "referenceTranslation": "이 문서는 참고용 번역입니다. 원문은 {#link}일본어판{/link}이며, 내용이 서로 다를 경우 일본어판이 우선합니다."
@@ -850,7 +851,8 @@
       "olderTitle": "이전 버전",
       "previous": "{$latest} 직전 릴리스입니다. {$latest}가 릴리스되면서 수정 제공이 끝났습니다.",
       "lastOfMajor": "{$major}.x의 마지막 릴리스입니다. 더 이상 수정이 제공되지 않습니다.",
-      "olderNote": "이 릴리스들에는 더 이상 수정이 제공되지 않습니다."
+      "olderNote": "이 릴리스들에는 더 이상 수정이 제공되지 않습니다.",
+      "releases": "여기서 버전은 마이너 릴리스 계열을 뜻하며, 각 버전의 페이지는 그 계열의 최신 패치 릴리스를 설명합니다. {#link}릴리스{/link} 페이지에는 패치 릴리스를 포함한 모든 릴리스가 날짜, 업그레이드 노트와 함께 정리되어 있습니다."
     },
     "toc": {
       "label": "이 페이지의 내용"
@@ -874,10 +876,41 @@
     "policies": "정책",
     "privacy": "개인정보 처리방침",
     "terms": "이용약관",
-    "seedData": "이 페이지의 모든 스크린샷은 저장소에 포함된 개발용 시드 데이터와 시나리오 시드로 촬영했습니다."
+    "seedData": "이 페이지의 모든 스크린샷은 저장소에 포함된 개발용 시드 데이터와 시나리오 시드로 촬영했습니다.",
+    "releases": "릴리스"
   },
   "guides": {
     "page": "가이드: {#article}{$title}{/article}",
     "section": "가이드: {#article}{$title}: {$section}{/article}"
+  },
+  "releases": {
+    "metadata": {
+      "title": "릴리스",
+      "description": "Publira 플랫폼의 공개된 모든 릴리스를 최신순으로 정리했습니다. 릴리스 날짜와 릴리스 노트가 운영자에게 요구하는 조치, 그리고 릴리스 노트, 업그레이드 가이드, 해당 계열의 문서로 가는 링크를 담았습니다."
+    },
+    "title": "릴리스",
+    "lead": "GitHub에 공개된 플랫폼의 모든 안정 릴리스를 패치 릴리스까지 포함해 최신순으로 보여 줍니다. 릴리스 후보와 초안은 제외합니다.",
+    "source": "이 목록은 사이트를 빌드할 때 {#github}GitHub Releases{/github}에서 읽어 오며, 릴리스가 공개되면 사이트를 다시 빌드합니다. 릴리스 노트 자체는 GitHub에 영어로 있으며, 각 릴리스에서 해당 노트로 연결됩니다.",
+    "skipping": "릴리스 노트는 그 릴리스로 업그레이드할 때 운영자가 해야 할 일부터 시작합니다. 릴리스를 건너뛰어 업그레이드할 때는 그 사이에 있는 모든 릴리스의 업그레이드 노트에 따라 조치해야 합니다. 절차는 {#upgrading}업그레이드 가이드{/upgrading}에, 릴리스 종류별로 무엇이 바뀔 수 있는지는 {#releasePolicy}릴리스 정책{/releasePolicy}에 나와 있습니다.",
+    "docsNote": "문서는 {#code}v0.10{/code}처럼 마이너 버전마다 페이지 한 벌이 있으며, 각 벌은 그 마이너 버전의 최신 패치 릴리스를 설명합니다. 아래의 각 계열에 그 릴리스가 표시되어 있습니다.",
+    "all": "GitHub의 모든 릴리스",
+    "unavailable": {
+      "title": "목록을 읽어 오지 못했습니다",
+      "body": "이 사이트는 릴리스 목록 없이 빌드되었습니다. {#github}GitHub Releases{/github}에 모든 릴리스와 릴리스 노트가 있으며, 최신 릴리스가 맨 위에 있습니다."
+    },
+    "series": {
+      "docs": "{#docs}{$series} 문서{/docs}는 {#code}{$ref}{/code} 릴리스를 설명합니다.",
+      "upgrading": "{$series} 업그레이드 가이드",
+      "noDocs": "이 사이트에는 {$series} 문서가 없습니다. 이 릴리스들에 대한 설명은 GitHub의 릴리스 노트에 있습니다."
+    },
+    "release": {
+      "published": "{#time}{$date}{/time} 공개",
+      "changes": ".input {$count :number}\n.match $count\none {{릴리스 노트에 실린 변경 사항 {$count}건}}\n* {{릴리스 노트에 실린 변경 사항 {$count}건}}",
+      "upgradeNotes": ".input {$count :number}\n.match $count\none {{업그레이드할 때 조치가 필요한 변경 사항 {$count}건:}}\n* {{업그레이드할 때 조치가 필요한 변경 사항 {$count}건:}}",
+      "noUpgradeNotes": "이 릴리스의 노트에는 업그레이드 절차 외에 운영자에게 요구하는 조치가 없습니다.",
+      "advisories": "릴리스 노트에 언급된 보안 권고:",
+      "notes": "릴리스 노트",
+      "notesLabel": "GitHub의 {$tag} 릴리스 노트"
+    }
   }
 }

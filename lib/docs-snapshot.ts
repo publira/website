@@ -1,5 +1,7 @@
 import path from "node:path";
 
+import type { ReleaseNotesSummary } from "#lib/release-notes";
+
 // What `scripts/fetch-docs.ts` reads from publira/publira's git history before
 // a build, and `lib/docs.ts` serves. Node runs the script, so this module
 // imports nothing from Next.js.
@@ -38,6 +40,14 @@ export interface DocsSnapshotVersion {
   readonly ref: string;
 }
 
+/** A published stable release, documented or not. */
+export interface DocsSnapshotRelease extends ReleaseNotesSummary {
+  /** When GitHub published it, as an ISO 8601 date and time. */
+  readonly publishedAt: string;
+  /** The exact tag, such as `v0.10.2`. */
+  readonly tag: string;
+}
+
 export interface DocsImageSize {
   readonly height: number;
   readonly width: number;
@@ -48,6 +58,12 @@ export interface DocsSnapshot {
   readonly imageSizes: Readonly<Record<string, DocsImageSize | null>>;
   /** The Git tree of `docs/` at the head of `main`, which `next` serves. */
   readonly nextTree: string;
+  /**
+   * Every published stable release, in no order, whatever a preview build
+   * leaves out of `versions`. Absent from a snapshot written before the list
+   * of releases was read.
+   */
+  readonly releases?: readonly DocsSnapshotRelease[];
   /** Each Markdown file's text by blob. */
   readonly texts: Readonly<Record<string, string>>;
   /**

@@ -820,7 +820,8 @@
     "release": "{#p}封存檔中包含該版本的 Compose 檔案、代理使用的 {#code}Caddyfile{/code} 和 {#code}.env.example{/code}。{#code}publiractl env generate{/code} 會據此產生 {#code}.env{/code}，並自動產生所有密鑰。{/p}{#p}每個版本都會以版本號為標籤，將 linux/amd64 和 linux/arm64 映像檔發布到 GitHub Container Registry，例如 {#code}ghcr.io/publira/publiractl:{$version}{/code}。下載映像檔不需登入，因此主機上不必建置任何東西。{/p}{#p}{#code}.env{/code} 中的 {#code}PUBLIRA_IMAGE_TAG{/code} 已設為該版本號，請勿修改。映像檔必須與 {#code}.env{/code} 所在目錄中的檔案來自同一版本：{#code}publiractl{/code} 包含該版本的資料庫遷移，各處理程序依賴該版本的資料庫結構，代理則依封存檔中 {#code}Caddyfile{/code} 的路由運作。{/p}{#p}如果修改了程式碼或在其他平台上執行，請從儲存庫取得原始碼自行建置映像檔，並改為指定這些映像檔。{/p}",
     "guide": "閱讀部署指南",
     "releaseNotes": ".input {$version :string}\n.match $version\nnone {{版本資訊}}\n* {{v{$version} 版本資訊}}",
-    "contributing": "Contributing"
+    "contributing": "Contributing",
+    "releases": "所有版本"
   },
   "documents": {
     "referenceTranslation": "本文為參考譯文。原文為{#link}日文版{/link}，兩者內容不一致時以日文版為準。"
@@ -850,7 +851,8 @@
       "olderTitle": "更早的版本",
       "previous": "{$latest} 的上一個發布版本，{$latest} 發布後不再獲得修正。",
       "lastOfMajor": "{$major}.x 的最後一個發布版本，不再獲得修正。",
-      "olderNote": "這些發布版本不再獲得修正。"
+      "olderNote": "這些發布版本不再獲得修正。",
+      "releases": "這裡的一個版本是指一個次要版本系列，其頁面說明該系列中最新的修補版本。{#link}版本{/link}頁面列出每一個版本 (包含修補版本) 及其發布日期和升級注意事項。"
     },
     "toc": {
       "label": "本頁內容"
@@ -874,10 +876,41 @@
     "policies": "政策",
     "privacy": "隱私權政策",
     "terms": "使用條款",
-    "seedData": "本頁所有截圖均以儲存庫附帶的開發用種子資料和情境種子資料拍攝。"
+    "seedData": "本頁所有截圖均以儲存庫附帶的開發用種子資料和情境種子資料拍攝。",
+    "releases": "版本"
   },
   "guides": {
     "page": "指南：{#article}{$title}{/article}",
     "section": "指南：{#article}{$title}：{$section}{/article}"
+  },
+  "releases": {
+    "metadata": {
+      "title": "版本",
+      "description": "Publira 平台已發布的所有版本，由新到舊排列：每個版本的發布日期、其版本資訊要求營運人員處理的事項，以及通往版本資訊、升級指南和所屬版本系列文件的連結。"
+    },
+    "title": "版本",
+    "lead": "平台在 GitHub 上發布的所有穩定版本，由新到舊排列，修補版本也包含在內。候選版本和草稿不列入。",
+    "source": "此列表在本站建置時從 {#github}GitHub Releases{/github} 讀取，每當有版本發布，本站就會重新建置。版本資訊本身保留在 GitHub 上，以英文撰寫，每個版本都連結到自己的版本資訊。",
+    "skipping": "每個版本的版本資訊，開頭都是營運人員升級到該版本時必須處理的事項。跳過版本升級時，中間每個版本的升級注意事項都必須處理。{#upgrading}升級指南{/upgrading}列出升級步驟，{#releasePolicy}版本政策{/releasePolicy}說明各類版本可能變更哪些內容。",
+    "docsNote": "文件為每個次要版本 (例如 {#code}v0.10{/code}) 各提供一組頁面，每組頁面說明的是該次要版本中最新的修補版本。下方每個版本系列都會標示該版本。",
+    "all": "GitHub 上的所有版本",
+    "unavailable": {
+      "title": "無法讀取列表",
+      "body": "本站建置時未能取得版本列表。{#github}GitHub Releases{/github} 上有每個版本及其版本資訊，最新的版本排在最上方。"
+    },
+    "series": {
+      "docs": "{#docs}{$series} 的文件{/docs}說明的是 {#code}{$ref}{/code}。",
+      "upgrading": "{$series} 的升級指南",
+      "noDocs": "本站沒有 {$series} 的文件。說明這些版本的是 GitHub 上的版本資訊。"
+    },
+    "release": {
+      "published": "發布於 {#time}{$date}{/time}",
+      "changes": ".input {$count :number}\n.match $count\none {{版本資訊列出 {$count} 項變更}}\n* {{版本資訊列出 {$count} 項變更}}",
+      "upgradeNotes": ".input {$count :number}\n.match $count\none {{升級時有 {$count} 項變更需要處理：}}\n* {{升級時有 {$count} 項變更需要處理：}}",
+      "noUpgradeNotes": "除了升級步驟本身，其版本資訊沒有要求營運人員另外處理的事項。",
+      "advisories": "版本資訊中提到的安全性公告：",
+      "notes": "版本資訊",
+      "notesLabel": "GitHub 上 {$tag} 的版本資訊"
+    }
   }
 }
