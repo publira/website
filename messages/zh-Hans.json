@@ -877,11 +877,49 @@
     "privacy": "隐私政策",
     "terms": "使用条款",
     "seedData": "本页所有截图均使用仓库附带的开发用种子数据和场景种子数据拍摄。",
-    "releases": "发布版本"
+    "releases": "发布版本",
+    "security": "安全"
   },
   "guides": {
     "page": "指南：{#article}{$title}{/article}",
     "section": "指南：{#article}{$title}：{$section}{/article}"
+  },
+  "security": {
+    "metadata": {
+      "title": "安全",
+      "description": "Publira 在哪里公布各发布版本的安全修复，以及如何私下报告漏洞。"
+    },
+    "title": "安全修复与漏洞报告",
+    "lead": "来到本页的有两类读者：一类运行着 Publira，需要知道某项修复是否与自己有关；另一类发现了问题，需要在不先公之于众的情况下报告。",
+    "fixes": {
+      "title": "如果你在运行 Publira",
+      "lead": "漏洞会在修复它的发布版本推出之后公开。安全公告、发布策略和发布说明都放在平台的仓库中，本页只指向它们。",
+      "steps": {
+        "advisories": "阅读 publira/publira {#advisories}已发布的安全公告{/advisories}。每份公告都写明受影响的发布版本和修复它的发布版本。",
+        "supported": "确认{#supportedReleases}哪些发布版本会获得修复{/supportedReleases}。这一点以文档中的发布策略为准，本页不再重复。",
+        "notes": "在{#releases}发布版本列表{/releases}中找到包含该修复的发布版本，并阅读从你正在运行的版本到该版本之间每个发布版本的说明。",
+        "upgrading": "按{#upgrading}升级指南{/upgrading}所述的方式升级：先备份，然后是迁移和数据库角色，最后是各个进程。"
+      }
+    },
+    "reporting": {
+      "title": "如果你发现了漏洞",
+      "lead": "请私下报告给受影响的仓库。",
+      "private": "在 GitHub 上打开受影响仓库的 {#strong}Security{/strong} 标签页，选择 {#strong}Report a vulnerability{/strong}。这会打开位于 {#code}https://github.com/publira/<repository>/security/advisories/new{/code} 的安全公告表单，其内容只有你和维护者可以看到，后续的沟通也都在这个讨论串中进行。",
+      "notPublic": "不要在公开的议题、拉取请求或讨论 (Discussion) 中描述漏洞。公开报告会在有修复可用之前就让所有人知道这个问题。",
+      "fallback": "如果受影响的仓库不提供私下报告，请改为{#report}通过 publira/publira 报告{/report}，并在报告中写明受影响的仓库。这一备用途径出自{#policy}组织的安全策略{/policy}，其中还说明了收到报告之后会如何处理。",
+      "include": "报告包含以下内容时，可以更快地复现和修复：",
+      "contents": {
+        "repository": "受影响的仓库，以及你测试的版本或提交。",
+        "steps": "复现问题的步骤，以及这些步骤所需的配置或输入。",
+        "impact": "你所理解的影响：攻击者能得到什么，谁会受到影响。"
+      },
+      "repositories": "各仓库的 Security 标签页"
+    },
+    "policies": {
+      "title": "各仓库适用哪项策略",
+      "platform": "上面链接的发布策略属于平台 publira/publira，不涉及其他仓库。",
+      "others": "库、应用和本站遵循{#policy}组织的安全策略{/policy}，除非其仓库有自己的策略。按照该策略，发布版本但没有支持策略的仓库不承诺为任何特定的发布版本提供修复，因此请针对最新的发布版本报告；不发布版本的仓库则在其主分支上修复。"
+    }
   },
   "releases": {
     "metadata": {
@@ -893,6 +931,7 @@
     "source": "列表在本站构建时从 {#github}GitHub Releases{/github} 读取，每当有版本发布，本站都会重新构建。发布说明本身仍以英文保存在 GitHub 上，每个发布版本都链接到自己的发布说明。",
     "skipping": "每个发布版本的说明都以升级到该版本时运营人员必须处理的事项开头。跨版本升级时，中间每个发布版本的升级说明都需要逐一处理。具体步骤见{#upgrading}升级指南{/upgrading}，每类发布版本可能带来哪些变更见{#releasePolicy}发布策略{/releasePolicy}。",
     "docsNote": "文档为每个次版本 (例如 {#code}v0.10{/code}) 各提供一套页面，每套页面说明的是该次版本中最新的补丁版本。下面每个版本系列都标明了这个版本。",
+    "security": "漏洞的修复随发布版本提供。{#security}安全{/security}页面说明这些修复在哪里公布，以及哪些发布版本会获得修复。",
     "all": "GitHub 上的所有发布版本",
     "unavailable": {
       "title": "无法读取列表",

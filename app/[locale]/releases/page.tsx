@@ -39,6 +39,11 @@ const links = {
   github: (chunks: ReactNode) => (
     <ExternalLink href={releasesUrl}>{chunks}</ExternalLink>
   ),
+  security: (chunks: ReactNode) => (
+    <Link className="text-primary underline" href="/security">
+      {chunks}
+    </Link>
+  ),
   code,
 };
 
@@ -241,6 +246,7 @@ const Releases = async () => {
         <div className="mt-8 max-w-2xl space-y-4 leading-relaxed">
           <p>{formatRichMessage(t, "releases.skipping", renderers)}</p>
           <p>{formatRichMessage(t, "releases.docsNote", renderers)}</p>
+          <p>{formatRichMessage(t, "releases.security", renderers)}</p>
           <p>{formatRichMessage(t, "releases.source", renderers)}</p>
         </div>
         {series ? (

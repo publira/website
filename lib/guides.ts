@@ -23,6 +23,7 @@ const consoleCatalogAuthorsPage = "console/catalog/authors";
 const consoleCatalogEpisodesPage = "console/catalog/episodes";
 const consoleReportsAndRoyaltiesPage = "console/reports-and-royalties";
 const consoleSellingEpisodesPage = "console/selling-episodes";
+const deploymentsReleasesPage = "deployments/releases";
 
 export const guides = {
   announcements: at("console/setup/announcements"),
@@ -44,13 +45,17 @@ export const guides = {
   ),
   platformConsole: at("operations/platform-console"),
   platformEmail: at("operations/email"),
-  releasePolicy: at("deployments/releases"),
+  releasePolicy: at(deploymentsReleasesPage),
   revenue: at(consoleReportsAndRoyaltiesPage, "revenue"),
   schedulingEpisode: at(consoleCatalogEpisodesPage, "setting-the-time"),
   sellingInApp: at(consoleSellingEpisodesPage, "selling-in-the-app"),
   signInProviders: at("console/sign-in"),
   sitePages: at("console/setup/pages"),
   subscriptionPlans: at("console/subscription-plans"),
+  supportedReleases: at(
+    deploymentsReleasesPage,
+    "which-releases-receive-fixes"
+  ),
   tenantStaff: at("operations/tenant-staff"),
   upgrading: at("deployments/upgrading"),
   users: at("operations/users"),
