@@ -59,6 +59,8 @@ mdx-components.tsx  The site's styles for the elements Markdown produces
 
 A test that needs documentation hands `lib/docs.ts` a snapshot with `provideDocsSnapshot`, built by `createDocsSnapshot` from `#lib/testing/docs-snapshot`, in place of the file the fetch script writes.
 
+What the site says about how far the platform has come follows the newest published release: `getReleaseStage` in `lib/release-stage.ts` reads it from the snapshot, and the copy selects on it (`pre`, `stable`, or unknown), so a `1.0.0` release changes the wording with no edit here.
+
 `/releases` lists the published releases by series from the documentation snapshot, with what each release's notes ask of an upgrade (`lib/release-notes.ts`); it copies no release notes, and links each to GitHub.
 
 ## Localization

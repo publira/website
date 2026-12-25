@@ -7,9 +7,10 @@ import { getRootLocale } from "#i18n/locale";
 import type { Locale } from "#i18n/routing";
 import { routing } from "#i18n/routing";
 import { getMessages } from "#i18n/server";
-import { getDocsLandingPath } from "#lib/docs";
+import { getDocsLandingPath, getLatestRelease } from "#lib/docs";
 import { getNavigation } from "#lib/navigation";
 import type { NavigationKey } from "#lib/navigation";
+import { getReleaseStage } from "#lib/release-stage";
 
 const githubUrl = "https://github.com/publira/publira";
 
@@ -57,7 +58,9 @@ export const SiteHeader = async ({
             {t("site.name")}
           </span>
           <span className="text-muted-foreground hidden text-sm whitespace-nowrap lg:inline">
-            {t("header.tagline")}
+            {t("header.tagline", {
+              stage: getReleaseStage(getLatestRelease()),
+            })}
           </span>
         </Link>
 
