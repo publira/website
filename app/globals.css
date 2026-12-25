@@ -71,6 +71,12 @@
       "Songti TC", PMingLiU, "Noto Serif CJK TC", "Noto Serif TC", serif;
   }
 
+  /* A word wider than its column, such as a URL or the name of a variable,
+     breaks rather than widening the page. */
+  body {
+    @apply wrap-break-word;
+  }
+
   /* Sugar High token colors, drawn from the site palette and kept at 4.5:1
      or better against the code block background. */
   :root {
