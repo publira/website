@@ -79,7 +79,7 @@ export const ScreenGrid = async ({
   return (
     <article id={id}>
       <div className="border-border flex flex-wrap items-baseline gap-x-4 gap-y-1 border-t pt-6">
-        <Heading className="font-display text-foreground break-phrase text-2xl">
+        <Heading className="font-display text-foreground break-phrase text-xl sm:text-2xl">
           {title}
         </Heading>
         <span className="text-muted-foreground text-sm tabular-nums">
