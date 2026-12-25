@@ -2,7 +2,7 @@ import { Link } from "#components/localized-link";
 import { getRootLocale } from "#i18n/locale";
 import { getMessages } from "#i18n/server";
 import { getDocsLandingPath } from "#lib/docs";
-import { getNavigation } from "#lib/navigation";
+import { getFooterNavigation } from "#lib/navigation";
 
 const repositories = [
   { href: "https://github.com/publira/publira", name: "publira/publira" },
@@ -36,7 +36,7 @@ interface SiteFooterProps {
 
 export const SiteFooter = async ({ note }: SiteFooterProps) => {
   const [locale, t] = await Promise.all([getRootLocale(), getMessages()]);
-  const pages = getNavigation(await getDocsLandingPath(locale));
+  const pages = getFooterNavigation(await getDocsLandingPath(locale));
 
   return (
     <footer className="border-border bg-surface border-t">

@@ -820,7 +820,8 @@
     "release": "{#p}アーカイブには、そのリリースのComposeファイル、プロキシの{#code}Caddyfile{/code}、{#code}.env.example{/code}が入っています。{#code}publiractl env generate{/code}はこの{#code}.env.example{/code}から{#code}.env{/code}を書き出し、シークレットをすべて生成して埋めます。{/p}{#p}リリースごとに、{#code}ghcr.io/publira/publiractl:{$version}{/code}のようにそのバージョンでイメージがGitHub Container Registryに公開されます。linux/amd64とlinux/arm64に対応し、サインインせずに取得できるので、ホストでは何もビルドしません。{/p}{#p}{#code}.env{/code}の{#code}PUBLIRA_IMAGE_TAG{/code}にはすでにそのリリースのバージョンが入っているので、書き換えないでください。イメージは{#code}.env{/code}と同じディレクトリにあるファイルと同じリリースでなければなりません。{#code}publiractl{/code}はそのリリースのマイグレーションを持ち、各プロセスはそのリリースのスキーマを前提にし、プロキシはアーカイブの{#code}Caddyfile{/code}のルーティングで動くためです。{/p}{#p}コードを変更する環境やほかのプラットフォームで動かす環境は、リポジトリのチェックアウトから自分でイメージをビルドしてそれを指定します。{/p}",
     "guide": "デプロイガイドを読む",
     "releaseNotes": ".input {$version :string}\n.match $version\nnone {{リリースノート}}\n* {{v{$version}のリリースノート}}",
-    "contributing": "Contributing"
+    "contributing": "Contributing",
+    "releases": "すべてのリリース"
   },
   "documents": {
     "referenceTranslation": "これは参考訳です。原文は{#link}日本語版{/link}で、内容に相違がある場合は日本語版が優先します。"
@@ -850,7 +851,8 @@
       "olderTitle": "以前のバージョン",
       "previous": "{$latest}の一つ前のリリースです。{$latest}のリリースで修正の提供が終わりました。",
       "lastOfMajor": "{$major}.xの最後のリリースです。修正は提供されていません。",
-      "olderNote": "これらのリリースには修正が提供されません。"
+      "olderNote": "これらのリリースには修正が提供されません。",
+      "releases": "ここでのバージョンはマイナーリリースの系列のことで、そのページは系列の最新のパッチリリースについて説明しています。{#link}リリース{/link}のページには、パッチリリースを含むすべてのリリースを、公開日とアップグレードノートとともに掲載しています。"
     },
     "toc": {
       "label": "このページの内容"
@@ -874,10 +876,41 @@
     "policies": "ポリシー",
     "privacy": "プライバシーポリシー",
     "terms": "利用規約",
-    "seedData": "このページのスクリーンショットはすべて、リポジトリに同梱された開発用のシードデータとシナリオ用のシードで撮影したものです。"
+    "seedData": "このページのスクリーンショットはすべて、リポジトリに同梱された開発用のシードデータとシナリオ用のシードで撮影したものです。",
+    "releases": "リリース"
   },
   "guides": {
     "page": "ガイド: {#article}{$title}{/article}",
     "section": "ガイド: {#article}{$title}: {$section}{/article}"
+  },
+  "releases": {
+    "metadata": {
+      "title": "リリース",
+      "description": "Publiraプラットフォームの公開済みのリリースを、新しい順にすべて掲載しています。各リリースの公開日と、リリースノートがオペレーターに求める対応のほか、リリースノート、アップグレードガイド、その系列のドキュメントへのリンクがあります。"
+    },
+    "title": "リリース",
+    "lead": "GitHubで公開したプラットフォームの安定版リリースを、パッチリリースも含めて新しい順にすべて掲載しています。リリース候補とドラフトは含みません。",
+    "source": "この一覧は、サイトをビルドするときに{#github}GitHub Releases{/github}から読み込みます。サイトはリリースが公開されるたびに再ビルドされます。リリースノートそのものは英語のままGitHubにあり、各リリースからそのリリースノートにリンクしています。",
+    "skipping": "リリースノートは、そのリリースへのアップグレードでオペレーターが行うべきことから始まります。リリースを飛ばしてアップグレードするときは、あいだにあるすべてのリリースのアップグレードノートに対応する必要があります。手順は{#upgrading}アップグレードガイド{/upgrading}に、リリースの種類ごとに変わりうるものは{#releasePolicy}リリースポリシー{/releasePolicy}にあります。",
+    "docsNote": "ドキュメントには{#code}v0.10{/code}のようなマイナーバージョンごとにひとそろいのページがあり、それぞれ、そのマイナーバージョンの最新のパッチリリースについて説明しています。以下では、系列ごとにそのリリースを示しています。",
+    "all": "GitHubのすべてのリリース",
+    "unavailable": {
+      "title": "一覧を読み込めませんでした",
+      "body": "このサイトはリリースの一覧なしでビルドされました。{#github}GitHub Releases{/github}にはすべてのリリースとそのリリースノートがあり、最新のリリースがいちばん上に表示されます。"
+    },
+    "series": {
+      "docs": "{#docs}{$series}のドキュメント{/docs}は{#code}{$ref}{/code}について説明しています。",
+      "upgrading": "{$series}のアップグレードガイド",
+      "noDocs": "このサイトには{$series}のドキュメントがありません。これらのリリースについて説明しているのは、GitHubのリリースノートです。"
+    },
+    "release": {
+      "published": "{#time}{$date}{/time}公開",
+      "changes": ".input {$count :number}\n.match $count\none {{リリースノートに記載された変更: {$count}件}}\n* {{リリースノートに記載された変更: {$count}件}}",
+      "upgradeNotes": ".input {$count :number}\n.match $count\none {{アップグレード時に対応が必要な変更が{$count}件あります:}}\n* {{アップグレード時に対応が必要な変更が{$count}件あります:}}",
+      "noUpgradeNotes": "リリースノートには、アップグレードの手順のほかにオペレーターが行うべきことは記載されていません。",
+      "advisories": "リリースノートに記載されたアドバイザリ:",
+      "notes": "リリースノート",
+      "notesLabel": "GitHubにある{$tag}のリリースノート"
+    }
   }
 }

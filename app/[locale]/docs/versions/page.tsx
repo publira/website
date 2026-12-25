@@ -37,6 +37,12 @@ export const generateMetadata = async (): Promise<Metadata> => {
 
 const code = (chunks: ReactNode) => <code>{chunks}</code>;
 
+const releasesLink = (chunks: ReactNode) => (
+  <Link className="text-primary underline" href="/releases">
+    {chunks}
+  </Link>
+);
+
 const VersionList = async () => {
   const t = await getMessages();
   const versions = getDocsVersions();
@@ -136,6 +142,11 @@ const DocsVersions = async () => {
         </h1>
         <p className="text-muted-foreground mt-4 leading-relaxed">
           {t("docs.versions.lead")}
+        </p>
+        <p className="text-muted-foreground mt-3 text-sm leading-relaxed">
+          {formatRichMessage(t, "docs.versions.releases", {
+            link: releasesLink,
+          })}
         </p>
         <VersionList />
       </main>

@@ -8,7 +8,7 @@ import { imageSize } from "image-size";
 import { docsBranch, docsRepository } from "#lib/docs-path";
 import {
   isDocsScopeLimited,
-  readPublishedTags,
+  readPublishedReleases,
   selectDocsVersions,
 } from "#lib/docs-releases";
 import {
@@ -213,7 +213,8 @@ const getImageSize = (blob: Buffer): DocsImageSize | null => {
 const main = async () => {
   // Read publication first so a concurrently published tag is not looked up
   // against refs fetched before that release existed.
-  const published = await readPublishedTags();
+  const releases = await readPublishedReleases();
+  const published = new Set(releases.map(({ tag }) => tag));
   await mkdir(docsDirectory, { recursive: true });
   await updateRepository();
 
@@ -260,6 +261,7 @@ const main = async () => {
     texts: Object.fromEntries(
       texts.entries().map(([sha, blob]) => [sha, blob.toString("utf-8")])
     ),
+    releases,
     versions,
   };
 

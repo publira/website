@@ -69,6 +69,12 @@ const Start = async ({ guideHref, release }: StartProps) => {
         >
           {t("start.releaseNotes", { version: release ?? "none" })}
         </a>
+        <Link
+          className="border-primary text-primary hover:bg-accent rounded-sm border px-5 py-2.5 text-sm font-medium"
+          href="/releases"
+        >
+          {t("start.releases")}
+        </Link>
         <a
           className="border-primary text-primary hover:bg-accent rounded-sm border px-5 py-2.5 text-sm font-medium"
           href="https://github.com/publira/publira/blob/main/CONTRIBUTING.md"

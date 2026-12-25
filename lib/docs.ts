@@ -143,6 +143,12 @@ const findSnapshotVersion = (version: string) =>
 export const getDocsVersions = (): readonly DocsVersion[] =>
   readSnapshot().versions.map(({ name, ref }) => ({ name, ref }));
 
+/**
+ * Every published stable release, or `null` when the snapshot was written
+ * without the list.
+ */
+export const getPublishedReleases = () => readSnapshot().releases ?? null;
+
 /** The Git tree of `docs/` that this build's `next` was read from. */
 export const getNextDocsTree = () => readSnapshot().nextTree;
 

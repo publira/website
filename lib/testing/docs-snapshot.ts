@@ -20,7 +20,8 @@ export const page = (title: string, body = "") =>
  * place of the file, so it needs neither the clone nor the network.
  */
 export const createDocsSnapshot = (
-  versions: readonly SnapshotFixtureVersion[]
+  versions: readonly SnapshotFixtureVersion[],
+  extra: Partial<DocsSnapshot> = {}
 ): DocsSnapshot => {
   const texts: Record<string, string> = {};
 
@@ -40,5 +41,6 @@ export const createDocsSnapshot = (
       name,
       ref,
     })),
+    ...extra,
   };
 };

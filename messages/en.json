@@ -820,7 +820,8 @@
     "release": "{#p}The archive holds the release's Compose file, the proxy's {#code}Caddyfile{/code}, and an {#code}.env.example{/code}. {#code}publiractl env generate{/code} writes {#code}.env{/code} from it, with every secret generated.{/p}{#p}Every release publishes its images to the GitHub Container Registry under its version, such as {#code}ghcr.io/publira/publiractl:{$version}{/code}, for linux/amd64 and linux/arm64. A host pulls them without signing in, so nothing is built on it.{/p}{#p}{#code}PUBLIRA_IMAGE_TAG{/code} in {#code}.env{/code} already names the release's version, so do not change it. The images have to come from the same release as the files beside {#code}.env{/code}: {#code}publiractl{/code} carries the migrations of its release, the processes expect the schema of theirs, and the proxy runs the routing of the {#code}Caddyfile{/code} in the archive.{/p}{#p}An install that changes the code, or runs on another platform, builds its own images from a checkout of the repository and names them instead.{/p}",
     "guide": "Read the deployment guide",
     "releaseNotes": ".input {$version :string}\n.match $version\nnone {{Release notes}}\n* {{Release notes for v{$version}}}",
-    "contributing": "Contributing"
+    "contributing": "Contributing",
+    "releases": "All releases"
   },
   "documents": {
     "referenceTranslation": "This is a reference translation. The {#link}Japanese version{/link} is the original, and it prevails where the two differ."
@@ -850,7 +851,8 @@
       "olderTitle": "Older versions",
       "previous": "The release before {$latest}. It stopped receiving fixes when {$latest} was released.",
       "lastOfMajor": "The last {$major}.x release. It no longer receives fixes.",
-      "olderNote": "These releases no longer receive fixes."
+      "olderNote": "These releases no longer receive fixes.",
+      "releases": "A version here is a minor series, and its pages describe the newest patch release of that series. {#link}Releases{/link} lists every release, patch releases included, with its date and upgrade notes."
     },
     "toc": {
       "label": "On this page"
@@ -874,10 +876,41 @@
     "policies": "Policies",
     "privacy": "Privacy Policy",
     "terms": "Terms of Use",
-    "seedData": "Every screenshot on this page is the development seed data, and the scenario seeds, that ship with the repository."
+    "seedData": "Every screenshot on this page is the development seed data, and the scenario seeds, that ship with the repository.",
+    "releases": "Releases"
   },
   "guides": {
     "page": "Guide: {#article}{$title}{/article}",
     "section": "Guide: {#article}{$title}: {$section}{/article}"
+  },
+  "releases": {
+    "metadata": {
+      "title": "Releases",
+      "description": "Every published release of the Publira platform, newest first: its date, what its notes ask of an operator, and links to the notes, the upgrade guide, and the documentation of its series."
+    },
+    "title": "Releases",
+    "lead": "Every stable release of the platform published on GitHub, newest first, patch releases included. Release candidates and drafts are left out.",
+    "source": "The list is read from {#github}GitHub Releases{/github} when this site is built, and the site is rebuilt when a release is published. The notes themselves stay on GitHub, in English, and each release links to its own.",
+    "skipping": "A release's notes begin with what an operator has to do when upgrading to it. An upgrade that skips releases has to act on the upgrade notes of every release in between. {#upgrading}The upgrade guide{/upgrading} gives the steps, and {#releasePolicy}the release policy{/releasePolicy} says what each kind of release may change.",
+    "docsNote": "The documentation has one set of pages for each minor version, such as {#code}v0.10{/code}, and each set describes the newest patch release of that minor version. Each series below names that release.",
+    "all": "All releases on GitHub",
+    "unavailable": {
+      "title": "The list could not be read",
+      "body": "This site was built without the list of releases. {#github}GitHub Releases{/github} has every release with its notes, and the newest one is at the top."
+    },
+    "series": {
+      "docs": "{#docs}Documentation for {$series}{/docs} describes {#code}{$ref}{/code}.",
+      "upgrading": "Upgrade guide for {$series}",
+      "noDocs": "This site has no documentation for {$series}. The notes on GitHub are what describes these releases."
+    },
+    "release": {
+      "published": "Published {#time}{$date}{/time}",
+      "changes": ".input {$count :number}\n.match $count\none {{{$count} change listed in the notes}}\n* {{{$count} changes listed in the notes}}",
+      "upgradeNotes": ".input {$count :number}\n.match $count\none {{{$count} change needs action when upgrading:}}\n* {{{$count} changes need action when upgrading:}}",
+      "noUpgradeNotes": "Its notes ask nothing of an operator beyond the steps of upgrading.",
+      "advisories": "Advisories named in the notes:",
+      "notes": "Release notes",
+      "notesLabel": "Release notes for {$tag} on GitHub"
+    }
   }
 }
