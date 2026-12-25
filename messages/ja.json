@@ -867,5 +867,9 @@
     "privacy": "プライバシーポリシー",
     "terms": "利用規約",
     "seedData": "このページのスクリーンショットはすべて、リポジトリに同梱された開発用のシードデータとシナリオ用のシードで撮影したものです。"
+  },
+  "guides": {
+    "page": "ガイド: {#article}{$title}{/article}",
+    "section": "ガイド: {#article}{$title}: {$section}{/article}"
   }
 }

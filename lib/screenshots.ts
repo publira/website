@@ -77,6 +77,8 @@ import platformUsers from "#assets/screenshots/platform/users.png";
 import platformWebPush from "#assets/screenshots/platform/web-push.png";
 import type { Messages } from "#i18n/messages";
 import { getMessages } from "#i18n/server";
+import type { GuideKey } from "#lib/guides";
+import { screenshotGuides } from "#lib/screenshot-guides";
 
 /** One picture of a screen, and what it shows. */
 export interface ScreenshotView {
@@ -90,6 +92,8 @@ export interface Screenshot {
   readonly caption: string;
   /** Whether the home page shows it, rather than `/screenshots` alone. */
   readonly featured: boolean;
+  /** The guides for the tasks the screen is for, most relevant first. */
+  readonly guides: readonly GuideKey[];
   readonly title: string;
   readonly views: readonly [ScreenshotView, ...ScreenshotView[]];
 }
@@ -99,7 +103,7 @@ type ScreenshotMessages = Messages["screenshots"];
 type Group = keyof ScreenshotMessages;
 
 /** A screenshot's key in the catalog, such as `host.catalog`. */
-type ScreenshotKey = {
+export type ScreenshotKey = {
   [G in Group]: `${G}.${keyof ScreenshotMessages[G] & string}`;
 }[Group];
 
@@ -357,10 +361,12 @@ export const getScreenshots = async (): Promise<
       const title = t(`screenshots.${key}.title`);
       const caption = t(`screenshots.${key}.caption`);
       const isFeatured = featured.has(key);
+      const guides = screenshotGuides[key] ?? [];
 
       if ("src" in source) {
         return {
           caption,
+          guides,
           title,
           featured: isFeatured,
           views: [{ image: source, label: title }],
@@ -376,6 +382,7 @@ export const getScreenshots = async (): Promise<
 
       return {
         caption,
+        guides,
         title,
         featured: isFeatured,
         views: [toView(first), ...rest.map(toView)],

@@ -53,6 +53,12 @@ proxy.ts      Serves a path without a locale prefix in English, docs included
 mdx-components.tsx  The site's styles for the elements Markdown produces
 ```
 
+## Links to the documentation
+
+`lib/guides.ts` is the registry of the documentation pages and headings the rest of the site links to, by a key of this site's own. `resolveGuide` in `lib/docs-links.ts` resolves a key in the newest documented release and the reader's locale: it follows a renamed page through `redirect_from`, falls back to the English article, and returns `null` where that release has no such page, so a link is left out rather than broken. Link a guide through `GuideLinks` from `#components/guide-links` instead of writing a `/docs/...` path in a component or a message. `lib/docs-links.test.ts` checks every key against the documentation that was read, when a snapshot is there.
+
+A test that needs documentation hands `lib/docs.ts` a snapshot with `provideDocsSnapshot`, built by `createDocsSnapshot` from `#lib/testing/docs-snapshot`, in place of the file the fetch script writes.
+
 ## Localization
 
 The site is served in English at `/`, and in Japanese, Korean, Simplified Chinese, and Traditional Chinese at `/ja`, `/ko`, `/zh-Hans`, and `/zh-Hant`. `proxy.ts` resolves the language from the URL alone, redirects explicit `/en` URLs to their unprefixed form, and rewrites unprefixed paths to the English routes. Server Components read the `[locale]` root param from `next/root-params`, so each locale can prerender.

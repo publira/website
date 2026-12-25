@@ -867,5 +867,9 @@
     "privacy": "Privacy Policy",
     "terms": "Terms of Use",
     "seedData": "Every screenshot on this page is the development seed data, and the scenario seeds, that ship with the repository."
+  },
+  "guides": {
+    "page": "Guide: {#article}{$title}{/article}",
+    "section": "Guide: {#article}{$title}: {$section}{/article}"
   }
 }

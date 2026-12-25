@@ -867,5 +867,9 @@
     "privacy": "개인정보 처리방침",
     "terms": "이용약관",
     "seedData": "이 페이지의 모든 스크린샷은 저장소에 포함된 개발용 시드 데이터와 시나리오 시드로 촬영했습니다."
+  },
+  "guides": {
+    "page": "가이드: {#article}{$title}{/article}",
+    "section": "가이드: {#article}{$title}: {$section}{/article}"
   }
 }
