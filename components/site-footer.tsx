@@ -2,6 +2,7 @@ import { Link } from "#components/localized-link";
 import { getRootLocale } from "#i18n/locale";
 import { getMessages } from "#i18n/server";
 import { getDocsLandingPath } from "#lib/docs";
+import { getNavigation } from "#lib/navigation";
 
 const repositories = [
   { href: "https://github.com/publira/publira", name: "publira/publira" },
@@ -26,14 +27,6 @@ const repositories = [
   { href: "https://github.com/publira/epub-web", name: "publira/epub-web" },
 ];
 
-// The header hides its navigation below `md`, so a phone reaches the pages here.
-const getPages = (docsHref: string) =>
-  [
-    { href: docsHref, key: "docs" },
-    { href: "/libraries", key: "libraries" },
-    { href: "/screenshots", key: "screenshots" },
-  ] as const;
-
 const policies = ["privacy", "terms"] as const;
 
 interface SiteFooterProps {
@@ -43,7 +36,7 @@ interface SiteFooterProps {
 
 export const SiteFooter = async ({ note }: SiteFooterProps) => {
   const [locale, t] = await Promise.all([getRootLocale(), getMessages()]);
-  const pages = getPages(await getDocsLandingPath(locale));
+  const pages = getNavigation(await getDocsLandingPath(locale));
 
   return (
     <footer className="border-border bg-surface border-t">

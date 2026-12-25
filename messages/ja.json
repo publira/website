@@ -16,7 +16,8 @@
       "screenshots": "スクリーンショット"
     },
     "localeLabel": "言語",
-    "github": "GitHub"
+    "github": "GitHub",
+    "menuLabel": "サイトメニュー"
   },
   "hero": {
     "title": "マンガを自社ブランドで配信できる、オープンソースのプラットフォーム。",

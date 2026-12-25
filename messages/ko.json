@@ -16,7 +16,8 @@
       "screenshots": "스크린샷"
     },
     "localeLabel": "언어",
-    "github": "GitHub"
+    "github": "GitHub",
+    "menuLabel": "사이트 메뉴"
   },
   "hero": {
     "title": "만화를 자사 브랜드로 서비스하는 오픈 소스 플랫폼.",

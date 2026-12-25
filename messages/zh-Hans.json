@@ -16,7 +16,8 @@
       "screenshots": "截图"
     },
     "localeLabel": "语言",
-    "github": "GitHub"
+    "github": "GitHub",
+    "menuLabel": "网站菜单"
   },
   "hero": {
     "title": "以自有品牌发行漫画的开源平台。",

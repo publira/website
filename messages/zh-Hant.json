@@ -16,7 +16,8 @@
       "screenshots": "截圖"
     },
     "localeLabel": "語言",
-    "github": "GitHub"
+    "github": "GitHub",
+    "menuLabel": "網站選單"
   },
   "hero": {
     "title": "以自有品牌發行漫畫的開源平台。",
