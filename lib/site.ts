@@ -39,6 +39,7 @@ export const pages = [
   "/docs/versions",
   "/releases",
   "/security",
+  "/brand",
   "/privacy",
   "/terms",
 ] as const;

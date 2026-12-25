@@ -896,7 +896,8 @@
     "terms": "Terms of Use",
     "seedData": "Every screenshot on this page is the development seed data, and the scenario seeds, that ship with the repository.",
     "releases": "Releases",
-    "security": "Security"
+    "security": "Security",
+    "brand": "Brand"
   },
   "guides": {
     "page": "Guide: {#article}{$title}{/article}",
@@ -937,6 +938,116 @@
       "title": "Which policy applies where",
       "platform": "The release policy linked above belongs to the platform, publira/publira, and says nothing about the other repositories.",
       "others": "A library, an application, or this site follows the {#policy}organization's security policy{/policy} unless its repository carries a policy of its own. Under it, a repository that publishes releases without a support policy promises no particular release a fix, so report against the newest one, and a repository without releases is fixed on its main branch."
+    }
+  },
+  "brand": {
+    "metadata": {
+      "title": "Brand",
+      "description": "How to write Publira's name, the provisional mark and its icons with the source of each, the colors of the project's own sites, and the terms for use that are confirmed."
+    },
+    "title": "The name, the mark, and the colors",
+    "lead": "For anyone preparing an article, a listing, or an integration page about Publira: how the name is written, which artwork exists and where its source is kept, and the colors the project's own sites use.",
+    "notice": "{#strong}Publira has no official logo yet.{/strong} The artwork on this page is a provisional mark, which stands in until {#commission}the logo being commissioned{/commission} replaces it. No terms for reusing the mark, and no trademark terms for the name or the mark, have been published. {#terms}Terms for use{/terms} lists what is confirmed.",
+    "name": {
+      "title": "Writing the name",
+      "lead": "The project and its platform share one name.",
+      "rule": "The project writes {#code}Publira{/code} as one word, with a capital P and the rest in lowercase: no space, no hyphen, no capital inside it. Lowercase belongs to the names of repositories and packages, which are written exactly as they are published.",
+      "otherLanguages": "In Japanese, Korean, and Chinese text the name stays in Latin letters, as this site's pages in those languages write it.",
+      "correct": {
+        "title": "As the project writes it",
+        "items": {
+          "project": "The project and the platform, in running text and in headings.",
+          "repository": "The platform's repository, as GitHub writes it.",
+          "package": "A package, in lowercase with its scope, as it is published."
+        }
+      },
+      "incorrect": {
+        "title": "Not how the project writes it",
+        "items": {
+          "capitals": "All capitals.",
+          "hyphen": "A hyphen inside the name.",
+          "space": "A space or a second capital inside the name.",
+          "lowercase": "Lowercase for the project in running text. Lowercase is for a repository or a package."
+        }
+      }
+    },
+    "mark": {
+      "title": "The provisional mark",
+      "lead": "The only artwork the project has of its own. It is a stand-in, not a finished logo.",
+      "provisional": "This mark is provisional: its source file says not to treat it as the final logo, and {#commission}an official logo is being commissioned{/commission}. No terms for reusing it have been published, so read {#terms}what is confirmed{/terms} before you use it.",
+      "previews": {
+        "light": {
+          "alt": "The provisional Publira mark on a light background: the hiragana ぱ in off-white on a near-black square tile with rounded corners.",
+          "caption": "On a light background."
+        },
+        "dark": {
+          "alt": "The provisional Publira mark on a dark background.",
+          "caption": "On a dark background."
+        }
+      },
+      "description": "The mark is the hiragana {#ja}ぱ{/ja} from Shippori Mincho B1 ExtraBold, a typeface under the SIL Open Font License 1.1, converted to outlines and set in an off-white called paper on a near-black tile called Sumi, with rounded corners. A script in the platform's repository generates it; nobody drew it. The mark is never set in Shu, the vermilion of the palette below.",
+      "source": {
+        "title": "Source file",
+        "body": "The maintained source is a single SVG in the platform's repository, and the links below lead to it rather than to a copy. SVG is a vector format, so it is the file for print and for any size the PNG icons do not cover. There is no EPS or PDF version.",
+        "files": {
+          "svg": "Provisional mark, SVG, {$size} × {$size} (vector, suits print)",
+          "page": "The SVG's page on GitHub, with its history"
+        }
+      }
+    },
+    "icons": {
+      "title": "Icons",
+      "lead": "PNG renderings of the provisional mark, which are as provisional as the mark itself.",
+      "package": {
+        "title": "Rendered from the source",
+        "body": "The platform's {#code}@publira/brand{/code} package holds three PNG icons rendered from the SVG. The Platform Console uses them as its browser icon and its Apple touch icon. The package is private to the platform's repository and is not published to a registry, so the files are taken from the repository.",
+        "files": {
+          "rounded": "Provisional mark, PNG, {$size} × {$size} px, rounded corners on a transparent background",
+          "square": "Provisional mark, PNG, {$size} × {$size} px, square and filled to its edges, for iOS, which rounds the corners itself"
+        },
+        "directory": "The directory of these icons on GitHub"
+      },
+      "site": {
+        "title": "This site's icon",
+        "body": "This site's own icon is the avatar of the {#organization}Publira organization on GitHub{/organization}, scaled to two sizes. The avatar shows the same provisional mark, and its maintained source is the organization's profile.",
+        "files": {
+          "icon": "This site's browser icon, PNG, {$size} × {$size} px",
+          "appleIcon": "This site's Apple touch icon, PNG, {$size} × {$size} px"
+        }
+      }
+    },
+    "colors": {
+      "title": "Colors",
+      "lead": "The palette of the project's own sites. Every value below is read from the design tokens when this page is built.",
+      "source": "The values come from {#tokens}@publira/design-tokens{/tokens}, the package that holds the colors and font stacks the project's own sites share: this site, EPUB Web, and the comic viewer's site. Its token files, written in the Design Tokens Format Module, are the source of truth. Each color has a role, named for what it is for, and each role that paints a fill comes with a foreground for the text and icons on it, at a contrast ratio of at least 4.5:1.",
+      "scope": "The platform does not use this package. Its web applications take their theme from {#code}@publira/brand{/code} in the platform's repository, and the reader-facing site and the tenant console carry the publisher's own theme. So do not read this palette as the look of a site that runs on Publira.",
+      "roles": {
+        "background": "The page, and the text set directly on it.",
+        "surface": "An area raised slightly off the page, such as a section or a panel.",
+        "card": "A card.",
+        "primary": "Ai, an indigo: the main action, links, and the selected state.",
+        "secondary": "Shu, a vermilion: the second brand color, used sparingly.",
+        "accent": "A quiet highlight, such as hover and the current item.",
+        "muted": "A subdued fill. Its foreground is also the color of secondary text.",
+        "border": "Hairlines and dividers."
+      }
+    },
+    "terms": {
+      "title": "Terms for use",
+      "lead": "Only what a source states. Where nothing is stated, this page grants nothing.",
+      "items": {
+        "none": "No terms for reusing the provisional mark have been published, and neither has a trademark policy for the name or the mark. This page does not set any.",
+        "license": "Publira's repositories are licensed under the Apache License 2.0. Section 6 of that license says it does not grant permission to use the licensor's trade names, trademarks, service marks, or product names, except as required for reasonable and customary use in describing the origin of the work and reproducing the content of the NOTICE file. Do not take the software license as permission to use the name or the mark beyond that.",
+        "font": "The glyph of the provisional mark comes from Shippori Mincho B1, a font under the SIL Open Font License 1.1. The SVG's header comment names the font's family, weight, version, source, copyright holders, and license.",
+        "logo": "The official logo is tracked in {#commission}publira/publira#3406{/commission}. Until it is published with its terms, there is no approved logo to reuse."
+      },
+      "ask": "No source names where to ask for a permission. A question about the project goes in {#issues}an Issue on publira/publira{/issues}, and an answer there is not a grant."
+    },
+    "samples": {
+      "title": "Sample publishers are not the brand",
+      "lead": "What the screenshots show belongs to the seed data, not to Publira's identity.",
+      "seed": "The {#screenshots}screenshots{/screenshots} on this site show the platform running on the development seed data, and the scenario seeds, that ship with its repository. The publisher names, series, covers, banners, and themes in them are sample material. They are not Publira's brand and not a real publisher's, so do not present them as either.",
+      "tenant": "On an install, the reader-facing site and the tenant console carry the publisher's branding and do not use the mark. A publisher sets its own logo, icon, colors, and typefaces, as {#branding}the branding guide{/branding} describes."
     }
   },
   "releases": {
