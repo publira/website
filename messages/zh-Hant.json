@@ -54,7 +54,8 @@
     "screenshot": {
       "alt": "Publira 面向讀者的作品目錄，最上方是租戶的活動橫幅",
       "caption": "以開發用種子資料執行的租戶網站作品目錄。"
-    }
+    },
+    "publishers": "正在評估是否用它來發行？{#link}給出版社：執行 Publira 需要什麼{/link}"
   },
   "projects": {
     "title": "一個平台，以及由它衍生出的函式庫和應用程式",
@@ -896,7 +897,8 @@
     "terms": "使用條款",
     "seedData": "本頁所有截圖均以儲存庫附帶的開發用種子資料和情境種子資料拍攝。",
     "releases": "版本",
-    "security": "安全性"
+    "security": "安全性",
+    "publishers": "給出版社"
   },
   "guides": {
     "page": "指南：{#article}{$title}{/article}",

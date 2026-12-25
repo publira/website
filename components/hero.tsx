@@ -1,4 +1,6 @@
+import { formatRichMessage } from "@publira/intl/react";
 import Image from "next/image";
+import type { ReactNode } from "react";
 
 import heroImage from "#assets/screenshots/host/catalog-plain.png";
 import { BrowserFrame } from "#components/browser-frame";
@@ -14,6 +16,12 @@ const facts = [
   "readerLanguages",
   "license",
 ] as const;
+
+const publishersLink = (chunks: ReactNode) => (
+  <Link className="text-primary underline" href="/publishers">
+    {chunks}
+  </Link>
+);
 
 /** Where development stands, naming the newest documented release. */
 const Status = async ({ release }: { readonly release: string | null }) => {
@@ -38,6 +46,9 @@ export const Hero = async () => {
         </h1>
         <p className="text-muted-foreground mt-6 max-w-2xl text-lg leading-relaxed">
           {t("hero.lead")}
+        </p>
+        <p className="text-muted-foreground mt-3 max-w-2xl leading-relaxed">
+          {formatRichMessage(t, "hero.publishers", { link: publishersLink })}
         </p>
 
         <div className="mt-8 flex flex-wrap items-center gap-3">

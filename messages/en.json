@@ -54,7 +54,8 @@
     "screenshot": {
       "alt": "The Publira reader-facing catalog, led by the tenant's campaign banners",
       "caption": "The catalog of a tenant site, running on the development seed data."
-    }
+    },
+    "publishers": "Deciding whether to publish with it? {#link}What running Publira takes, for publishers{/link}"
   },
   "projects": {
     "title": "One platform, and what grew around it",
@@ -896,7 +897,8 @@
     "terms": "Terms of Use",
     "seedData": "Every screenshot on this page is the development seed data, and the scenario seeds, that ship with the repository.",
     "releases": "Releases",
-    "security": "Security"
+    "security": "Security",
+    "publishers": "For publishers"
   },
   "guides": {
     "page": "Guide: {#article}{$title}{/article}",

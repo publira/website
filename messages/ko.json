@@ -54,7 +54,8 @@
     "screenshot": {
       "alt": "테넌트의 캠페인 배너를 맨 앞에 내세운 Publira 독자용 카탈로그",
       "caption": "개발용 시드 데이터로 실행한 테넌트 사이트의 카탈로그."
-    }
+    },
+    "publishers": "Publira로 서비스할지 검토하고 계신가요? {#link}출판사를 위한 안내: Publira 운영에 필요한 것{/link}"
   },
   "projects": {
     "title": "플랫폼, 그리고 거기서 나온 라이브러리와 애플리케이션",
@@ -896,7 +897,8 @@
     "terms": "이용약관",
     "seedData": "이 페이지의 모든 스크린샷은 저장소에 포함된 개발용 시드 데이터와 시나리오 시드로 촬영했습니다.",
     "releases": "릴리스",
-    "security": "보안"
+    "security": "보안",
+    "publishers": "출판사를 위한 안내"
   },
   "guides": {
     "page": "가이드: {#article}{$title}{/article}",

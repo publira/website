@@ -35,7 +35,7 @@ The project is the public repository and the people who contribute to it.
 
 - Publishes the software under the Apache License 2.0, with its documentation and the notes of every release.
 - Releases fixes, security fixes included, for the newest minor release only, as [the release policy](./docs/deployments/releases) states.
-- Is not your operator. This guide promises no hosted service and no support contract, and the license provides the software as it is, without warranty.
+- Does not run an install for you. The license provides the software as it is, without warranty.
 
 ### One tenant on a shared install
 
@@ -130,7 +130,7 @@ The app is for the same readers as your site, published under your name on the A
 - [Store listings](./docs/mobile-app/store-submission): the name, description, and screenshots, the address of your privacy policy, the answers about what data the app collects, and a reader account the reviewers can sign in with.
 - Each store reviews the app before readers can install it and decides by its own rules, including how an app may sell digital content.
 - A choice of how the app sells: the site's checkout opened in the phone's browser, or the stores' in-app purchase, where the store charges the reader and keeps its commission. [In-app purchase](./docs/mobile-app/purchases-and-sign-in) adds each store's own agreements and payment setup, and a product in both stores for every price.
-- A new build with every upgrade, for now. Until 1.0, an app built from an older release can stop working once the install is two releases past it, as [the release policy](./docs/deployments/releases) states.
+- A new build with every upgrade. Until 1.0, an app built from an older release can stop working once the install is two releases past it, as [the release policy](./docs/deployments/releases) states.
 - A domain that stays. The app is built for one address, so moving the site to another means building and submitting the app again.
 
 ## What to ask an operator
@@ -176,7 +176,7 @@ Ask before you sign, and keep the answers in writing. The questions are the same
 - How long does our site stay up while we move?
 - What do you erase afterwards, and when? Deleting a tenant erases everything the install keeps for it, and cannot be undone.
 
-### What the documentation says moves
+### What can be taken along
 
 - **The software.** It is open source under the Apache License 2.0, each release publishes container images anyone can pull, and it is built to run on ordinary infrastructure rather than one cloud provider.
 - **A whole install.** Its PostgreSQL database, its storage bucket, and its secret encryption keys, backed up as [the backup guide](./docs/deployments/backup-and-restore) describes, restore together into a working install on empty services. All three are needed.
@@ -189,7 +189,7 @@ Ask before you sign, and keep the answers in writing. The questions are the same
 
 None of these is a download. Each takes a decision, a person, and time.
 
-- **Leaving a shared install.** The backup guide covers a whole install, with every tenant in it. The documentation describes no procedure that moves one tenant, with its readers and their purchases, to another install, so agree beforehand how that would be done.
+- **Leaving a shared install.** The backup guide covers a whole install, with every tenant in it, so agree beforehand how your tenant alone would be moved to another install.
 - **Moving to another domain.** Readers and staff sign in again, staff passkeys tied to the console's address stop working, the app is built and submitted again, and the payment and sign-in providers need the new addresses, as [the tenants guide](./docs/operations/tenants) lists. All of this follows the domain rather than the operator, which is why its ownership comes first.
 - **Store accounts and listings.** The app is listed under a developer account, with identifiers that can never be changed. If that account is not yours, getting the listing and its readers across is between you, the operator, and the store.
 - **Payment provider accounts.** Refunds, reconciliation, and subscriptions keep going through the account that took the payment, so that account has to be yours from the start.

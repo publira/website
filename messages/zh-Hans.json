@@ -54,7 +54,8 @@
     "screenshot": {
       "alt": "Publira 面向读者的作品目录，最上方是租户的活动横幅",
       "caption": "使用开发用种子数据运行的租户网站作品目录。"
-    }
+    },
+    "publishers": "正在考虑是否用它来发行作品？{#link}面向出版社：运行 Publira 需要什么{/link}"
   },
   "projects": {
     "title": "一个平台，以及由它衍生出的库和应用",
@@ -896,7 +897,8 @@
     "terms": "使用条款",
     "seedData": "本页所有截图均使用仓库附带的开发用种子数据和场景种子数据拍摄。",
     "releases": "发布版本",
-    "security": "安全"
+    "security": "安全",
+    "publishers": "面向出版社"
   },
   "guides": {
     "page": "指南：{#article}{$title}{/article}",

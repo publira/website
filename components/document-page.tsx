@@ -15,6 +15,10 @@ import { getPageUrl } from "#lib/structured-data";
 // The policies are written in Japanese, and that text is the one that binds.
 const originalLocale: Locale = "ja";
 
+// Any other document says the same in every locale, so none carries the
+// notice that it is a reference translation.
+const policies: ReadonlySet<DocumentName> = new Set(["privacy", "terms"]);
+
 interface DocumentPageProps {
   readonly name: DocumentName;
 }
@@ -61,7 +65,7 @@ export const DocumentPage = async ({ name }: DocumentPageProps) => {
           <h1 className="font-display text-foreground break-phrase text-3xl text-balance sm:text-4xl">
             {frontmatter.title}
           </h1>
-          {locale === originalLocale ? null : (
+          {locale === originalLocale || !policies.has(name) ? null : (
             <p className="border-border mt-6 rounded-md border px-4 py-3 text-sm leading-relaxed">
               {formatRichMessage(t, "documents.referenceTranslation", { link })}
             </p>

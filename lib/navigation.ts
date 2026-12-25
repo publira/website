@@ -9,12 +9,13 @@ export const navigation = ["docs", "libraries", "screenshots"] as const;
 export type NavigationKey = (typeof navigation)[number];
 
 /** The pages the footer lists after the navigation's, which the header has no room for. */
-const footerPages = ["releases", "security"] as const;
+const footerPages = ["publishers", "releases", "security"] as const;
 
 export type FooterNavigationKey = NavigationKey | (typeof footerPages)[number];
 
 const paths = {
   libraries: "/libraries",
+  publishers: "/publishers",
   releases: "/releases",
   screenshots: "/screenshots",
   security: "/security",

@@ -54,7 +54,8 @@
     "screenshot": {
       "alt": "出版社のキャンペーンバナーを先頭に表示したPubliraの読者向けカタログ",
       "caption": "開発用のシードデータで表示したテナントのサイトのカタログです。"
-    }
+    },
+    "publishers": "Publiraでの配信を検討中ですか？ {#link}出版社の方へ: Publiraの運営に必要なこと{/link}"
   },
   "projects": {
     "title": "プラットフォームと、そこから生まれたライブラリやアプリケーション",
@@ -896,7 +897,8 @@
     "terms": "利用規約",
     "seedData": "このページのスクリーンショットはすべて、リポジトリに同梱された開発用のシードデータとシナリオ用のシードで撮影したものです。",
     "releases": "リリース",
-    "security": "セキュリティ"
+    "security": "セキュリティ",
+    "publishers": "出版社の方へ"
   },
   "guides": {
     "page": "ガイド: {#article}{$title}{/article}",

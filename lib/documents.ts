@@ -11,7 +11,7 @@ interface MarkdownDocument {
   };
 }
 
-export type DocumentName = "privacy" | "terms";
+export type DocumentName = "privacy" | "publishers" | "terms";
 
 // Each path is spelled out so the bundler splits every document into a chunk
 // of its own, and a locale without a document fails the type check.
@@ -25,6 +25,13 @@ const documents: Record<
     ko: () => import("#content/ko/privacy.md"),
     "zh-Hans": () => import("#content/zh-Hans/privacy.md"),
     "zh-Hant": () => import("#content/zh-Hant/privacy.md"),
+  },
+  publishers: {
+    en: () => import("#content/en/publishers.md"),
+    ja: () => import("#content/ja/publishers.md"),
+    ko: () => import("#content/ko/publishers.md"),
+    "zh-Hans": () => import("#content/zh-Hans/publishers.md"),
+    "zh-Hant": () => import("#content/zh-Hant/publishers.md"),
   },
   terms: {
     en: () => import("#content/en/terms.md"),
