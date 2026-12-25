@@ -9,11 +9,17 @@ import { ExternalLink, PageSection, PageShell } from "#components/page-shell";
 import { code, strong } from "#components/rich-text";
 import { getMessages } from "#i18n/server";
 import { getPageMetadata } from "#lib/page-metadata";
-import { getRepository, platformRepository } from "#lib/repositories";
 import type { Page } from "#lib/site";
 import { organizationGitHubUrl } from "#lib/structured-data";
 
 const page: Page = "/brand";
+
+const platformRepository = {
+  href: "https://github.com/publira/publira",
+  name: "publira/publira",
+};
+
+const designTokensUrl = "https://github.com/publira/design-tokens";
 
 // Every file is linked where it is maintained, on `main` of the platform's
 // repository, so the page never serves a copy that has fallen behind.
@@ -108,9 +114,7 @@ const staticRenderers = {
     </a>
   ),
   tokens: (chunks: ReactNode) => (
-    <ExternalLink href={getRepository("design-tokens").href}>
-      {chunks}
-    </ExternalLink>
+    <ExternalLink href={designTokensUrl}>{chunks}</ExternalLink>
   ),
 };
 
@@ -186,7 +190,6 @@ const Brand = async () => {
       name={t("brand.metadata.title")}
       page={page}
       title={t("brand.title")}
-      width="text"
     >
       <p className="border-border text-foreground mt-8 rounded-md border px-4 py-3 text-sm leading-relaxed">
         {formatRichMessage(t, "brand.notice", renderers)}
