@@ -14,7 +14,7 @@ const names = [
   "epub-web",
 ] as const;
 
-export type RepositoryName = (typeof names)[number] | "website";
+type RepositoryName = (typeof names)[number] | "website";
 
 export interface Repository {
   readonly href: string;
@@ -35,9 +35,6 @@ export const platformRepository = toRepository("publira");
 
 /** This site's repository. */
 export const websiteRepository = toRepository("website");
-
-/** A repository of the organization, by its name there. */
-export const getRepository = toRepository;
 
 /** The organization's security policy, which a repository without its own follows. */
 export const organizationSecurityPolicyUrl = `${organizationUrl}/.github/blob/main/SECURITY.md`;
