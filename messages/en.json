@@ -969,13 +969,12 @@
           "lowercase": "Lowercase for the project in running text. Lowercase is for a repository or a package."
         }
       },
-      "license": "Publira's repositories are licensed under the Apache License 2.0. Section 6 of that license says it does not grant permission to use the licensor's trade names, trademarks, service marks, or product names, except as required for reasonable and customary use in describing the origin of the work and reproducing the content of the NOTICE file. Do not take the software license as permission to use the name beyond that."
+      "license": "Publira's repositories are licensed under the Apache License 2.0. Section 6 of that license says it does not grant permission to use the licensor's trade names, trademarks, service marks, or product names, except as required for reasonable and customary use in describing the origin of the work and reproducing the content of the NOTICE file."
     },
     "colors": {
       "title": "Colors",
-      "lead": "The palette of the project's own sites. Every value below is read from the design tokens when this page is built.",
+      "lead": "The palette of the project's own sites.",
       "source": "The values come from {#tokens}@publira/design-tokens{/tokens}, the package that holds the colors and font stacks the project's own sites share: this site, EPUB Web, and the comic viewer's site. Its token files, written in the Design Tokens Format Module, are the source of truth. Each color has a role, named for what it is for, and each role that paints a fill comes with a foreground for the text and icons on it, at a contrast ratio of at least 4.5:1.",
-      "scope": "The platform does not use this package. Its web applications take their theme from {#code}@publira/brand{/code} in the platform's repository, and the reader-facing site and the tenant console carry the publisher's own theme. So do not read this palette as the look of a site that runs on Publira.",
       "roles": {
         "background": "The page, and the text set directly on it.",
         "surface": "An area raised slightly off the page, such as a section or a panel.",
@@ -986,12 +985,6 @@
         "muted": "A subdued fill. Its foreground is also the color of secondary text.",
         "border": "Hairlines and dividers."
       }
-    },
-    "samples": {
-      "title": "Sample publishers are not the brand",
-      "lead": "What the screenshots show belongs to the seed data, not to Publira's identity.",
-      "seed": "The {#screenshots}screenshots{/screenshots} on this site show the platform running on the development seed data, and the scenario seeds, that ship with its repository. The publisher names, series, covers, banners, and themes in them are sample material. They are not Publira's brand and not a real publisher's, so do not present them as either.",
-      "tenant": "On an install, the reader-facing site and the tenant console carry the publisher's branding. A publisher sets its own logo, icon, colors, and typefaces, as {#branding}the branding guide{/branding} describes."
     }
   },
   "releases": {

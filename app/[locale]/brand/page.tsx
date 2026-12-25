@@ -3,8 +3,6 @@ import { formatRichMessage } from "@publira/intl/react";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
-import { getGuideRenderers } from "#components/guide-renderers";
-import { Link } from "#components/localized-link";
 import { ExternalLink, PageSection, PageShell } from "#components/page-shell";
 import { code } from "#components/rich-text";
 import { getMessages } from "#i18n/server";
@@ -48,13 +46,8 @@ const palette = [
 const getHex = (role: Role) => colors.color[role].$value.hex;
 
 // The tags of the rich messages that do not depend on the request.
-const staticRenderers = {
+const renderers = {
   code,
-  screenshots: (chunks: ReactNode) => (
-    <Link className="text-primary underline" href="/screenshots">
-      {chunks}
-    </Link>
-  ),
   tokens: (chunks: ReactNode) => (
     <ExternalLink href={designTokensUrl}>{chunks}</ExternalLink>
   ),
@@ -70,12 +63,7 @@ export const generateMetadata = async (): Promise<Metadata> => {
 };
 
 const Brand = async () => {
-  const [t, guides] = await Promise.all([
-    getMessages(),
-    getGuideRenderers(["branding"]),
-  ]);
-
-  const renderers = { ...guides, ...staticRenderers };
+  const t = await getMessages();
 
   return (
     <PageShell
@@ -141,10 +129,9 @@ const Brand = async () => {
         lead={t("brand.colors.lead")}
         title={t("brand.colors.title")}
       >
-        <div className="text-muted-foreground space-y-4 leading-relaxed">
-          <p>{formatRichMessage(t, "brand.colors.source", renderers)}</p>
-          <p>{formatRichMessage(t, "brand.colors.scope", renderers)}</p>
-        </div>
+        <p className="text-muted-foreground leading-relaxed">
+          {formatRichMessage(t, "brand.colors.source", renderers)}
+        </p>
         <ul className="mt-8 grid gap-4 sm:grid-cols-2">
           {palette.map((roles) => {
             const [fill] = roles;
@@ -192,17 +179,6 @@ const Brand = async () => {
             );
           })}
         </ul>
-      </PageSection>
-
-      <PageSection
-        id="samples"
-        lead={t("brand.samples.lead")}
-        title={t("brand.samples.title")}
-      >
-        <div className="text-muted-foreground space-y-4 leading-relaxed">
-          <p>{formatRichMessage(t, "brand.samples.seed", renderers)}</p>
-          <p>{formatRichMessage(t, "brand.samples.tenant", renderers)}</p>
-        </div>
       </PageSection>
     </PageShell>
   );
