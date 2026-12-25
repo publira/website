@@ -860,6 +860,24 @@
     "sectionLink": {
       "label": "「{$section}」小節的連結",
       "copiedNotice": "已將小節連結複製到剪貼簿"
+    },
+    "search": {
+      "open": "搜尋",
+      "openLabel": "搜尋文件",
+      "title": "搜尋文件",
+      "scope": "以你正在閱讀的語言，搜尋 {$version} 的頁面標題、小節標題和內文。",
+      "inputLabel": "搜尋 {$version}",
+      "placeholder": "操作、設定、識別碼",
+      "hint": "輸入你要找的內容：退款之類的操作、某項設定的名稱，或環境變數之類的識別碼。每個詞都必須出現在同一個小節中。",
+      "loading": "正在載入 {$version} 的索引…",
+      "error": "無法載入搜尋索引。頁面和旁邊的導覽仍可正常使用。",
+      "retry": "再試一次",
+      "noResults": "{$version} 中沒有同時包含「{$query}」所有字詞的內容。請減少字詞，或換一個說法。",
+      "results": "找到的小節：{$count}",
+      "resultsLabel": "找到的小節",
+      "page": "頁面本身",
+      "english": "英文",
+      "close": "關閉搜尋"
     }
   },
   "codeBlock": {

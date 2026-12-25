@@ -860,6 +860,24 @@
     "sectionLink": {
       "label": "“{$section}”小节的链接",
       "copiedNotice": "小节链接已复制到剪贴板"
+    },
+    "search": {
+      "open": "搜索",
+      "openLabel": "搜索文档",
+      "title": "搜索文档",
+      "scope": "{$version} 的页面标题、小节标题和正文，使用你正在阅读的语言。",
+      "inputLabel": "搜索 {$version}",
+      "placeholder": "任务、设置项、标识符",
+      "hint": "输入要查找的内容：某项任务 (例如退款)、设置项的名称，或环境变量之类的标识符。所有词必须出现在同一小节中。",
+      "loading": "正在加载 {$version} 的索引…",
+      "error": "无法加载搜索索引。页面和旁边的导航仍可正常使用。",
+      "retry": "重试",
+      "noResults": "{$version} 中没有同时包含“{$query}”中所有词的内容。请减少词数，或换一个说法。",
+      "results": "找到的小节：{$count}",
+      "resultsLabel": "找到的小节",
+      "page": "页面本身",
+      "english": "英文",
+      "close": "关闭搜索"
     }
   },
   "codeBlock": {
