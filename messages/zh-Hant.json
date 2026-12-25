@@ -877,11 +877,49 @@
     "privacy": "隱私權政策",
     "terms": "使用條款",
     "seedData": "本頁所有截圖均以儲存庫附帶的開發用種子資料和情境種子資料拍攝。",
-    "releases": "版本"
+    "releases": "版本",
+    "security": "安全性"
   },
   "guides": {
     "page": "指南：{#article}{$title}{/article}",
     "section": "指南：{#article}{$title}：{$section}{/article}"
+  },
+  "security": {
+    "metadata": {
+      "title": "安全性",
+      "description": "Publira 在何處發布各版本的安全性修正，以及如何私下回報漏洞。"
+    },
+    "title": "安全性修正與漏洞回報",
+    "lead": "來到這裡的讀者有兩種：一種是正在執行 Publira、需要知道某項修正是否與自己有關的人；另一種是發現了問題、需要在不先讓所有人知道的情況下回報的人。",
+    "fixes": {
+      "title": "如果你正在執行 Publira",
+      "lead": "漏洞要等到修正它的版本發布後才會揭露。安全性公告、版本政策和版本資訊都放在平台的儲存庫中。",
+      "steps": {
+        "advisories": "閱讀 publira/publira {#advisories}已發布的安全性公告{/advisories}。每一則都會列出受影響的版本，以及修正該問題的版本。",
+        "supported": "確認{#supportedReleases}哪些版本會獲得修正{/supportedReleases}。這一點以文件中的版本政策為準。",
+        "notes": "在{#releases}版本列表{/releases}中找到包含該修正的版本，並閱讀從你目前執行的版本到該版本之間每個版本的版本資訊。",
+        "upgrading": "依照{#upgrading}升級指南{/upgrading}說明的方式升級：先備份，接著是資料庫遷移和資料庫角色，最後是各個處理程序。"
+      }
+    },
+    "reporting": {
+      "title": "如果你發現了漏洞",
+      "lead": "請私下回報給受影響的儲存庫。",
+      "private": "在 GitHub 上開啟受影響儲存庫的 {#strong}Security{/strong} 分頁，選擇 {#strong}Report a vulnerability{/strong}。這會開啟位於 {#code}https://github.com/publira/<repository>/security/advisories/new{/code} 的公告表單，內容只有你和維護者看得到，後續的討論也都在該討論串中進行。",
+      "notPublic": "請勿在公開的 Issue、pull request 或 Discussion 中描述漏洞。公開回報等於在有修正可以套用之前，就把問題告訴所有人。",
+      "fallback": "如果受影響的儲存庫沒有提供私下回報的管道，請改為{#report}透過 publira/publira 回報{/report}，並在回報中寫明受影響的儲存庫。這項替代做法出自{#policy}組織的安全性政策{/policy}，該政策也說明了回報之後的處理方式。",
+      "include": "回報中附上下列資訊，就能更快重現並修正問題：",
+      "contents": {
+        "repository": "受影響的儲存庫，以及你測試的版本或 commit。",
+        "steps": "重現問題的步驟，以及這些步驟所需的設定或輸入。",
+        "impact": "你所理解的影響：攻擊者能得到什麼，以及誰會受到影響。"
+      },
+      "repositories": "各儲存庫的 Security 分頁"
+    },
+    "policies": {
+      "title": "哪一份政策適用於何處",
+      "platform": "上方連結的版本政策屬於平台，也就是 publira/publira，並不涉及其他儲存庫。",
+      "others": "函式庫、應用程式或本站，除非其儲存庫另有自己的政策，否則遵循{#policy}組織的安全性政策{/policy}。依該政策，有發布版本但沒有支援政策的儲存庫，不承諾為任何特定版本提供修正，因此請針對最新版本回報；沒有發布版本的儲存庫則在其 main 分支上修正。"
+    }
   },
   "releases": {
     "metadata": {
@@ -893,6 +931,7 @@
     "source": "此列表在本站建置時從 {#github}GitHub Releases{/github} 讀取，每當有版本發布，本站就會重新建置。版本資訊本身保留在 GitHub 上，以英文撰寫，每個版本都連結到自己的版本資訊。",
     "skipping": "每個版本的版本資訊，開頭都是營運人員升級到該版本時必須處理的事項。跳過版本升級時，中間每個版本的升級注意事項都必須處理。{#upgrading}升級指南{/upgrading}列出升級步驟，{#releasePolicy}版本政策{/releasePolicy}說明各類版本可能變更哪些內容。",
     "docsNote": "文件為每個次要版本 (例如 {#code}v0.10{/code}) 各提供一組頁面，每組頁面說明的是該次要版本中最新的修補版本。下方每個版本系列都會標示該版本。",
+    "security": "漏洞的修正隨版本發布。{#security}安全性{/security}頁面說明這些修正在何處公告，以及哪些版本會獲得修正。",
     "all": "GitHub 上的所有版本",
     "unavailable": {
       "title": "無法讀取列表",

@@ -10,3 +10,8 @@ import type { ReactNode } from "react";
 export const code = (chunks: ReactNode) => (
   <code className="wrap-anywhere">{chunks}</code>
 );
+
+/** Emphasis in running text, for a rich message's `{#strong}` tag. */
+export const strong = (chunks: ReactNode) => (
+  <strong className="text-foreground font-medium">{chunks}</strong>
+);

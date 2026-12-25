@@ -877,11 +877,49 @@
     "privacy": "Privacy Policy",
     "terms": "Terms of Use",
     "seedData": "Every screenshot on this page is the development seed data, and the scenario seeds, that ship with the repository.",
-    "releases": "Releases"
+    "releases": "Releases",
+    "security": "Security"
   },
   "guides": {
     "page": "Guide: {#article}{$title}{/article}",
     "section": "Guide: {#article}{$title}: {$section}{/article}"
+  },
+  "security": {
+    "metadata": {
+      "title": "Security",
+      "description": "Where Publira publishes the security fixes of each release, and how to report a vulnerability in private."
+    },
+    "title": "Security fixes, and reporting a vulnerability",
+    "lead": "Two readers come here: someone who runs Publira and needs to know whether a fix concerns them, and someone who found a problem and needs to report it without telling everyone first.",
+    "fixes": {
+      "title": "If you run Publira",
+      "lead": "A vulnerability is disclosed once there is a release that fixes it. The advisory, the release policy, and the release notes all live with the platform's repository.",
+      "steps": {
+        "advisories": "Read the {#advisories}published security advisories{/advisories} of publira/publira. Each one names the releases it affects and the release that fixes it.",
+        "supported": "Check {#supportedReleases}which releases receive fixes{/supportedReleases}. The release policy in the documentation decides that.",
+        "notes": "Find the release that carries the fix in the {#releases}list of releases{/releases}, and read the notes of every release between the one you run and that one.",
+        "upgrading": "Upgrade the way {#upgrading}the upgrade guide{/upgrading} describes: the backup first, then the migrations and the database roles, then the processes."
+      }
+    },
+    "reporting": {
+      "title": "If you found a vulnerability",
+      "lead": "Report it in private, to the repository it affects.",
+      "private": "Open the affected repository's {#strong}Security{/strong} tab on GitHub and choose {#strong}Report a vulnerability{/strong}. That opens an advisory form at {#code}https://github.com/publira/<repository>/security/advisories/new{/code}, which only you and the maintainers can read, and the rest of the conversation happens on that thread.",
+      "notPublic": "Do not describe a vulnerability in a public Issue, a pull request, or a Discussion. A public report tells everyone about the problem before there is a fix to apply.",
+      "fallback": "If the affected repository does not offer private reporting, {#report}report it through publira/publira{/report} instead and name the affected repository in the report. That fallback comes from the {#policy}organization's security policy{/policy}, which also says what happens after a report.",
+      "include": "A report is reproduced and fixed sooner when it carries:",
+      "contents": {
+        "repository": "The affected repository, and the version or the commit you tested.",
+        "steps": "The steps that reproduce the problem, with any configuration or input they need.",
+        "impact": "The impact as you understand it: what an attacker gains, and who is affected."
+      },
+      "repositories": "The Security tab of each repository"
+    },
+    "policies": {
+      "title": "Which policy applies where",
+      "platform": "The release policy linked above belongs to the platform, publira/publira, and says nothing about the other repositories.",
+      "others": "A library, an application, or this site follows the {#policy}organization's security policy{/policy} unless its repository carries a policy of its own. Under it, a repository that publishes releases without a support policy promises no particular release a fix, so report against the newest one, and a repository without releases is fixed on its main branch."
+    }
   },
   "releases": {
     "metadata": {
@@ -893,6 +931,7 @@
     "source": "The list is read from {#github}GitHub Releases{/github} when this site is built, and the site is rebuilt when a release is published. The notes themselves stay on GitHub, in English, and each release links to its own.",
     "skipping": "A release's notes begin with what an operator has to do when upgrading to it. An upgrade that skips releases has to act on the upgrade notes of every release in between. {#upgrading}The upgrade guide{/upgrading} gives the steps, and {#releasePolicy}the release policy{/releasePolicy} says what each kind of release may change.",
     "docsNote": "The documentation has one set of pages for each minor version, such as {#code}v0.10{/code}, and each set describes the newest patch release of that minor version. Each series below names that release.",
+    "security": "Fixes for vulnerabilities ship in releases. {#security}Security{/security} says where they are announced and which releases receive them.",
     "all": "All releases on GitHub",
     "unavailable": {
       "title": "The list could not be read",

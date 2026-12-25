@@ -3,29 +3,7 @@ import { getRootLocale } from "#i18n/locale";
 import { getMessages } from "#i18n/server";
 import { getDocsLandingPath } from "#lib/docs";
 import { getFooterNavigation } from "#lib/navigation";
-
-const repositories = [
-  { href: "https://github.com/publira/publira", name: "publira/publira" },
-  {
-    href: "https://github.com/publira/comic-viewer",
-    name: "publira/comic-viewer",
-  },
-  { href: "https://github.com/publira/epub", name: "publira/epub" },
-  {
-    href: "https://github.com/publira/messageformat-dart",
-    name: "publira/messageformat-dart",
-  },
-  { href: "https://github.com/publira/intl", name: "publira/intl" },
-  {
-    href: "https://github.com/publira/next-cache-handlers",
-    name: "publira/next-cache-handlers",
-  },
-  {
-    href: "https://github.com/publira/design-tokens",
-    name: "publira/design-tokens",
-  },
-  { href: "https://github.com/publira/epub-web", name: "publira/epub-web" },
-];
+import { repositories } from "#lib/repositories";
 
 const policies = ["privacy", "terms"] as const;
 
