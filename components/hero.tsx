@@ -19,12 +19,6 @@ const facts = [
   "license",
 ] as const;
 
-const publishersLink = (chunks: ReactNode) => (
-  <Link className="text-primary underline" href="/publishers">
-    {chunks}
-  </Link>
-);
-
 const releasesLink = (chunks: ReactNode) => (
   <Link className="text-primary underline" href="/releases">
     {chunks}
@@ -74,9 +68,6 @@ export const Hero = async () => {
         </h1>
         <p className="text-muted-foreground mt-6 max-w-2xl text-lg leading-relaxed">
           {t("hero.lead")}
-        </p>
-        <p className="text-muted-foreground mt-3 max-w-2xl leading-relaxed">
-          {formatRichMessage(t, "hero.publishers", { link: publishersLink })}
         </p>
 
         <div className="mt-8 flex flex-wrap items-center gap-3">
