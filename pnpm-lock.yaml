@@ -201,8 +201,8 @@ importers:
         specifier: 0.1.2
         version: 0.1.2(next@16.5.3(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
       '@sugar-high/react':
-        specifier: 2.5.2
-        version: 2.5.2(react@19.3.1)
+        specifier: 2.5.3
+        version: 2.5.3(react@19.3.1)
       '@sugar-high/remark':
         specifier: 1.0.5
         version: 1.0.5
@@ -231,8 +231,8 @@ importers:
         specifier: 6.0.0
         version: 6.0.0
       sugar-high:
-        specifier: 2.8.0
-        version: 2.8.0
+        specifier: 2.8.1
+        version: 2.8.1
       yaml:
         specifier: 2.9.1
         version: 2.9.1
@@ -1444,8 +1444,8 @@ packages:
   '@sonarsource/analyzer-commons-configurations@2.31.0-5284':
     resolution: {integrity: sha512-ruk3blMs9BE9RNSp9LPpWZAIjxJmq4Cp00E3cELIHz7Kym3WxdWGRlKOMYLRQ5tJg/de7jN5AtEElY3bGIfTcw==}
 
-  '@sugar-high/react@2.5.2':
-    resolution: {integrity: sha512-yggmIau12wggcxxABjHMKucJeojrVD+BGva5vU5eQazPfUX5jUeZbnGzwzJsp/1WGsvEeouM9D266JjRWvX2fA==}
+  '@sugar-high/react@2.5.3':
+    resolution: {integrity: sha512-frFC3ZlJX9PO77na5JgWpX9yFKHnrStP5GFi87hbLyjsSwIZNIgaAWdHJqwd5XCJlsD1ZkF1T3OG/tgFY6r15Q==}
     peerDependencies:
       react: ^18.0.0 || ^19.0.0
 
@@ -3937,8 +3937,8 @@ packages:
       babel-plugin-macros:
         optional: true
 
-  sugar-high@2.8.0:
-    resolution: {integrity: sha512-tiuB19ISlqfAO0JiggnCuWhOC+IrB6Mh6bSTXY+BXQ42hGU8ArqSp+vNkC+lH0VrhyoW4c6dSJShbE94LOHoSg==}
+  sugar-high@2.8.1:
+    resolution: {integrity: sha512-ZIO0nGQHOUbyKaoAXpy8ephPTpurlA3gUxwvHPLjw0I9XXiorT6vOxi5sN0x9pLzTQouoS1+Y960WlRLzB8V+A==}
 
   supports-color@7.2.0:
     resolution: {integrity: sha512-qpCAvRl9stuOHveKsn7HncJRvv501qIacKzQlO/+Lwxc9+0q2wLyv4Dfvt80/DPn2pqOBsJdDiogXGR9+OvwRw==}
@@ -5176,14 +5176,14 @@ snapshots:
 
   '@sonarsource/analyzer-commons-configurations@2.31.0-5284': {}
 
-  '@sugar-high/react@2.5.2(react@19.3.1)':
+  '@sugar-high/react@2.5.3(react@19.3.1)':
     dependencies:
       react: 19.3.1
-      sugar-high: 2.8.0
+      sugar-high: 2.8.1
 
   '@sugar-high/remark@1.0.5':
     dependencies:
-      sugar-high: 2.8.0
+      sugar-high: 2.8.1
       unist-util-map: 4.0.0
 
   '@swc/helpers@0.5.24': {}
@@ -8094,7 +8094,7 @@ snapshots:
       client-only: 0.0.1
       react: 19.3.1
 
-  sugar-high@2.8.0: {}
+  sugar-high@2.8.1: {}
 
   supports-color@7.2.0:
     dependencies:
