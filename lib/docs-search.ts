@@ -87,8 +87,9 @@ const findMatches = (text: string, terms: readonly string[]) => {
   for (const [index, character] of [...text].entries()) {
     const part = fold(character);
 
-    // One entry for each character the original one folds to.
-    starts.push(...Array.from(part, () => index));
+    // One entry for each UTF-16 code unit the character folds to, the unit
+    // `indexOf` and `length` count in.
+    starts.push(...Array.from({ length: part.length }, () => index));
     folded += part;
   }
 

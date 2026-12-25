@@ -228,6 +228,18 @@ describe("excerpts", () => {
     );
     expect(getExcerpt(result)?.endsWith("…")).toBeTruthy();
   });
+
+  it("marks the match itself after characters of two code units", () => {
+    const [result] = searchDocs(
+      {
+        pages: [{ path: "emoji", title: "Emoji" }],
+        sections: [[0, "", "", "🚀🚀 needle 𠮷野家 tail"]],
+      },
+      "needle 野家"
+    );
+
+    expect(getExcerpt(result)).toBe("🚀🚀 [needle] 𠮷[野家] tail");
+  });
 });
 
 describe(getSearchTerms, () => {
