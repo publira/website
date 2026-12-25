@@ -850,6 +850,13 @@
       "previous": "{$latest} 的上一個發布版本，{$latest} 發布後不再獲得修正。",
       "lastOfMajor": "{$major}.x 的最後一個發布版本，不再獲得修正。",
       "olderNote": "這些發布版本不再獲得修正。"
+    },
+    "toc": {
+      "label": "本頁內容"
+    },
+    "sectionLink": {
+      "label": "「{$section}」小節的連結",
+      "copiedNotice": "已將小節連結複製到剪貼簿"
     }
   },
   "codeBlock": {

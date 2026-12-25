@@ -850,6 +850,13 @@
       "previous": "{$latest} 的上一个发布版本，{$latest} 发布后不再获得修复。",
       "lastOfMajor": "{$major}.x 的最后一个发布版本，不再获得修复。",
       "olderNote": "这些发布版本不再获得修复。"
+    },
+    "toc": {
+      "label": "本页内容"
+    },
+    "sectionLink": {
+      "label": "“{$section}”小节的链接",
+      "copiedNotice": "小节链接已复制到剪贴板"
     }
   },
   "codeBlock": {

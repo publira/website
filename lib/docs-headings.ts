@@ -14,6 +14,8 @@ export interface DocsHeading {
   readonly depth: number;
   /** The `id` the rendered heading has. */
   readonly id: string;
+  /** The heading as a reader sees it, inline code and emphasis included. */
+  readonly text: string;
 }
 
 interface HtmlNode {
@@ -21,7 +23,14 @@ interface HtmlNode {
   properties?: { id?: unknown };
   tagName?: string;
   type: string;
+  value?: string;
 }
+
+/** The text a node shows, out of the elements it is marked up with. */
+const getNodeText = (node: HtmlNode): string =>
+  node.type === "text"
+    ? (node.value ?? "")
+    : (node.children ?? []).map(getNodeText).join("");
 
 const headingDepths = new Map([
   ["h1", 1],
@@ -39,7 +48,11 @@ const rehypeCollectHeadings =
       const depth = headingDepths.get(node.tagName ?? "");
 
       if (depth) {
-        headings.push({ depth, id: String(node.properties?.id ?? "") });
+        headings.push({
+          depth,
+          id: String(node.properties?.id ?? ""),
+          text: getNodeText(node).trim(),
+        });
       }
 
       for (const child of node.children ?? []) {

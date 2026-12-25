@@ -7,8 +7,14 @@ import { getMessages } from "#i18n/server";
 
 export const imageClassName = "border-border mt-6 rounded-md border";
 
-/** The text of a code block, out of the spans Sugar High splits it into. */
-const getText = (node: ReactNode): string => {
+/** The classes of the headings an article has below its title. */
+export const headingClassNames = {
+  h2: "font-display text-foreground break-phrase mt-12 text-2xl text-balance",
+  h3: "text-foreground mt-8 font-medium",
+};
+
+/** The text of a node, out of the elements it is marked up with. */
+export const getText = (node: ReactNode): string => {
   if (Array.isArray(node)) {
     return node.map(getText).join("");
   }
@@ -41,15 +47,12 @@ export const mdxComponents = {
     />
   ),
   h2: ({ children, ...props }) => (
-    <h2
-      className="font-display text-foreground break-phrase mt-12 text-2xl text-balance"
-      {...props}
-    >
+    <h2 className={headingClassNames.h2} {...props}>
       {children}
     </h2>
   ),
   h3: ({ children, ...props }) => (
-    <h3 className="text-foreground mt-8 font-medium" {...props}>
+    <h3 className={headingClassNames.h3} {...props}>
       {children}
     </h3>
   ),

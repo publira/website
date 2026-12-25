@@ -850,6 +850,13 @@
       "previous": "{$latest}の一つ前のリリースです。{$latest}のリリースで修正の提供が終わりました。",
       "lastOfMajor": "{$major}.xの最後のリリースです。修正は提供されていません。",
       "olderNote": "これらのリリースには修正が提供されません。"
+    },
+    "toc": {
+      "label": "このページの内容"
+    },
+    "sectionLink": {
+      "label": "セクション「{$section}」へのリンク",
+      "copiedNotice": "セクションへのリンクをクリップボードにコピーしました"
     }
   },
   "codeBlock": {

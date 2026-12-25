@@ -850,6 +850,13 @@
       "previous": "The release before {$latest}. It stopped receiving fixes when {$latest} was released.",
       "lastOfMajor": "The last {$major}.x release. It no longer receives fixes.",
       "olderNote": "These releases no longer receive fixes."
+    },
+    "toc": {
+      "label": "On this page"
+    },
+    "sectionLink": {
+      "label": "Link to the section “{$section}”",
+      "copiedNotice": "The link to the section is on the clipboard"
     }
   },
   "codeBlock": {
