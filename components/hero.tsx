@@ -58,7 +58,7 @@ const Status = async () => {
 
 export const Hero = async () => {
   const [locale, t] = await Promise.all([getRootLocale(), getMessages()]);
-  const docsHref = await getDocsLandingPath(locale);
+  const docsHref = getDocsLandingPath(locale);
 
   return (
     <section>

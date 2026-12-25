@@ -5,31 +5,20 @@ import { getPathname } from "#i18n/navigation";
 import { routing } from "#i18n/routing";
 import { getDocsLandingPath, getDocsPath, latestVersion } from "#lib/docs";
 
-const getDocsRedirects = async () => {
+const getDocsRedirects = () => {
   try {
-    const redirects = await Promise.all(
-      routing.locales.map(async (locale) => {
-        const source = getPathname({
-          href: getDocsPath(latestVersion),
-          locale,
-        });
-
-        const href = await getDocsLandingPath(locale);
-
-        return {
-          source,
-          destination: getPathname({ href, locale }),
-          permanent: false,
-        };
-      })
-    );
-
-    return redirects.filter(
-      ({ destination, source }) => source !== destination
-    );
+    return routing.locales
+      .map((locale) => ({
+        source: getPathname({ href: getDocsPath(latestVersion), locale }),
+        destination: getPathname({ href: getDocsLandingPath(locale), locale }),
+        permanent: false,
+      }))
+      .filter(({ destination, source }) => source !== destination);
   } catch (error) {
     // `next typegen` can run before the docs have been fetched.
-    if (error instanceof Error && "code" in error && error.code === "ENOENT") {
+    const cause = error instanceof Error ? error.cause : null;
+
+    if (cause instanceof Error && "code" in cause && cause.code === "ENOENT") {
       return [];
     }
 

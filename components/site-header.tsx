@@ -34,7 +34,7 @@ export const SiteHeader = async ({
     getMessages(),
   ]);
 
-  const navigation = getNavigation(await getDocsLandingPath(currentLocale)).map(
+  const navigation = getNavigation(getDocsLandingPath(currentLocale)).map(
     ({ current, href, key }) => ({
       current: key === section ? current : undefined,
       label: t(`header.navigation.${key}`),

@@ -1,5 +1,4 @@
 import { readFileSync } from "node:fs";
-import { readFile } from "node:fs/promises";
 import path from "node:path";
 
 import { parse } from "yaml";
@@ -85,30 +84,16 @@ export interface DocsTree {
 }
 
 let snapshot: DocsSnapshot | undefined;
-let loadingSnapshot: Promise<DocsSnapshot> | null = null;
 
 // SAFETY: the fetch script writes this shape.
 const parseSnapshot = (source: string) => JSON.parse(source) as DocsSnapshot;
 
-const loadSnapshot = () => {
-  if (snapshot) {
-    return Promise.resolve(snapshot);
-  }
-
-  loadingSnapshot ??= readFile(docsSnapshotPath, "utf-8")
-    .then((source) => {
-      snapshot ??= parseSnapshot(source);
-
-      return snapshot;
-    })
-    .finally(() => {
-      loadingSnapshot = null;
-    });
-
-  return loadingSnapshot;
-};
-
-/** What `scripts/fetch-docs.ts` read before the build, which never changes. */
+/**
+ * What `scripts/fetch-docs.ts` read before the build, which never changes. It
+ * is read synchronously: a page that waited for the file while it is
+ * prerendered would count as one that needs data at request time, and fail the
+ * build whenever it is the first page its worker renders.
+ */
 const readSnapshot = () => {
   if (!snapshot) {
     try {
@@ -460,9 +445,7 @@ export const getDocsNavigation = (
 };
 
 /** The newest version's index page, or its first page when it has no index. */
-export const getDocsLandingPath = async (locale: Locale) => {
-  await loadSnapshot();
-
+export const getDocsLandingPath = (locale: Locale) => {
   const version = getCurrentVersion();
   const segment = version === nextVersion ? nextVersion : latestVersion;
 
