@@ -240,6 +240,24 @@ describe("excerpts", () => {
 
     expect(getExcerpt(result)).toBe("🚀🚀 [needle] 𠮷[野家] tail");
   });
+
+  it.each([
+    ["half-width kana with a voiced mark", "ｶﾞｲﾄﾞ", "ガイド"],
+    ["a letter and a combining accent", "cafe\u0301", "café"],
+    ["Korean letters typed apart", "ㄱㅏ", "가"],
+  ])("finds and marks %s in a long section", (_, written, query) => {
+    const [result] = searchDocs(
+      {
+        pages: [{ path: "long", title: "Long" }],
+        sections: [
+          [0, "", "", `${"word ".repeat(80)}${written} ${"tail ".repeat(80)}`],
+        ],
+      },
+      query
+    );
+
+    expect(getExcerpt(result)).toContain(` [${written}] `);
+  });
 });
 
 describe(getSearchTerms, () => {

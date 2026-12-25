@@ -76,36 +76,52 @@ export const getSearchTerms = (query: string) => [
 ];
 
 /**
- * Where each term first stands in `text`, in the positions of `text` itself.
- * Folding can change a string's length, so the folded text is searched one
- * character of the original at a time.
+ * `characters` in the groups that fold the same alone as in the whole text.
+ * Folding can join neighbors, such as a half-width `ｶ` and the voiced mark
+ * after it, so a character stays with the ones before it as long as the two
+ * fold differently together than apart.
  */
-const findMatches = (text: string, terms: readonly string[]) => {
-  const starts: number[] = [];
-  let folded = "";
+const getFoldedGroups = (characters: readonly string[]) => {
+  const groups: { end: number; folded: string; start: number }[] = [];
+  let source = "";
 
-  for (const [index, character] of [...text].entries()) {
-    const part = fold(character);
+  for (const [index, character] of characters.entries()) {
+    const alone = fold(character);
+    const joined = fold(source + character);
+    const last = groups.at(-1);
 
-    // One entry for each UTF-16 code unit the character folds to, the unit
-    // `indexOf` and `length` count in.
-    starts.push(...Array.from({ length: part.length }, () => index));
-    folded += part;
+    if (last && joined !== last.folded + alone) {
+      source += character;
+      last.end = index + 1;
+      last.folded = joined;
+    } else {
+      source = character;
+      groups.push({ end: index + 1, folded: alone, start: index });
+    }
   }
 
-  const characters = [...text];
+  return groups;
+};
+
+/**
+ * Where each term first stands in `text`, in the characters of `text` itself.
+ * Folding can change a string's length, so each UTF-16 code unit of the folded
+ * text, the unit `indexOf` and `length` count in, is traced to its group.
+ */
+const findMatches = (text: string, terms: readonly string[]) => {
+  const groups = getFoldedGroups([...text]);
+  const folded = groups.map((group) => group.folded).join("");
+
+  const units = groups.flatMap((group) =>
+    Array.from({ length: group.folded.length }, () => group)
+  );
 
   return terms.flatMap((term) => {
     const at = folded.indexOf(term);
+    const first = units[at];
+    const last = units[at + term.length - 1];
 
-    if (at === -1) {
-      return [];
-    }
-
-    const start = starts[at] ?? 0;
-    const end = (starts[at + term.length - 1] ?? start) + 1;
-
-    return [{ characters, end, start }];
+    return first && last ? [{ end: last.end, start: first.start }] : [];
   });
 };
 
