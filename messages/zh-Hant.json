@@ -49,7 +49,7 @@
     },
     "status": {
       "title": ".input {$stage :string}\n.match $stage\npre {{仍在開發中}}\nstable {{版本與升級}}\n* {{開發現況}}",
-      "body": ".input {$stage :string}\n.match $stage\npre {{Publira 仍在積極開發中，最新版本 v{$version} 也尚不適合用於正式環境。本頁介紹的功能目前都能運作，也可以用每個版本發布的映像檔和一個 Compose 檔案完成部署；但若要實際提供給出版社使用，仍需閱讀程式碼、依自己的環境調整，並跟進每個 0.x 次要版本可能帶來的變更。請把它視為可供評估、二次開發和參與貢獻的專案，而不是成品。}}\nstable {{最新版本為 v{$version}。{#releasePolicy}版本政策{/releasePolicy}說明各類版本可能變更哪些內容、哪些版本會獲得修正，{#upgrading}升級指南{/upgrading}則說明如何把部署從一個版本升級到下一個版本。{#releases}版本列表{/releases}連結到每個版本的版本資訊，其中列出營運人員必須處理的每一項變更。}}\n* {{本頁建置時未能取得已發布版本的列表，因此這裡不標示版本號。{#releases}版本列表{/releases}可以連到每個版本及其版本資訊，版本政策則記載在文件中。}}"
+      "body": ".input {$stage :string}\n.match $stage\npre {{Publira 仍在積極開發中，最新版本 v{$version} 也尚不適合用於正式環境。本頁介紹的功能目前都能運作，也可以用每個版本發布的映像檔和一個 Compose 檔案完成部署；但若要實際提供給出版社使用，仍需閱讀程式碼、依自己的環境調整，並跟進每個 0.x 次要版本可能帶來的變更。請把它視為可供評估、二次開發和參與貢獻的專案，而不是成品。}}\nstable {{最新版本為 v{$version}。{#releasePolicy}版本政策{/releasePolicy}說明各類版本可能變更哪些內容、哪些版本會獲得修正，{#upgrading}升級指南{/upgrading}則說明如何把部署從一個版本升級到下一個版本。{#releases}版本列表{/releases}連結到每個版本的版本資訊，其中列出營運人員必須處理的每一項變更。}}\n* {{{#releases}版本列表{/releases}可以連到每個版本及其版本資訊，版本政策則記載在文件中。}}"
     },
     "screenshot": {
       "alt": "Publira 面向讀者的作品目錄，最上方是租戶的活動橫幅",
