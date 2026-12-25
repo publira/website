@@ -1,11 +1,15 @@
+import { formatRichMessage } from "@publira/intl/react";
 import Image from "next/image";
+import type { ReactNode } from "react";
 
 import heroImage from "#assets/screenshots/host/catalog-plain.png";
 import { BrowserFrame } from "#components/browser-frame";
+import { getGuideRenderers } from "#components/guide-renderers";
 import { Link } from "#components/localized-link";
 import { getRootLocale } from "#i18n/locale";
 import { getMessages } from "#i18n/server";
 import { getDocsLandingPath, getLatestRelease } from "#lib/docs";
+import { getReleaseStage } from "#lib/release-stage";
 
 const facts = [
   "nextApps",
@@ -15,14 +19,40 @@ const facts = [
   "license",
 ] as const;
 
-/** Where development stands, naming the newest documented release. */
-const Status = async ({ release }: { readonly release: string | null }) => {
-  const t = await getMessages();
+const releasesLink = (chunks: ReactNode) => (
+  <Link className="text-primary underline" href="/releases">
+    {chunks}
+  </Link>
+);
+
+/**
+ * Where development stands, by the newest published release: the warning that
+ * goes with a 0.x release while that is what it is, the release policy from
+ * 1.0.0 on, and neither a version nor a claim when the build read no release.
+ */
+const Status = async () => {
+  const [t, guides] = await Promise.all([
+    getMessages(),
+    getGuideRenderers(["releasePolicy", "upgrading"]),
+  ]);
+
+  const release = getLatestRelease();
+  const stage = getReleaseStage(release);
 
   return (
-    <p className="text-muted-foreground mt-2 text-sm leading-relaxed">
-      {t("hero.status.body", { version: release ?? "none" })}
-    </p>
+    <div className="border-border mt-10 max-w-2xl border-t pt-6">
+      <p className="text-foreground text-sm font-medium">
+        {t("hero.status.title", { stage })}
+      </p>
+      <p className="text-muted-foreground mt-2 text-sm leading-relaxed">
+        {formatRichMessage(
+          t,
+          "hero.status.body",
+          { ...guides, releases: releasesLink },
+          { stage, version: release ?? "" }
+        )}
+      </p>
+    </div>
   );
 };
 
@@ -79,12 +109,7 @@ export const Hero = async () => {
           ))}
         </dl>
 
-        <div className="border-border mt-10 max-w-2xl border-t pt-6">
-          <p className="text-foreground text-sm font-medium">
-            {t("hero.status.title")}
-          </p>
-          <Status release={getLatestRelease()} />
-        </div>
+        <Status />
 
         <figure className="mt-14">
           <BrowserFrame address="publisher.example / catalog">
