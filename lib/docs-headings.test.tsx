@@ -11,6 +11,7 @@ import {
   getHeadingFragment,
   getMarkdownHeadings,
 } from "#lib/docs-headings";
+import { getDocsToc } from "#lib/docs-toc";
 
 const article = (...headings: string[]) =>
   [
@@ -151,5 +152,79 @@ describe(getMarkdownHeadings, () => {
       },
       { depth: 3, id: "the-first-run", text: "The first run" },
     ]);
+  });
+});
+
+describe(getDocsToc, () => {
+  afterEach(cleanup);
+
+  it("nests each part under its section and tells repeated headings apart", async () => {
+    const toc = getDocsToc(await getMarkdownHeadings(english));
+
+    expect(toc).toStrictEqual([
+      {
+        children: [{ children: [], id: "probing", text: "Probing" }],
+        id: "health-checks",
+        text: "Health checks",
+      },
+      {
+        children: [
+          { children: [], id: "what-to-alert-on", text: "What to alert on" },
+        ],
+        id: "logs",
+        text: "Logs",
+      },
+      {
+        children: [{ children: [], id: "probing-1", text: "Probing" }],
+        id: "metrics",
+        text: "Metrics",
+      },
+    ]);
+  });
+
+  it("names the ids the rendered translation has, in its own characters", async () => {
+    await renderArticle(japanese);
+
+    const toc = getDocsToc(await getMarkdownHeadings(japanese));
+    const items = toc.flatMap((item) => [item, ...item.children]);
+
+    expect(items.map(({ id }) => id)).toStrictEqual([
+      "ヘルスチェック",
+      "プローブ",
+      "ログ",
+      "アラートを設定するログ",
+      "メトリクス",
+      "プローブ-1",
+    ]);
+
+    for (const { id, text } of items) {
+      const heading = followFragment(encodeURIComponent(id));
+
+      expect(heading?.textContent).toBe(text);
+    }
+  });
+
+  it("leaves out the title and the levels below a part", async () => {
+    const toc = getDocsToc(
+      await getMarkdownHeadings(
+        article(
+          "# Title",
+          "### Before any section",
+          "## Section",
+          "#### Detail"
+        )
+      )
+    );
+
+    expect(toc).toStrictEqual([
+      { children: [], id: "before-any-section", text: "Before any section" },
+      { children: [], id: "section", text: "Section" },
+    ]);
+  });
+
+  it("is empty for an article without sections", async () => {
+    await expect(
+      getMarkdownHeadings(article()).then(getDocsToc)
+    ).resolves.toStrictEqual([]);
   });
 });

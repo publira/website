@@ -1,11 +1,14 @@
 import { evaluate } from "@mdx-js/mdx";
 import remarkSugarHigh from "@sugar-high/remark";
 import Image from "next/image";
+import type { ComponentProps } from "react";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import { lang } from "sugar-high/lang";
 
+import { SectionLink } from "#components/section-link";
 import { getRootLocale } from "#i18n/locale";
 import type { Locale } from "#i18n/routing";
+import { getMessages } from "#i18n/server";
 import {
   docsSourceLocale,
   findPage,
@@ -20,7 +23,12 @@ import {
 import type { DocsTrees, DocsVersion } from "#lib/docs";
 import { docsRehypePlugins, docsRemarkPlugins } from "#lib/docs-headings";
 
-import { imageClassName, mdxComponents } from "../mdx-components";
+import {
+  getText,
+  headingClassNames,
+  imageClassName,
+  mdxComponents,
+} from "../mdx-components";
 
 interface MarkdownNode {
   children?: MarkdownNode[];
@@ -134,7 +142,43 @@ const DocsImage = (props: MarkdownImageProps) => {
   );
 };
 
-const docsComponents = { ...mdxComponents, img: DocsImage };
+interface SectionHeadingProps extends ComponentProps<"h2"> {
+  readonly level: "h2" | "h3";
+}
+
+/**
+ * A heading of an article with the link to itself, which the list of sections
+ * leads to as well. A heading `rehype-slug` gave no id is
+ * left as it is.
+ */
+const SectionHeading = async ({
+  children,
+  id,
+  level: Heading,
+  ...props
+}: SectionHeadingProps) => {
+  const t = await getMessages();
+
+  return (
+    <Heading className={headingClassNames[Heading]} id={id} {...props}>
+      {children}
+      {id ? (
+        <SectionLink
+          copiedNotice={t("docs.sectionLink.copiedNotice")}
+          id={id}
+          label={t("docs.sectionLink.label", { section: getText(children) })}
+        />
+      ) : null}
+    </Heading>
+  );
+};
+
+const docsComponents = {
+  ...mdxComponents,
+  h2: (props: ComponentProps<"h2">) => <SectionHeading level="h2" {...props} />,
+  h3: (props: ComponentProps<"h3">) => <SectionHeading level="h3" {...props} />,
+  img: DocsImage,
+};
 
 interface DocsContentProps {
   readonly slug: readonly string[];

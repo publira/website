@@ -87,6 +87,8 @@ The documentation changes with a deployment, and every production deployment, wh
 
 publira/publira's webhook, `/api/webhooks/github`, handles the rest. A push to `main` that changes a file under `mobile/config/` revalidates the schemas; one that changes `docs/` starts nothing. A stable release being published, unpublished, deleted, or moved into or out of prerelease POSTs to the Deploy Hook at once, which refreshes the stable docs and home page. Edits to published releases also trigger reconciliation because their tag and prerelease status can change. The build checks the current Release list on each deployment. A tag push leaves the release set alone, since the images are pushed before the Release is published.
 
+An article's `h2` and `h3` headings each carry a link to themselves that also copies the URL (`components/section-link.tsx`), and `components/docs-toc.tsx` lists them as "On this page": beside the article from the `xl` breakpoint, where it marks the section being read, and as a disclosure above it on a narrower screen. The list is built from the same parse of the Markdown that gives the headings their ids (`lib/docs-headings.ts`), so the two cannot disagree.
+
 The build, the webhook, and the scheduled check use these environment variables:
 
 | Variable | What it is for |

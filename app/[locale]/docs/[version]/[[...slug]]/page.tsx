@@ -7,6 +7,7 @@ import {
   DocsHeading,
   DocsNotices,
 } from "#components/docs-page";
+import { DocsToc } from "#components/docs-toc";
 import { getRootLocale } from "#i18n/locale";
 import { getAlternates, getOpenGraph } from "#i18n/metadata";
 import { getPathname } from "#i18n/navigation";
@@ -133,15 +134,21 @@ const Docs = async ({ params }: Props) => {
     );
   }
 
+  // The article keeps its reading width, and the list of its sections takes
+  // the room a wide screen has beside it.
   return (
-    <>
-      <DocsNotices slug={slug} version={version} />
-      <article className="text-muted-foreground">
-        <DocsHeading slug={slug} version={version} />
-        <DocsContent slug={slug} version={version} />
-      </article>
-      <DocsAdjacentPages slug={slug} version={version} />
-    </>
+    <div className="xl:grid xl:grid-cols-[minmax(0,48rem)_11rem] xl:items-start xl:gap-x-8 2xl:grid-cols-[minmax(0,48rem)_13rem] 2xl:gap-x-16">
+      <div className="max-w-3xl min-w-0">
+        <DocsNotices slug={slug} version={version} />
+        <article className="text-muted-foreground">
+          <DocsHeading slug={slug} version={version} />
+          <DocsToc placement="disclosure" slug={slug} version={version} />
+          <DocsContent slug={slug} version={version} />
+        </article>
+        <DocsAdjacentPages slug={slug} version={version} />
+      </div>
+      <DocsToc placement="aside" slug={slug} version={version} />
+    </div>
   );
 };
 

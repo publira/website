@@ -851,6 +851,13 @@
       "previous": "{$latest} 직전 릴리스입니다. {$latest}가 릴리스되면서 수정 제공이 끝났습니다.",
       "lastOfMajor": "{$major}.x의 마지막 릴리스입니다. 더 이상 수정이 제공되지 않습니다.",
       "olderNote": "이 릴리스들에는 더 이상 수정이 제공되지 않습니다."
+    },
+    "toc": {
+      "label": "이 페이지의 내용"
+    },
+    "sectionLink": {
+      "label": "‘{$section}’ 섹션으로 가는 링크",
+      "copiedNotice": "섹션 링크를 클립보드에 복사했습니다"
     }
   },
   "codeBlock": {

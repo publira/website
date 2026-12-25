@@ -23,11 +23,11 @@ const DocsLayout = async ({
   return (
     <>
       <SiteHeader section="docs" />
-      <div className="mx-auto max-w-6xl px-5 sm:px-8 lg:grid lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-16">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8 lg:grid lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-16 xl:max-w-[80rem] xl:gap-8 2xl:max-w-[92rem] 2xl:gap-16">
         <aside className="border-border border-b py-8 lg:border-b-0 lg:py-20">
           <DocsSidebar version={version} />
         </aside>
-        <main className="max-w-3xl py-12 sm:py-16 lg:py-20">{children}</main>
+        <main className="min-w-0 py-12 sm:py-16 lg:py-20">{children}</main>
       </div>
       <SiteFooter />
     </>
