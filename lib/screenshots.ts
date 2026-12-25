@@ -399,6 +399,40 @@ export const getScreenshots = async (): Promise<
 };
 
 /**
+ * One picture by its key in the catalog, for a page that shows a screen where
+ * its text names it rather than among its group: a view under its own label,
+ * or a screen's first view, with the title and caption of the screen it is of.
+ */
+export const getScreenshotView = (
+  t: Awaited<ReturnType<typeof getMessages>>,
+  key: ScreenshotKey | ViewKey
+): ScreenshotView & Pick<Screenshot, "caption" | "title"> => {
+  const entries: readonly Entry[] = Object.values(groups).flat();
+
+  const entry = entries.find(
+    ([screenshotKey]) =>
+      key === screenshotKey || key.startsWith(`${screenshotKey}.views.`)
+  );
+
+  if (!entry) {
+    throw new Error(`No screenshot is listed as ${key}.`);
+  }
+
+  const [screenshotKey, source] = entry;
+  const title = t(`screenshots.${screenshotKey}.title`);
+  const caption = t(`screenshots.${screenshotKey}.caption`);
+
+  if ("src" in source) {
+    return { caption, title, image: source, label: title };
+  }
+
+  const [viewKey, image] =
+    source.find(([candidate]) => candidate === key) ?? source[0];
+
+  return { caption, image, title, label: t(`screenshots.${viewKey}`) };
+};
+
+/**
  * The views of one screenshot with the copy its dialog needs: what opens each
  * view, and where the view sits among the others.
  */

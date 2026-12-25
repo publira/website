@@ -14,8 +14,12 @@ interface PageShellProps {
   readonly lead: ReactNode;
   /** The page's name in the breadcrumb, when it differs from the title. */
   readonly name?: string;
+  /** A remark about the page, set apart under the footer. */
+  readonly note?: string;
   readonly page: Page;
   readonly title: string;
+  /** `text` keeps the page to the width a column of text reads well at. */
+  readonly width?: "text" | "wide";
 }
 
 /**
@@ -26,8 +30,10 @@ export const PageShell = async ({
   children,
   lead,
   name,
+  note,
   page,
   title,
+  width = "text",
 }: PageShellProps) => {
   const [locale, t] = await Promise.all([getRootLocale(), getMessages()]);
 
@@ -49,7 +55,9 @@ export const PageShell = async ({
         ]}
       />
       <SiteHeader />
-      <main className="mx-auto max-w-3xl px-5 py-20 sm:px-8 sm:py-24">
+      <main
+        className={`mx-auto px-5 py-20 sm:px-8 sm:py-24 ${width === "text" ? "max-w-3xl" : "max-w-6xl"}`}
+      >
         <h1 className="font-display text-foreground break-phrase max-w-3xl text-4xl text-balance sm:text-5xl">
           {title}
         </h1>
@@ -58,7 +66,7 @@ export const PageShell = async ({
         </p>
         {children}
       </main>
-      <SiteFooter />
+      <SiteFooter note={note} />
     </>
   );
 };

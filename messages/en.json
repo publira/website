@@ -271,6 +271,186 @@
       "close": "Close",
       "position": "{$current} of {$total}",
       "thumbnails": "Screenshots of {$title}"
+    },
+    "paths": {
+      "walkthrough": {
+        "title": "Follow one series through them",
+        "body": "From registering an author to the royalty statement, step by step, with who does what."
+      }
+    }
+  },
+  "walkthrough": {
+    "metadata": {
+      "title": "Walkthrough",
+      "description": "Four paths through Publira, step by step: publishing an episode, selling it to a reader, closing a month of royalties, and carrying a publisher's brand across its domain and its app."
+    },
+    "title": "A series, from submission to royalty statement",
+    "lead": "Four paths through Publira, as a publisher's staff, its readers, and its operator walk them. Each step names who acts, what they do, and what appears as a result.",
+    "pathsLabel": "The four paths",
+    "actors": {
+      "editor": "Editor",
+      "reader": "Reader",
+      "revenue": "Person responsible for revenue",
+      "admin": "Tenant admin",
+      "operator": "Operator"
+    },
+    "step": {
+      "who": "Who",
+      "action": "Action",
+      "result": "Result"
+    },
+    "publishing": {
+      "title": "Publish an episode",
+      "summary": "Register the authors and the series, upload the pages, schedule the episode, and confirm it on the site.",
+      "lead": "The editor registers the authors and the series once, and repeats the last four steps for every episode. A new series also needs a label to be published under, which the editor creates first.",
+      "steps": {
+        "authors": {
+          "title": "Register the authors",
+          "action": "Under {#strong}Authors{/strong}, chooses {#strong}Create author{/strong} for each person to be credited and enters the name readers will see: here Seed Author 001 and Seed Author 051. {#strong}Author roles{/strong} holds what an author can be credited as.",
+          "result": "Both are in the list of authors, ready to be credited on a series. A new publisher starts with four roles: Original Author, Artist, Writer, and Supervisor."
+        },
+        "series": {
+          "title": "Create the series",
+          "action": "Under {#strong}Series{/strong}, chooses {#strong}Create series{/strong}, fills in the title, the synopsis, the label, and the cover image, and credits each author in a role under {#strong}Authors{/strong}. {#strong}Publication date and time{/strong} decides when the series becomes public.",
+          "result": "The series is in the console's list as {#strong}Draft{/strong}, {#strong}Scheduled{/strong}, or {#strong}Published{/strong}. Once it is public, its page on the site shows the cover, the synopsis, and the credits: Original Author Seed Author 001 / Artist Seed Author 051."
+        },
+        "pages": {
+          "title": "Create the episode and upload its pages",
+          "action": "On the series' {#strong}Episodes{/strong}, chooses {#strong}Create{/strong}, enters the title and the price, and leaves the publication time empty, which makes the episode a draft. Then adds its pages under {#strong}Add comic pages{/strong}, as page images, a ZIP file, or an ePub file.",
+          "result": "{#strong}Registered page images{/strong} shows the pages in order, and each can be moved, replaced, or deleted. Readers cannot see a draft."
+        },
+        "schedule": {
+          "title": "Schedule the episode",
+          "action": "Under {#strong}Publishing settings{/strong} on the episode, enters December 28 at 10:00, which is read in the publisher's time zone, and chooses {#strong}Update publication date and time{/strong}.",
+          "result": "The episode's status is {#strong}Scheduled{/strong}. Where the publisher requires review, a Tenant admin approves the episode before it can go out."
+        },
+        "calendar": {
+          "title": "Check what goes out when",
+          "action": "Opens {#strong}Calendar{/strong}, which shows a month of the publisher's releases across every series.",
+          "result": "December 28 lists Seed Series 001 and Seed Episode 001-12, marked {#strong}Scheduled{/strong}. Choosing the episode opens its edit screen."
+        },
+        "storefront": {
+          "title": "Confirm it on the site",
+          "action": "After the time has passed, signs out or opens a private window, finds the series on the publisher's site, and opens the new episode as a reader would.",
+          "result": "The episode is in the series' list of episodes and opens in the viewer, about a minute after its time. Readers who follow the series or one of its authors are told, as their notification settings allow."
+        }
+      }
+    },
+    "selling": {
+      "title": "Sell an episode",
+      "summary": "Set a price, follow a reader through buying and reading, and find that purchase in the console.",
+      "lead": "A sale needs three things to agree: the episode's price, the publisher's account with a payment provider, and the notification by which that provider tells Publira a reader has paid.",
+      "steps": {
+        "price": {
+          "title": "Set the price",
+          "action": "On the edit screen of Seed Episode 001-10, under {#strong}Price and reading period{/strong}, enters 500 as the price, in the publisher's currency, and how many hours a purchase keeps the episode open. Zero keeps it open with no end.",
+          "result": "The console's list of episodes shows each one's status and price, and the site shows the price on the episode. Until a payment provider is ready, the site tells readers it cannot take purchases at the moment."
+        },
+        "provider": {
+          "title": "Connect a payment provider",
+          "action": "Under {#strong}Payments{/strong} › {#strong}Payment methods{/strong}, adds Stripe, PAY.JP, PayPay, or Paidy with the credentials of the publisher's account there, registers the webhook URL the console shows with that provider, and makes a test purchase before going live.",
+          "result": "The provider's card says {#strong}Ready{/strong}, and the episode now offers {#strong}Buy this episode{/strong} beside its price."
+        },
+        "buy": {
+          "title": "Buy the episode",
+          "action": "Signs in on the publisher's site, opens Seed Episode 001-10, chooses {#strong}Buy this episode{/strong}, and pays on the payment provider's checkout page.",
+          "result": "Back on the episode, the site says the payment is being confirmed. The episode opens when the provider's notification arrives, usually within seconds."
+        },
+        "read": {
+          "title": "Read it",
+          "action": "Turns the pages in the viewer, as spreads in the reading direction the editor set.",
+          "result": "The episode stays open for its reading period, on the site and in the publisher's app alike, for the same account."
+        },
+        "bookshelf": {
+          "title": "Find it again",
+          "action": "Opens {#strong}Purchases{/strong} on their account.",
+          "result": "The episode is on the {#strong}Bookshelf{/strong}, marked {#strong}Readable{/strong}, with the day it was bought, the ¥500 paid, and when it expires: here {#strong}No expiry{/strong}. A purchase whose reading period has ended is under {#strong}Purchase history{/strong}."
+        },
+        "app": {
+          "title": "Open it in the app",
+          "action": "Signs in to the publisher's app with the same account and opens {#strong}Purchases{/strong} from the {#strong}Account{/strong} tab.",
+          "result": "The same purchase is listed as {#strong}Readable{/strong}, and the episode opens there without being bought again."
+        },
+        "locate": {
+          "title": "Locate the purchase in the console",
+          "action": "Opens {#strong}Payments{/strong} › {#strong}Purchases{/strong} and narrows the list by the reader's email address, the series, the episode, or the days. {#strong}View{/strong} opens one purchase.",
+          "result": "The row gives the time, Sample Member and their address, Seed Episode 001-10 of Seed Series 001, the ¥500, and the status. A purchase paid through a provider can be refunded from there, in full or in part, through that provider."
+        }
+      }
+    },
+    "royalties": {
+      "title": "Work out royalties",
+      "summary": "Review the sales, close the month, and download the statement the authors are paid from.",
+      "lead": "Every step here takes the Tenant admin role.",
+      "steps": {
+        "shares": {
+          "title": "Set each author's share",
+          "action": "Under {#strong}Authors{/strong}, enters each credit's {#strong}Share of author{/strong}, the percentage of an episode's sales that author is paid: on the series form for the episodes created from then on, or on an episode for that episode alone. An editor sees a share and cannot change it.",
+          "result": "Every line of a month shows the share and the payout worked out from it. Whatever the shares leave is the publisher's."
+        },
+        "revenue": {
+          "title": "Review the sales",
+          "action": "Opens {#strong}Revenue{/strong} under {#strong}Analytics{/strong} and chooses the days to report.",
+          "result": "The screen gives the period's purchases, gross sales, refunds, and net sales, with a chart by day and a table by day, by series, or by episode that downloads as CSV. In the picture, seven purchases made ¥2,350, of which ¥500 was refunded."
+        },
+        "openMonth": {
+          "title": "Read the open month",
+          "action": "Opens {#strong}Royalties{/strong} under {#strong}Reports{/strong}, which shows the next month to close, and reads {#strong}Lines by author{/strong}.",
+          "result": "Each credit on an episode that sold has a line with its sales, refunds, share, and payout: Royalty Artist, credited as Artist at 30%, is owed ¥1,500 on ten sales worth ¥5,000. The figures keep changing until the month is closed."
+        },
+        "close": {
+          "title": "Close the month",
+          "action": "Once the screen says the month is over and ready to close, chooses {#strong}Close month{/strong} and confirms the payout the dialog states.",
+          "result": "The month becomes a statement that never changes again, with the day it was closed and who closed it. A refund recorded later is taken off the next statement, and a closed month cannot be reopened."
+        },
+        "statement": {
+          "title": "Download the statement",
+          "action": "Opens the month under {#strong}Closed statements{/strong} and chooses {#strong}Download CSV{/strong}.",
+          "result": "The statement groups its lines by author, with a subtotal for each. The CSV file has a row for every line: the author, the role, the series, the episode, the sales, the refunds, the share, and the payout."
+        },
+        "pay": {
+          "title": "Pay the authors",
+          "action": "Pays each author what the statement says they are owed, by the publisher's own means and outside Publira.",
+          "result": "Publira moves no money, and the statement stays as it was closed. A mistake found after the close is corrected in what the publisher pays."
+        }
+      }
+    },
+    "branding": {
+      "title": "Make it the publisher's own",
+      "summary": "Carry the publisher's brand across its domain and its app, and see which setup is the operator's.",
+      "lead": "Readers see the publisher's name, domain, and colors, on the web and in the app. Part of what makes that so is set by the publisher's staff in their console, and part only by the operator who runs the install.",
+      "steps": {
+        "install": {
+          "title": "Prepare what every publisher shares",
+          "action": "Names the bucket every uploaded image is kept in, on an S3-compatible store or on Google Cloud Storage, and the SMTP account the install sends mail through, in the Platform Console or from the command line.",
+          "result": "Covers, pages, and logos can be uploaded, and invitations and readers' mail are sent. Until the storage is set up, the publisher's console refuses an image and says to ask the operator."
+        },
+        "tenant": {
+          "title": "Create the tenant on the publisher's domain",
+          "action": "Makes the publisher's domain reach the install, with its certificate and its routing, then chooses {#strong}Create tenant{/strong} and enters the publisher's name, the domain, the default language, and the first administrator's email address.",
+          "result": "The site answers on the domain, and the console on {#code}admin.{/code} followed by the domain unless the operator gave it another address. The first administrator is mailed an invitation, and from then on the publisher invites its own staff."
+        },
+        "look": {
+          "title": "Give the site its look",
+          "action": "Under {#strong}Branding{/strong}, uploads the logo, the browser icon, and the sign-in image, sets the theme's colors and typefaces, with a dark palette if wanted, and checks the theme on the {#strong}Preview{/strong} tab before choosing {#strong}Save the theme{/strong}.",
+          "result": "The preview follows every edit while the site keeps its current colors. Once the theme is saved, readers see it within about a minute and a half."
+        },
+        "site": {
+          "title": "See it on the publisher's domain",
+          "action": "Opens the publisher's domain in a browser.",
+          "result": "The logo, or the publisher's name where there is none, heads every page, the icon is in the browser's tab, and the pages are drawn in the theme's colors. Mail to readers is sent in the publisher's name, though not in its colors."
+        },
+        "app": {
+          "title": "Build and submit the app",
+          "action": "Builds the app for this one publisher from the release the install runs, with a short file that names the app, the publisher's site, and the identifiers the stores know it by, signs it, and submits it to the App Store and Google Play under the publisher's own developer accounts.",
+          "result": "Each store reviews the app by its own rules before readers can install it. Once listed, it is the publisher's app, under the publisher's name."
+        },
+        "appBrand": {
+          "title": "See it in the app",
+          "action": "Installs the publisher's app and opens it.",
+          "result": "The name under the app's icon is the one chosen for it. Its catalog screen shows the logo or the publisher's name, and its screens use the theme's colors, with the dark palette, where the publisher saved one, when the phone is set to dark. The theme's typefaces do not carry over to the app."
+        }
+      }
     }
   },
   "screenshots": {

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import { JsonLd } from "#components/json-ld";
 import { ScreenGroups } from "#components/screen-groups";
+import { ScreenPaths } from "#components/screen-paths";
 import { SiteFooter } from "#components/site-footer";
 import { SiteHeader } from "#components/site-header";
 import { getRootLocale } from "#i18n/locale";
@@ -58,6 +59,7 @@ const Screenshots = async () => {
         <p className="text-muted-foreground mt-4 max-w-2xl leading-relaxed">
           {t("screens.lead")}
         </p>
+        <ScreenPaths className="mt-8" />
         <div className="mt-16">
           <ScreenGroups />
         </div>

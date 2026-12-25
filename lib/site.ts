@@ -34,6 +34,7 @@ export const getAbsoluteUrl = (path: string) => {
 /** Every page the site serves, by its path in the default locale. */
 export const pages = [
   "/",
+  "/walkthrough",
   "/libraries",
   "/screenshots",
   "/docs/versions",

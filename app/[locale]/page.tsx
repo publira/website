@@ -10,6 +10,7 @@ import { OperatingGuides } from "#components/operating-guides";
 import { RepoCard } from "#components/repo-card";
 import { RequirementsTable } from "#components/requirements-table";
 import { ScreenGroups } from "#components/screen-groups";
+import { ScreenPaths } from "#components/screen-paths";
 import { Section } from "#components/section";
 import { SiteFooter } from "#components/site-footer";
 import { SiteHeader } from "#components/site-header";
@@ -258,6 +259,7 @@ export const Home = async () => {
           title={t("screens.title")}
           tone="surface"
         >
+          <ScreenPaths className="mb-16" />
           <ScreenGroups featured />
         </Section>
 

@@ -125,7 +125,7 @@ import messages from "#messages/en.json";
 
 Images are imported from `assets/` rather than served from a `public/` directory, so that Next.js derives their intrinsic size and blur placeholder at build time.
 
-Screenshots of the platform come from the development seed data, and the scenario seeds, that ship with its repository, and the site says so where it shows them. Never present seeded records as a real publisher's catalog. They live under `assets/screenshots/<surface>/`, one file per view, and `lib/screenshots.ts` lists each screen's views in the order its dialog shows them.
+Screenshots of the platform come from the development seed data, and the scenario seeds, that ship with its repository, and the site says so where it shows them. Never present seeded records as a real publisher's catalog. They live under `assets/screenshots/<surface>/`, one file per view, and `lib/screenshots.ts` lists each screen's views in the order its dialog shows them. `getScreenshotView` there returns one of the pictures by its key, for a page that shows a screen outside the gallery.
 
 The web screens are photographed at 1440×817 in one browser, the mail at 640 pixels wide as the development stack's mail catcher renders it, and the app screens with `task mobile:screenshot` on an Android emulator with the Pixel 7 hardware profile, its status bar held in demo mode so the clock and the signal read the same in every shot. Keeping each set to one setup is what lets one of them be refreshed without the others looking out of place beside it.
 
