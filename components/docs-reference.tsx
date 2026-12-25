@@ -4,8 +4,6 @@ import type { ReactNode } from "react";
 
 import { DocsVersionNotice } from "#components/docs-page";
 import { Link } from "#components/localized-link";
-import { ExternalLink } from "#components/page-shell";
-import { code } from "#components/rich-text";
 import { getRootLocale } from "#i18n/locale";
 import { getMessages } from "#i18n/server";
 import {
@@ -23,10 +21,19 @@ import type { ReferenceLink } from "#lib/docs-reference-links";
 
 import { headingClassNames } from "../mdx-components";
 
+const code = (chunks: ReactNode) => (
+  <code className="wrap-anywhere">{chunks}</code>
+);
+
 const repository = (chunks: ReactNode) => (
-  <ExternalLink href={`https://github.com/${docsRepository}`}>
+  <a
+    className="text-primary underline"
+    href={`https://github.com/${docsRepository}`}
+    rel="noreferrer"
+    target="_blank"
+  >
     {chunks}
-  </ExternalLink>
+  </a>
 );
 
 interface ItemProps {
