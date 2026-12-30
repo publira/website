@@ -204,8 +204,8 @@ importers:
         specifier: 2.6.0
         version: 2.6.0(react@19.3.1)
       '@sugar-high/remark':
-        specifier: 1.0.5
-        version: 1.0.5
+        specifier: 1.0.6
+        version: 1.0.6
       image-size:
         specifier: 2.4.0
         version: 2.4.0
@@ -231,8 +231,8 @@ importers:
         specifier: 6.0.0
         version: 6.0.0
       sugar-high:
-        specifier: 2.9.0
-        version: 2.9.0
+        specifier: 2.9.1
+        version: 2.9.1
       yaml:
         specifier: 2.9.1
         version: 2.9.1
@@ -1446,8 +1446,8 @@ packages:
     peerDependencies:
       react: ^18.0.0 || ^19.0.0
 
-  '@sugar-high/remark@1.0.5':
-    resolution: {integrity: sha512-+8A0P8V348jRFJlSr5I9lvOhMuxtKcuette/4yipEFURRReaeZ+Wf93hcTxqi1SiiYyTjt9nSyZRrTI7JgPcMQ==}
+  '@sugar-high/remark@1.0.6':
+    resolution: {integrity: sha512-0X/xqztbV4mtx4pNaL9we/AekLjiVw0Z8GpNMu9bFQF6WCGLR8TA9f3xHAtrizWSAgDILAD9Nm1aRnNWAjfUYQ==}
 
   '@swc/helpers@0.5.24':
     resolution: {integrity: sha512-6tcXo4kA8HgGO7AVmawB57RYi/piBPYVHVcO6dXjX+SZw8GoHmi262sp4v2Ha2kNP9Cx84qei27yT+fjS1lxgg==}
@@ -3938,8 +3938,8 @@ packages:
       babel-plugin-macros:
         optional: true
 
-  sugar-high@2.9.0:
-    resolution: {integrity: sha512-Irxc/QbNPuLoAuv1wzwKx0wEsCm8o2f5PknefM0cOlu0iW9HQbh/wJ/+x7i9/ByR22jlxILvqDzx/IVKp6Zspg==}
+  sugar-high@2.9.1:
+    resolution: {integrity: sha512-x38wGmPheIxfPT6Yg4ZQnUUxH13rcN8NEX5FsxTuxQaaNKO7aAKwcfOwgTHpnfazFwYdDH0ujWYuuhNmBJdv5w==}
 
   supports-color@7.2.0:
     resolution: {integrity: sha512-qpCAvRl9stuOHveKsn7HncJRvv501qIacKzQlO/+Lwxc9+0q2wLyv4Dfvt80/DPn2pqOBsJdDiogXGR9+OvwRw==}
@@ -5178,11 +5178,11 @@ snapshots:
   '@sugar-high/react@2.6.0(react@19.3.1)':
     dependencies:
       react: 19.3.1
-      sugar-high: 2.9.0
+      sugar-high: 2.9.1
 
-  '@sugar-high/remark@1.0.5':
+  '@sugar-high/remark@1.0.6':
     dependencies:
-      sugar-high: 2.9.0
+      sugar-high: 2.9.1
       unist-util-map: 4.0.0
 
   '@swc/helpers@0.5.24': {}
@@ -8098,7 +8098,7 @@ snapshots:
       client-only: 0.0.1
       react: 19.3.1
 
-  sugar-high@2.9.0: {}
+  sugar-high@2.9.1: {}
 
   supports-color@7.2.0:
     dependencies:
