@@ -5,8 +5,10 @@ export const routing = {
 
 export type Locale = (typeof routing.locales)[number];
 
+const supportedLocales: readonly (string | undefined)[] = routing.locales;
+
 export const isLocale = (locale: string | undefined): locale is Locale =>
-  routing.locales.some((supported) => supported === locale);
+  supportedLocales.includes(locale);
 
 /** The path under a known locale prefix, or the public path as it is. */
 export const stripLocalePrefix = (pathname: string, locale: Locale) => {
