@@ -120,12 +120,14 @@ describe("docs search", () => {
 
     fireEvent.click(getTrigger());
 
-    expect(getDialog().open).toBeTruthy();
+    expect(getDialog().open).toBe(true);
     expect(fetch).toHaveBeenCalledExactlyOnceWith(
       "/ja/docs/v1.2/search-index.json"
     );
 
-    await expect(screen.findByText(labels.hint)).resolves.toBeTruthy();
+    await expect(screen.findByText(labels.hint)).resolves.toBeInstanceOf(
+      HTMLElement
+    );
   });
 
   it("opens with Ctrl+K and Cmd+K, and closes back to the control that opened it", async () => {
@@ -135,16 +137,16 @@ describe("docs search", () => {
     getTrigger().focus();
     fireEvent.keyDown(document, { ctrlKey: true, key: "k" });
 
-    expect(getDialog().open).toBeTruthy();
+    expect(getDialog().open).toBe(true);
 
     await screen.findByText(labels.hint);
     fireEvent.click(screen.getByRole("button", { name: labels.close }));
 
-    expect(getDialog().open).toBeFalsy();
+    expect(getDialog().open).toBe(false);
 
     fireEvent.keyDown(document, { key: "K", metaKey: true });
 
-    expect(getDialog().open).toBeTruthy();
+    expect(getDialog().open).toBe(true);
   });
 
   it("lists the sections found with their page, and keeps the version in their links", async () => {
@@ -162,7 +164,7 @@ describe("docs search", () => {
       ]
     );
 
-    expect(screen.getByText("Sections found: 2")).toBeTruthy();
+    expect(screen.getByText("Sections found: 2")).toBeInstanceOf(HTMLElement);
   });
 
   it("keeps the URL without a version where the reader is on one, and marks an English article", async () => {
@@ -232,7 +234,7 @@ describe("docs search", () => {
       `/ja/docs/v1.2/console/selling-episodes#${encodeURIComponent("返金")}`
     );
 
-    expect(getDialog().open).toBeFalsy();
+    expect(getDialog().open).toBe(false);
   });
 
   it("closes on Escape from a field that has text", async () => {
@@ -243,7 +245,7 @@ describe("docs search", () => {
     fireEvent.change(getInput(), { target: { value: "返金" } });
     fireEvent.keyDown(getInput(), { key: "Escape" });
 
-    expect(getDialog().open).toBeFalsy();
+    expect(getDialog().open).toBe(false);
 
     // The next search starts from an empty field.
     expect(
@@ -262,7 +264,7 @@ describe("docs search", () => {
 
     expect(
       screen.getByText("Nothing in v1.2 has all of “kubernetes $&”.")
-    ).toBeTruthy();
+    ).toBeInstanceOf(HTMLElement);
   });
 
   it("says when the index cannot be loaded, and loads it on another try", async () => {
@@ -274,11 +276,15 @@ describe("docs search", () => {
     render(<Search indexHref="/ja/docs/v1.2/failing.json" />);
     fireEvent.click(getTrigger());
 
-    await expect(screen.findByText(labels.error)).resolves.toBeTruthy();
+    await expect(screen.findByText(labels.error)).resolves.toBeInstanceOf(
+      HTMLElement
+    );
 
     fireEvent.click(screen.getByRole("button", { name: labels.retry }));
 
-    await expect(screen.findByText(labels.hint)).resolves.toBeTruthy();
+    await expect(screen.findByText(labels.hint)).resolves.toBeInstanceOf(
+      HTMLElement
+    );
 
     expect(fetch).toHaveBeenCalledTimes(2);
   });
