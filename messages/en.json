@@ -68,8 +68,8 @@
     "repositories": {
       "publira": {
         "role": "The platform",
-        "language": "TypeScript, Go, and Dart",
-        "description": "The platform itself: three Next.js apps, a Go server and worker that run from one image, a Flutter mobile client, and the Compose stack that runs them all locally."
+        "language": "TypeScript, Go, Dart, and Rust",
+        "description": "The platform itself: three Next.js apps, a Go server and worker that run from one image, an optional image processing service in Rust, a Flutter mobile client, and the Compose stack that runs them all locally."
       },
       "comicViewer": {
         "role": "The reader",
@@ -142,12 +142,20 @@
         "body": "A paid episode opens to every reader for a free reading period, scheduled on one episode or across many episodes of a series at once, or turns free a set number of days after it is published, under a rule on the series. A priced episode can open its first pages as a preview, up to the point where it asks to be bought. A series can also offer free if you wait: signed-in readers open its paid episodes free, one at a time, with a ticket that comes back after a wait. Staff can also open an episode to one reader, such as a reviewer or a prize winner, with an access ticket."
       },
       "signIn": {
-        "title": "Sign in with a passkey, Apple, or Google",
-        "body": "Readers sign in to the site and the app with an email address, a passkey that works on both, or the Apple and Google credentials each tenant registers. Readers, tenant staff, and the platform's operators can all turn on two-step verification with an authenticator app, which staff can also answer with a passkey, and the platform can require it of every tenant administrator and every operator."
+        "title": "Sign in with a passkey, Apple, Google, or Microsoft",
+        "body": "Readers sign in to the site and the app with an email address, a passkey that works on both, or an Apple, Google, or Microsoft account, through the credentials each tenant registers. Readers, tenant staff, and the platform's operators can all turn on two-step verification with an authenticator app, which staff can also answer with a passkey, and the platform can require it of every tenant administrator and every operator."
+      },
+      "staffSignIn": {
+        "title": "Staff and operators on their work accounts",
+        "body": "A tenant's staff sign in to their console, and the platform's operators to theirs, with the Google or Microsoft account they already use at work, once each has linked it to their own. When everyone signs in that way, password sign-in to that console can be turned off, so a stolen password no longer signs anyone in."
       },
       "surfaces": {
         "title": "The site, the app, or both",
         "body": "A series can be kept to the site or to the app, and an episode can narrow it further; the server answers every catalog read for the surface that asks. Where an episode is sold is set the same way, from a tenant default down to the episode itself."
+      },
+      "pageDelivery": {
+        "title": "Pages that are harder to save",
+        "body": "Where the install runs the image processing service, a tenant can have its episode pages delivered as shuffled tiles. The site and the app put the tiles back together as they show a page, so an image saved from the viewer holds only shuffled tiles. It does not prevent a screenshot, or stop a reader from putting the tiles together themselves."
       },
       "royalties": {
         "title": "Royalties, closed month by month",
@@ -179,7 +187,7 @@
       },
       "mail": {
         "title": "Mail that reads well",
-        "body": "Account mail, the notifications a reader keeps on for mail, and the contact form's notice to staff go out under the tenant's name, with an HTML version beside the plain text where the optional renderer runs."
+        "body": "Account mail, the notifications a reader keeps on for mail, and the contact form's notice to staff go out under the tenant's name, with an HTML version beside the plain text where the optional renderer runs. Where the mail provider reports bounces and spam complaints, notification mail stops going to an address that no longer takes mail and to a reader who marked one as spam."
       },
       "readerData": {
         "title": "A reader's data, theirs to take",
@@ -199,7 +207,11 @@
       },
       "storage": {
         "title": "Object storage and image delivery",
-        "body": "Episode pages, eye-catches, and genre artwork upload to the bucket the install is set up with, on an S3-compatible store or on Google Cloud Storage, and the server resizes and converts them to WebP or AVIF on the way out, taking the same path locally as it does in production. A tenant's images can be served from an image host of its own."
+        "body": "Episode pages, eye-catches, and genre artwork upload to the bucket the install is set up with, on an S3-compatible store or on Google Cloud Storage, and the server scales each one down to the size a page asks for on the way out, taking the same path locally as it does in production. A tenant's images can be served from an image host of its own."
+      },
+      "imageProcessing": {
+        "title": "Lighter images, and HDR where the screen has it",
+        "body": "An install that runs the optional image processing service delivers images as WebP or AVIF, whichever the reader's browser or app accepts, and takes HEIC, AVIF, and JPEG XL uploads beside JPEG, PNG, GIF, and WebP. A cover or a campaign banner uploaded in HDR is shown in HDR on a screen that can, and in the app an episode page is too. Without the service, images are delivered as JPEG and PNG."
       },
       "cache": {
         "title": "A cache built for many instances",
@@ -227,7 +239,7 @@
       },
       "mobile": {
         "title": "A reader app in the same repository",
-        "body": "A Flutter app for Android and iOS, laid out for phones and tablets alike, under the tenant's own name and theme and calling the same public API as the site. Each tenant builds its own from one manifest."
+        "body": "A Flutter app for Android and iOS, laid out for phones and tablets alike, under the tenant's own name and theme and calling the same public API as the site. Each tenant builds its own from one manifest, and the app asks a reader to update it once the install no longer serves the release they have."
       },
       "portability": {
         "title": "Yours to run anywhere",
@@ -257,7 +269,7 @@
     },
     "mobile": {
       "title": "The mobile app",
-      "description": "The same catalog on a phone, from one Flutter codebase for Android and iOS, under the tenant's own name and theme. It calls the public API directly rather than going through the site, signs a reader in with an email address, a passkey, Apple, or Google, sells episodes and coins through the store or the site's checkout and plans through the store, and keeps the episodes a reader has opened or saved on the device.",
+      "description": "The same catalog on a phone, from one Flutter codebase for Android and iOS, under the tenant's own name and theme. It calls the public API directly rather than going through the site, signs a reader in with an email address, a passkey, Apple, Google, or Microsoft, sells episodes and coins through the store or the site's checkout and plans through the store, and keeps the episodes a reader has opened or saved on the device.",
       "address": "the Publira app"
     },
     "mail": {
@@ -321,13 +333,13 @@
         },
         "schedule": {
           "title": "Schedule the episode",
-          "action": "Under {#strong}Publishing settings{/strong} on the episode, enters December 28 at 10:00, which is read in the publisher's time zone, and chooses {#strong}Update publication date and time{/strong}.",
+          "action": "Under {#strong}Publishing settings{/strong} on the episode, enters January 15 at 10:00, which is read in the publisher's time zone, and chooses {#strong}Update publication date and time{/strong}.",
           "result": "The episode's status is {#strong}Scheduled{/strong}. Where the publisher requires review, a Tenant admin approves the episode before it can go out."
         },
         "calendar": {
           "title": "Check what goes out when",
           "action": "Opens {#strong}Calendar{/strong}, which shows a month of the publisher's releases across every series.",
-          "result": "December 28 lists Seed Series 001 and Seed Episode 001-12, marked {#strong}Scheduled{/strong}. Choosing the episode opens its edit screen."
+          "result": "January 15 lists Seed Series 001 and Seed Episode 001-12, marked {#strong}Scheduled{/strong}. Choosing the episode opens its edit screen."
         },
         "storefront": {
           "title": "Confirm it on the site",
@@ -485,7 +497,7 @@
       },
       "viewer": {
         "title": "Episode viewer",
-        "caption": "Pages drawn on a canvas and turned as spreads, right to left, from the page the editor set the spreads to start on. The toolbar's slider moves a spread at a time, and past the last page the reader reacts to the episode, can tip its authors where the tenant takes tips, and is offered the next one. The viewer is the package published on npm, so the paging, the spread, and the direction are the library's behaviour.",
+        "caption": "Pages turned as spreads, right to left, from the page the editor set the spreads to start on. The toolbar's slider moves a spread at a time, and past the last page the reader reacts to the episode, can tip its authors where the tenant takes tips, and is offered the next one. The viewer is the package published on npm, so the paging, the spread, and the direction are the library's behaviour.",
         "views": {
           "spread": "A spread",
           "controls": "The toolbar and progress slider",
@@ -506,7 +518,7 @@
       },
       "signIn": {
         "title": "Signing in",
-        "caption": "An email address and a password, or the Apple and Google accounts a reader already has, on the sign-in and the sign-up form alike, beside an image the tenant chooses, and a passkey for a reader who has registered one. The providers are the tenant's own: they appear once its console holds their credentials, and readers are asked to accept the tenant's terms when it names them, and again when it revises them.",
+        "caption": "An email address and a password, or the Apple, Google, or Microsoft account a reader already has, on the sign-in and the sign-up form alike, beside an image the tenant chooses, and a passkey for a reader who has registered one. The providers are the tenant's own: they appear once its console holds their credentials, and readers are asked to accept the tenant's terms when it names them, and again when it revises them.",
         "views": {
           "signIn": "Sign in",
           "signUp": "Sign up"
@@ -530,7 +542,7 @@
       },
       "series": {
         "title": "Series",
-        "caption": "Titles, labels, publication dates, reading period, age rating, and status in one table, narrowed by serialization state or by rating. A series opens into its details: its title and synopsis in each language the tenant offers, the rental period and the bundle discount on the rest of the series, its volumes on a tab of their own with links to the bookstores that sell each, and a credit for every author in the role they hold and the share of sales it earns. Those credits are the template its new episodes start from.",
+        "caption": "Titles, labels, publication dates, reading period, age rating, and status in one table, searched by title or ID and narrowed by serialization state, rating, or label. A series opens into its details: its title and synopsis in each language the tenant offers, the rental period and the bundle discount on the rest of the series, its volumes on a tab of their own with links to the bookstores that sell each, and a credit for every author in the role they hold and the share of sales it earns. Those credits are the template its new episodes start from.",
         "views": {
           "list": "Every series",
           "form": "One series and its credits"
@@ -538,11 +550,12 @@
       },
       "episodes": {
         "title": "Episodes",
-        "caption": "Every episode of a series in reading order, dragged into place — or moved with an arrow key — rather than renumbered by hand, with free reading periods and campaign prices scheduled on many at once. An episode is scheduled for a time in the tenant's own zone, a month calendar shows what goes out on which day, and a tenant that turns on review holds each one until an administrator approves it. Its pages go up as images, a ZIP, or an EPUB, are reordered the same way, and can each be replaced or deleted even after the episode is out.",
+        "caption": "Every episode of a series in reading order, dragged into place — or moved with an arrow key — rather than renumbered by hand, with free reading periods and campaign prices scheduled on many at once. An episode is scheduled for a time in the tenant's own zone, a month calendar shows what goes out on which day, and a tenant that turns on review holds each one until an administrator approves it. Its pages go up as images, a ZIP, or an EPUB, are reordered the same way, and can each be replaced or deleted even after the episode is out. On an install with the image processing service, a tenant can also have its pages delivered as shuffled tiles, which makes them harder to save.",
         "views": {
           "list": "Episodes in reading order",
           "schedule": "Scheduling an episode",
           "pages": "An episode's pages",
+          "pageDelivery": "How pages are delivered",
           "calendar": "The calendar"
         }
       },
@@ -567,9 +580,10 @@
       },
       "signIn": {
         "title": "Sign-in and app links",
-        "caption": "The Apple and Google accounts this tenant's readers can sign in with, and the Android and iOS apps its links open in. Both are per tenant, so every publisher on one install signs its readers in under its own name and hands its links to its own app.",
+        "caption": "The Apple, Google, and Microsoft accounts this tenant's readers can sign in with, the Google and Microsoft accounts its staff can sign in to the console with, and the Android and iOS apps its links open in. Each is set per tenant, so every publisher on one install signs its readers in under its own name and hands its links to its own app.",
         "views": {
           "providers": "Sign-in providers",
+          "staff": "Signing in to the console",
           "appLinks": "App links"
         }
       },
@@ -592,7 +606,7 @@
       },
       "contact": {
         "title": "Contact messages",
-        "caption": "What readers sent through the site's contact form, with the address to answer at, who on the staff has it, and where it stands. An answer written on the message's page is mailed to the reader and kept under it, and a new message is mailed to the staff as well, so nobody has to keep the console open to hear about it.",
+        "caption": "What readers sent through the site's contact form, with the address to answer at, who on the staff has it, and where it stands. Each carries the reference its reader was shown on sending it, so staff can find the message a reader quotes. An answer written on the message's page is mailed to the reader and kept under it, and a new message is mailed to the staff as well, so nobody has to keep the console open to hear about it.",
         "views": {
           "inbox": "The inbox",
           "message": "One message"
@@ -600,7 +614,7 @@
       },
       "reports": {
         "title": "Reports and royalties",
-        "caption": "Revenue, audience, how many members finish each episode and the page they leave it at, and each week's sign-ups followed to a purchase. A month's sales, refunds, the subscription payments shared to its episodes, and what each author is owed are cut at the month's edges in the tenant's own time zone, and closing the month turns them into a statement that no later sale changes and that downloads as CSV, with a refund recorded after the close carried into the next one as an adjustment.",
+        "caption": "Revenue, audience, how many members finish each episode and the page they leave it at, and each week's sign-ups followed to a purchase. A month's sales, refunds, the subscription payments shared to its episodes, and what each author is owed are cut at the month's edges in the tenant's own time zone, an open month downloads as a provisional CSV to check first, and closing the month turns them into a statement that no later sale changes and that downloads as CSV, with a refund recorded after the close carried into the next one as an adjustment.",
         "views": {
           "revenue": "Revenue",
           "readThrough": "Read-through",
@@ -641,11 +655,12 @@
       },
       "settings": {
         "title": "Install settings",
-        "caption": "The one bucket every tenant's uploads go to, on an S3-compatible store or on Google Cloud Storage, the SMTP relay the install sends through, the security policy, and the key pair Web Push signs with. Rate limits have a page of their own: how often one reader, client address, email address, or API key may sign in, send mail, buy, read without signing in, or call the API, by the minute, the hour, or the day. A saved change reaches every running server without a restart.",
+        "caption": "The one bucket every tenant's uploads go to, on an S3-compatible store or on Google Cloud Storage, the SMTP relay the install sends through, the security policy, the clients operators sign in with Google and Microsoft through, and the key pair Web Push signs with. Rate limits have a page of their own: how often one reader, client address, email address, or API key may sign in, send mail, buy, read without signing in, or call the API, by the minute, the hour, or the day. A saved change reaches every running server without a restart.",
         "views": {
           "storage": "Object storage",
           "email": "Email delivery",
           "security": "Security policy",
+          "signIn": "Operator sign-in",
           "rateLimits": "Rate limits",
           "webPush": "Web Push"
         }
@@ -688,7 +703,7 @@
       },
       "account": {
         "title": "Account",
-        "caption": "Everything a reader does with their account without leaving the app — the icon, the name, the address, the password, the linked Apple and Google accounts, the plan they subscribe to, which notifications arrive where, an archive of their data to download, the tenant's own pages, a message to the tenant, and deleting the account — and a sign-in that offers Google on Android and Apple on iOS beside an email address.",
+        "caption": "Everything a reader does with their account without leaving the app — the icon, the name, the address, the password, the linked Apple, Google, and Microsoft accounts, the plan they subscribe to, which notifications arrive where, an archive of their data to download, the tenant's own pages, a message to the tenant, and deleting the account — and a sign-in that offers the Apple, Google, and Microsoft accounts the tenant has set up beside an email address.",
         "views": {
           "account": "The account",
           "signIn": "Sign in"
@@ -762,7 +777,7 @@
         }
       }
     },
-    "processes": "One {#code}publira server{/code} process carries the public, admin, and platform namespaces and delivers the images for both the reader’s origin and the console’s. Started with {#code}--role{/code}, copies split them: one with {#code}--role storefront{/code} takes the tenants’ domains alone, holding only the reader-facing database login and reading the published catalog from a PostgreSQL hot standby when given one, while another with {#code}--role admin,platform{/code} serves the consoles. {#code}publira worker{/code}, from the same binary, delivers the mail and the push notifications and runs every scheduled job: promoting due episodes, applying the free-window boundaries, turning over each tenant’s calendar day, rebuilding the charts, closing royalty months, and purging what has outlived its retention. Running it is all the scheduling a deployment needs, copies of it can divide its queues with {#code}--queue{/code}, and on a single host the two can run as one process, {#code}publira server --with-worker{/code}. An optional {#code}email-renderer{/code} draws the HTML part of each mail, and {#code}publiractl{/code} migrates the database, creates its roles, sets an install up, and runs the worker’s maintenance jobs by hand.",
+    "processes": "One {#code}publira server{/code} process carries the public, admin, and platform namespaces and delivers the images for both the reader’s origin and the console’s. Started with {#code}--role{/code}, copies split them: one with {#code}--role storefront{/code} takes the tenants’ domains alone, holding only the reader-facing database login and reading the published catalog from a PostgreSQL hot standby when given one, while another with {#code}--role admin,platform{/code} serves the consoles. {#code}publira worker{/code}, from the same binary, delivers the mail and the push notifications and runs every scheduled job: promoting due episodes, applying the free-window boundaries, turning over each tenant’s calendar day, rebuilding the charts, closing royalty months, and purging what has outlived its retention. Running it is all the scheduling a deployment needs, copies of it can divide its queues with {#code}--queue{/code}, and on a single host the two can run as one process, {#code}publira server --with-worker{/code}. An optional {#code}email-renderer{/code} draws the HTML part of each mail, an optional {#code}image-processor{/code}, written in Rust, makes the sizes of uploaded images and converts what the server delivers to WebP and AVIF, and {#code}publiractl{/code} migrates the database, creates its roles, sets an install up, and runs the worker’s maintenance jobs by hand.",
     "tracing": "The Next.js apps and both Go processes are instrumented with {#strong}OpenTelemetry{/strong}, so one browser request reads as a single trace: the Next.js root span, the Connect RPC it makes during SSR, the identically named span on the Go side, and the {#code}db.query{/code} children below it. Point it at whatever collector you already run, or leave tracing off — it is disabled by default. The two Go processes export OpenTelemetry metrics as well, which stay off until enabled in the same way."
   },
   "requirements": {
@@ -1176,7 +1191,7 @@
     "lead": "Every stable release of the platform published on GitHub, newest first, patch releases included. Release candidates and drafts are left out.",
     "source": "The list is read from {#github}GitHub Releases{/github} when this site is built, and the site is rebuilt when a release is published. The notes themselves stay on GitHub, in English, and each release links to its own.",
     "skipping": "A release's notes begin with what an operator has to do when upgrading to it. An upgrade that skips releases has to act on the upgrade notes of every release in between. {#upgrading}The upgrade guide{/upgrading} gives the steps, and {#releasePolicy}the release policy{/releasePolicy} says what each kind of release may change.",
-    "docsNote": "The documentation has one set of pages for each minor version, such as {#code}v0.10{/code}, and each set describes the newest patch release of that minor version. Each series below names that release.",
+    "docsNote": "The documentation has one set of pages for each minor version, such as {#code}v0.11{/code}, and each set describes the newest patch release of that minor version. Each series below names that release.",
     "security": "Fixes for vulnerabilities ship in releases. {#security}Security{/security} says where they are announced and which releases receive them.",
     "all": "All releases on GitHub",
     "unavailable": {

@@ -14,6 +14,7 @@ import adminDashboard from "#assets/screenshots/admin/dashboard.png";
 import adminEpisodePages from "#assets/screenshots/admin/episode-pages.png";
 import adminEpisodeSchedule from "#assets/screenshots/admin/episode-schedule.png";
 import adminEpisodes from "#assets/screenshots/admin/episodes.png";
+import adminPageDelivery from "#assets/screenshots/admin/page-delivery.png";
 import adminPageTranslations from "#assets/screenshots/admin/page-translations.png";
 import adminPaymentCheckout from "#assets/screenshots/admin/payment-checkout.png";
 import adminPaymentInApp from "#assets/screenshots/admin/payment-in-app.png";
@@ -26,6 +27,7 @@ import adminRoyaltyStatement from "#assets/screenshots/admin/royalty-statement.p
 import adminSeriesForm from "#assets/screenshots/admin/series-form.png";
 import adminSeriesList from "#assets/screenshots/admin/series-list.png";
 import adminSignIn from "#assets/screenshots/admin/sign-in.png";
+import adminStaffSignIn from "#assets/screenshots/admin/staff-sign-in.png";
 import adminSubscriptionPlans from "#assets/screenshots/admin/subscription-plans.png";
 import adminThemePreview from "#assets/screenshots/admin/theme-preview.png";
 import adminTheme from "#assets/screenshots/admin/theme.png";
@@ -69,6 +71,7 @@ import platformDashboard from "#assets/screenshots/platform/dashboard.png";
 import platformEmail from "#assets/screenshots/platform/email.png";
 import platformRateLimits from "#assets/screenshots/platform/rate-limits.png";
 import platformSecurity from "#assets/screenshots/platform/security.png";
+import platformSignIn from "#assets/screenshots/platform/sign-in.png";
 import platformStorage from "#assets/screenshots/platform/storage.png";
 import platformTenantMembers from "#assets/screenshots/platform/tenant-members.png";
 import platformTenant from "#assets/screenshots/platform/tenant.png";
@@ -149,6 +152,7 @@ const groups = {
         ["admin.episodes.views.list", adminEpisodes],
         ["admin.episodes.views.schedule", adminEpisodeSchedule],
         ["admin.episodes.views.pages", adminEpisodePages],
+        ["admin.episodes.views.pageDelivery", adminPageDelivery],
         ["admin.episodes.views.calendar", adminCalendar],
       ],
     ],
@@ -173,6 +177,7 @@ const groups = {
       "admin.signIn",
       [
         ["admin.signIn.views.providers", adminSignIn],
+        ["admin.signIn.views.staff", adminStaffSignIn],
         ["admin.signIn.views.appLinks", adminAppLinks],
       ],
     ],
@@ -324,6 +329,7 @@ const groups = {
         ["platform.settings.views.storage", platformStorage],
         ["platform.settings.views.email", platformEmail],
         ["platform.settings.views.security", platformSecurity],
+        ["platform.settings.views.signIn", platformSignIn],
         ["platform.settings.views.rateLimits", platformRateLimits],
         ["platform.settings.views.webPush", platformWebPush],
       ],
