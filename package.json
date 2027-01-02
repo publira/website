@@ -27,8 +27,8 @@
     "typecheck": "next typegen && tsc --noEmit --incremental false"
   },
   "dependencies": {
-    "@mdx-js/loader": "3.1.1",
-    "@mdx-js/mdx": "3.1.1",
+    "@mdx-js/loader": "3.2.0",
+    "@mdx-js/mdx": "3.2.0",
     "@next/mdx": "16.5.3",
     "@octokit/auth-app": "8.3.1",
     "@publira/intl": "0.1.3",
