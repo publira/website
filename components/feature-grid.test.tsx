@@ -27,14 +27,12 @@ describe("feature grid expansion", () => {
     const lastFeature = screen.getByRole("heading", { name: "Feature 10" });
 
     expect(button.getAttribute("aria-expanded")).toBe("false");
-    expect(
-      lastFeature.closest("li")?.classList.contains("hidden")
-    ).toBeTruthy();
+    expect(lastFeature.closest("li")?.classList.contains("hidden")).toBe(true);
 
     fireEvent.click(button);
 
     expect(screen.queryByRole("button", { name: showAllLabel })).toBeNull();
     expect(document.activeElement).toBe(list);
-    expect(lastFeature.closest("li")?.classList.contains("hidden")).toBeFalsy();
+    expect(lastFeature.closest("li")?.classList.contains("hidden")).toBe(false);
   });
 });

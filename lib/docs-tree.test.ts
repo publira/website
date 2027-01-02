@@ -40,21 +40,21 @@ describe(deployChangedDocs, () => {
   it("requests one deployment when the docs tree changed", async () => {
     const requests = mockFetch(mainTree("changed"), new Response());
 
-    await expect(deployChangedDocs("deployed")).resolves.toBeTruthy();
+    await expect(deployChangedDocs("deployed")).resolves.toBe(true);
     expect(requests()).toStrictEqual([treeUrl, hookUrl]);
   });
 
   it("requests nothing when only files outside docs/ changed", async () => {
     const requests = mockFetch(mainTree("deployed", "changed"));
 
-    await expect(deployChangedDocs("deployed")).resolves.toBeFalsy();
+    await expect(deployChangedDocs("deployed")).resolves.toBe(false);
     expect(requests()).toStrictEqual([treeUrl]);
   });
 
   it("requests nothing once another deployment included the change", async () => {
     const requests = mockFetch(mainTree("changed"));
 
-    await expect(deployChangedDocs("changed")).resolves.toBeFalsy();
+    await expect(deployChangedDocs("changed")).resolves.toBe(false);
     expect(requests()).toStrictEqual([treeUrl]);
   });
 
@@ -70,7 +70,7 @@ describe(deployChangedDocs, () => {
     );
     expect(requests()).toStrictEqual([treeUrl]);
 
-    await expect(deployChangedDocs("deployed")).resolves.toBeTruthy();
+    await expect(deployChangedDocs("deployed")).resolves.toBe(true);
   });
 
   it("retries at the next check after the Deploy Hook fails", async () => {
@@ -85,7 +85,7 @@ describe(deployChangedDocs, () => {
       /Deploy Hook responded with 500/u
     );
 
-    await expect(deployChangedDocs("deployed")).resolves.toBeTruthy();
+    await expect(deployChangedDocs("deployed")).resolves.toBe(true);
   });
 
   it("fails rather than deploying when main has no docs directory", async () => {

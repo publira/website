@@ -226,7 +226,7 @@ describe("excerpts", () => {
     expect(getExcerpt(result)?.slice(0, 32)).toBe(
       "…eight nine ten eleven [NEEDLE] "
     );
-    expect(getExcerpt(result)?.endsWith("…")).toBeTruthy();
+    expect(getExcerpt(result)?.endsWith("…")).toBe(true);
   });
 
   it("marks the match itself after characters of two code units", () => {

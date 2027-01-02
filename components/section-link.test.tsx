@@ -41,7 +41,9 @@ describe("section link", () => {
 
     fireEvent.click(screen.getByRole("link", { name: label }));
 
-    await expect(screen.findByText(copiedNotice)).resolves.toBeTruthy();
+    await expect(screen.findByText(copiedNotice)).resolves.toBeInstanceOf(
+      HTMLElement
+    );
 
     expect(writeText).toHaveBeenCalledWith(
       `${window.location.origin}/docs/console/selling-episodes#refunds`

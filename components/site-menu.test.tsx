@@ -65,11 +65,11 @@ describe(SiteMenu, () => {
     renderMenu("en");
 
     expect(getTrigger().tagName).toBe("SUMMARY");
-    expect(getDetails().open).toBeFalsy();
+    expect(getDetails().open).toBe(false);
 
     fireEvent.click(getTrigger());
 
-    expect(getDetails().open).toBeTruthy();
+    expect(getDetails().open).toBe(true);
   });
 
   it("lists the header's destinations in the reader's locale, the docs' landing page included", () => {
@@ -97,7 +97,7 @@ describe(SiteMenu, () => {
     renderMenu("en", "docs");
 
     expect(getLink("Docs").getAttribute("aria-current")).toBe("true");
-    expect(getLink("Libraries").hasAttribute("aria-current")).toBeFalsy();
+    expect(getLink("Libraries").hasAttribute("aria-current")).toBe(false);
 
     cleanup();
     renderMenu("en", "libraries");
@@ -114,7 +114,7 @@ describe(SiteMenu, () => {
       key: "Escape",
     });
 
-    expect(getDetails().open).toBeFalsy();
+    expect(getDetails().open).toBe(false);
     expect(document.activeElement).toBe(getTrigger());
   });
 
@@ -125,7 +125,7 @@ describe(SiteMenu, () => {
     // The link leaves the site, so following it changes no route here.
     fireEvent.click(getLink("GitHub"));
 
-    expect(getDetails().open).toBeFalsy();
+    expect(getDetails().open).toBe(false);
   });
 
   it("closes on a click outside it, and stays open on one inside it", () => {
@@ -134,10 +134,10 @@ describe(SiteMenu, () => {
 
     fireEvent.click(getDetails().querySelector("ul") ?? document.body);
 
-    expect(getDetails().open).toBeTruthy();
+    expect(getDetails().open).toBe(true);
 
     fireEvent.click(document.body);
 
-    expect(getDetails().open).toBeFalsy();
+    expect(getDetails().open).toBe(false);
   });
 });
